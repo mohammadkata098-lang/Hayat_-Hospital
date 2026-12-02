@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشفى الحياة | نظام الإدارة الطبية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --indigo: #4f46e5;
+      --indigo-light: #e0e7ff;
+      --danger: #e11d48;
+      --danger-dark: #be123c;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* الهيدر العلوي */
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 60%, #0d9488 100%);
+      color: #fff;
+      padding: 32px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -10%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.92rem;
+      color: #bae6fd;
+    }
+
+    .status-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: #34d399;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: -46px auto 40px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* بطاقات الإحصائيات */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+    }
+
+    .stat-info span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-info strong {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .stat-icon.blue { background: var(--primary-light); color: var(--primary); }
+    .stat-icon.teal { background: var(--teal-light); color: var(--teal); }
+    .stat-icon.indigo { background: var(--indigo-light); color: var(--indigo); }
+
+    /* نماذج الإدخال */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .btn-danger { background: #ffe4e6; color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    /* الجداول */
+    .tables-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .table-wrapper { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr { transition: background 0.15s ease; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .code-tag {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .spec-pill {
+      background: var(--teal-light);
+      color: #0f766e;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .count-badge.zero {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .doc-avatar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* شاشة الكونسول */
+    .console-card {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .console-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .console-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      max-height: 210px;
+      overflow-y: auto;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    .log-entry { padding: 2px 0; }
+    .log-time { color: #64748b; margin-left: 8px; }
+    .log-ok { color: #34d399; }
+    .log-warn { color: #fb7185; }
+
+    /* إشعار منبثق Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      border-right: 4px solid #38bdf8;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🏥</div>
+        <div>
+          <h1>مشفى الحياة</h1>
+          <p>نظام إدارة العيادات والأطباء والمرضى — خرج تنفيذي تفاعلي</p>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>النظام متصل وجاهز للتنفيذ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- بطاقات الإحصائيات السريعة -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>إجمالي التخصصات والعيادات</span>
+          <strong id="statSpecs">0</strong>
+        </div>
+        <div class="stat-icon teal">🩺</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>الكادر الطبي (الأطباء)</span>
+          <strong id="statDocs">0</strong>
+        </div>
+        <div class="stat-icon blue">👨‍⚕️</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>المرضى المسجلون حالياً</span>
+          <strong id="statPats">0</strong>
+        </div>
+        <div class="stat-icon indigo">📋</div>
+      </div>
+    </section>
+
+    <!-- بطاقات الإدارة والتحكم -->
+    <section class="forms-grid">
+      <!-- إدارة التخصصات -->
+      <div class="card">
+        <div class="card-header">
+          <span>🏥</span>
+          <h2>إدارة التخصصات والعيادات</h2>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="specId">رمز التخصص</label>
+            <input id="specId" placeholder="SP4" />
+          </div>
+          <div class="form-group">
+            <label for="specRoom">رقم / اسم العيادة</label>
+            <input id="specRoom" placeholder="عيادة 104" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="specName">اسم التخصص الطبي</label>
+          <input id="specName" placeholder="مثال: جلدية، عصبية..." />
+        </div>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="addSpecialty()">+ إضافة تخصص</button>
+          <button class="btn-secondary" onclick="updateSpecialty()">✎ تعديل تخصص</button>
+        </div>
+      </div>
+
+      <!-- إدارة الأطباء -->
+      <div class="card">
+        <div class="card-header">
+          <span>👨‍⚕️</span>
+          <h2>إدارة الأطباء</h2>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="docId">رمز الطبيب</label>
+            <input id="docId" placeholder="D4" />
+          </div>
+          <div class="form-group">
+            <label for="docPhone">رقم الهاتف</label>
+            <input id="docPhone" placeholder="099777888" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="docName">اسم الدكتور</label>
+            <input id="docName" placeholder="مجد طارق" />
+          </div>
+          <div class="form-group">
+            <label for="docSpec">التخصص والعيادة</label>
+            <select id="docSpec"></select>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="addDoctor()">+ إضافة طبيب</button>
+          <button class="btn-secondary" onclick="updateDoctor()">✎ تعديل</button>
+          <button class="btn-danger" onclick="deleteDoctor()">✕ حذف</button>
+        </div>
+      </div>
+
+      <!-- إدارة المرضى -->
+      <div class="card">
+        <div class="card-header">
+          <span>🧑‍🤝‍🧑</span>
+          <h2>تسجيل وإدارة المرضى</h2>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patId">رمز المريض</label>
+            <input id="patId" placeholder="P7" />
+          </div>
+          <div class="form-group">
+            <label for="patAge">العمر</label>
+            <input id="patAge" type="number" placeholder="32" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patName">اسم المريض</label>
+            <input id="patName" placeholder="ريم أحمد" />
+          </div>
+          <div class="form-group">
+            <label for="patDoc">الطبيب المعالج</label>
+            <select id="patDoc"></select>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="addPatient()">+ تسجيل مريض</button>
+          <button class="btn-secondary" onclick="updatePatient()">✎ تعديل</button>
+          <button class="btn-danger" onclick="deletePatient()">✕ حذف</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- جداول العرض -->
+    <section class="tables-section">
+      <!-- جدول الأطباء وعدد مرضاهم -->
+      <div class="card">
+        <div class="card-header">
+          <span>📊</span>
+          <h2>الأطباء وعدد المرضى الخاص بكل طبيب</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>الرمز</th>
+                <th>الدكتور</th>
+                <th>الاختصاص</th>
+                <th>العيادة</th>
+                <th>رقم الهاتف</th>
+                <th>عدد المرضى</th>
+              </tr>
+            </thead>
+            <tbody id="doctorsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- جدول التخصصات -->
+      <div class="card">
+        <div class="card-header">
+          <span>🏥</span>
+          <h2>العيادات والتخصصات المتوفرة</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>الرمز</th>
+                <th>اسم الاختصاص</th>
+                <th>العيادة</th>
+              </tr>
+            </thead>
+            <tbody id="specialtiesTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- جدول المرضى -->
+      <div class="card">
+        <div class="card-header">
+          <span>📋</span>
+          <h2>سجل المرضى المراجعين</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>الرمز</th>
+                <th>اسم المريض</th>
+                <th>العمر</th>
+                <th>الطبيب المعالج</th>
+                <th>العيادة</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- سجل التنفيذ -->
+    <section class="console-card">
+      <div class="console-header">
+        <div class="console-title">
+          <span>>_</span>
+          <span>سجل التنفيذ المباشر (Dart Logic Output)</span>
+        </div>
+        <div class="window-dots">
+          <span style="background:#ef4444"></span>
+          <span style="background:#f59e0b"></span>
+          <span style="background:#10b981"></span>
+        </div>
+      </div>
+      <div id="consoleLog" class="console-box"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const hospital = {
+      name: "مشفى الحياة",
+      specialties: [],
+      doctors: [],
+      patients: []
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function log(msg, isError = false) {
+      const box = document.getElementById("consoleLog");
+      const now = new Date().toLocaleTimeString("ar-EG", { hour12: false });
+      const line = document.createElement("div");
+      line.className = "log-entry";
+      line.innerHTML = `<span class="log-time">[${now}]</span> <span class="${isError ? "log-warn" : "log-ok"}">${isError ? "✖" : "✔"}</span> ${msg}`;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+      showToast(msg);
+    }
+
+    function getPatientCountForDoctor(doctorId) {
+      return hospital.patients.filter(p => p.doctorId === doctorId).length;
+    }
+
+    function render() {
+      // تحديث بطاقات الإحصائيات
+      document.getElementById("statSpecs").textContent = hospital.specialties.length;
+      document.getElementById("statDocs").textContent = hospital.doctors.length;
+      document.getElementById("statPats").textContent = hospital.patients.length;
+
+      // تحديث قوائم الاختيار
+      document.getElementById("docSpec").innerHTML = hospital.specialties
+        .map(s => `<option value="${s.id}">${s.name} — ${s.clinicRoom} (${s.id})</option>`)
+        .join("");
+
+      document.getElementById("patDoc").innerHTML = hospital.doctors
+        .map(d => `<option value="${d.id}">د. ${d.name} (${d.id})</option>`)
+        .join("");
+
+      // جدول التخصصات
+      document.getElementById("specialtiesTable").innerHTML = hospital.specialties.map(s => `
+        <tr>
+          <td><span class="code-tag">${s.id}</span></td>
+          <td><strong>${s.name}</strong></td>
+          <td><span class="spec-pill">${s.clinicRoom}</span></td>
+        </tr>
+      `).join("");
+
+      // جدول الأطباء مع عدد المرضى الخاص بكل طبيب
+      document.getElementById("doctorsTable").innerHTML = hospital.doctors.map(d => {
+        const spec = hospital.specialties.find(s => s.id === d.specialtyId);
+        const count = getPatientCountForDoctor(d.id);
+        const initial = d.name.trim().charAt(0);
+        return `
+          <tr>
+            <td><span class="code-tag">${d.id}</span></td>
+            <td>
+              <div class="doc-avatar">
+                <span class="avatar-circle">${initial}</span>
+                <span>د. ${d.name}</span>
+              </div>
+            </td>
+            <td><span class="spec-pill">${spec ? spec.name : "غير محدد"}</span></td>
+            <td>${spec ? spec.clinicRoom : "-"}</td>
+            <td>${d.phone}</td>
+            <td>
+              <span class="count-badge ${count === 0 ? "zero" : ""}">
+                ${count} ${count === 1 ? "مريض" : count === 2 ? "مريضان" : count >= 3 && count <= 10 ? "مرضى" : "مريض"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // جدول المرضى
+      document.getElementById("patientsTable").innerHTML = hospital.patients.map(p => {
+        const doc = hospital.doctors.find(d => d.id === p.doctorId);
+        const spec = doc ? hospital.specialties.find(s => s.id === doc.specialtyId) : null;
+        return `
+          <tr>
+            <td><span class="code-tag">${p.id}</span></td>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.age} سنة</td>
+            <td>${doc ? "د. " + doc.name : "غير محدد"}</td>
+            <td>${spec ? spec.clinicRoom : "-"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function addSpecialty() {
+      const id = document.getElementById("specId").value.trim();
+      const name = document.getElementById("specName").value.trim();
+      const clinicRoom = document.getElementById("specRoom").value.trim();
+      if (!id || !name || !clinicRoom) return log("يرجى تعبئة رمز التخصص والاسم والعيادة.", true);
+      if (hospital.specialties.some(s => s.id === id)) return log(`التخصص [${id}] موجود مسبقاً.`, true);
+      hospital.specialties.push({ id, name, clinicRoom });
+      log(`تمت إضافة التخصص: ${name} (${clinicRoom})`);
+      render();
+    }
+
+    function updateSpecialty() {
+      const id = document.getElementById("specId").value.trim();
+      const name = document.getElementById("specName").value.trim();
+      const clinicRoom = document.getElementById("specRoom").value.trim();
+      const spec = hospital.specialties.find(s => s.id === id);
+      if (!spec) return log(`لم يتم العثور على التخصص [${id}].`, true);
+      if (name) spec.name = name;
+      if (clinicRoom) spec.clinicRoom = clinicRoom;
+      log(`تم تعديل بيانات التخصص [${id}] بنجاح.`);
+      render();
+    }
+
+    function addDoctor() {
+      const id = document.getElementById("docId").value.trim();
+      const name = document.getElementById("docName").value.trim();
+      const specialtyId = document.getElementById("docSpec").value;
+      const phone = document.getElementById("docPhone").value.trim();
+      if (!id || !name || !specialtyId) return log("يرجى إدخال رمز الطبيب واسمه واختيار التخصص.", true);
+      if (hospital.doctors.some(d => d.id === id)) return log(`الطبيب [${id}] موجود مسبقاً.`, true);
+      hospital.doctors.push({ id, name, specialtyId, phone: phone || "-" });
+      log(`تمت إضافة الدكتور: ${name}`);
+      render();
+    }
+
+    function updateDoctor() {
+      const id = document.getElementById("docId").value.trim();
+      const name = document.getElementById("docName").value.trim();
+      const specialtyId = document.getElementById("docSpec").value;
+      const phone = document.getElementById("docPhone").value.trim();
+      const doc = hospital.doctors.find(d => d.id === id);
+      if (!doc) return log(`لم يتم العثور على الطبيب [${id}].`, true);
+      if (name) doc.name = name;
+      if (specialtyId) doc.specialtyId = specialtyId;
+      if (phone) doc.phone = phone;
+      log(`تم تعديل بيانات الدكتور [${id}] بنجاح.`);
+      render();
+    }
+
+    function deleteDoctor() {
+      const id = document.getElementById("docId").value.trim();
+      const idx = hospital.doctors.findIndex(d => d.id === id);
+      if (idx === -1) return log(`لم يتم العثور على الطبيب [${id}].`, true);
+      if (getPatientCountForDoctor(id) > 0) {
+        return log(`لا يمكن حذف الطبيب [${id}] لأن لديه مرضى مسجلين حالياً.`, true);
+      }
+      const removed = hospital.doctors.splice(idx, 1)[0];
+      log(`تم حذف الدكتور: ${removed.name}`);
+      render();
+    }
+
+    function addPatient() {
+      const id = document.getElementById("patId").value.trim();
+      const name = document.getElementById("patName").value.trim();
+      const age = parseInt(document.getElementById("patAge").value, 10);
+      const doctorId = document.getElementById("patDoc").value;
+      if (!id || !name || isNaN(age) || !doctorId) {
+        return log("يرجى إدخال بيانات المريض كاملة واختيار الطبيب.", true);
+      }
+      if (hospital.patients.some(p => p.id === id)) return log(`المريض [${id}] مسجل مسبقاً.`, true);
+      hospital.patients.push({ id, name, age, doctorId });
+      log(`تم تسجيل المريض ${name} لدى الطبيب [${doctorId}].`);
+      render();
+    }
+
+    function updatePatient() {
+      const id = document.getElementById("patId").value.trim();
+      const name = document.getElementById("patName").value.trim();
+      const age = parseInt(document.getElementById("patAge").value, 10);
+      const doctorId = document.getElementById("patDoc").value;
+      const pat = hospital.patients.find(p => p.id === id);
+      if (!pat) return log(`لم يتم العثور على المريض [${id}].`, true);
+      if (name) pat.name = name;
+      if (!isNaN(age)) pat.age = age;
+      if (doctorId) pat.doctorId = doctorId;
+      log(`تم تعديل بيانات المريض [${id}] بنجاح.`);
+      render();
+    }
+
+    function deletePatient() {
+      const id = document.getElementById("patId").value.trim();
+      const idx = hospital.patients.findIndex(p => p.id === id);
+      if (idx === -1) return log(`لم يتم العثور على المريض [${id}].`, true);
+      const removed = hospital.patients.splice(idx, 1)[0];
+      log(`تم حذف المريض: ${removed.name}`);
+      render();
+    }
+
+    function seedInitialData() {
+      hospital.specialties.push(
+        { id: "SP1", name: "جراحة عظمية ومفاصل", clinicRoom: "عيادة 201" },
+        { id: "SP2", name: "قلبية", clinicRoom: "عيادة 102" },
+        { id: "SP3", name: "أطفال", clinicRoom: "عيادة 103" }
+      );
+      hospital.doctors.push(
+        { id: "D1", name: "أحمد منصور", specialtyId: "SP1", phone: "099000111" },
+        { id: "D2", name: "سارة الخطيب", specialtyId: "SP2", phone: "099333444" },
+        { id: "D3", name: "رامي حسن", specialtyId: "SP3", phone: "099555666" }
+      );
+      hospital.patients.push(
+        { id: "P1", name: "خالد علي", age: 34, doctorId: "D1" },
+        { id: "P2", name: "منى سالم", age: 28, doctorId: "D1" },
+        { id: "P3", name: "محمود يوسف", age: 45, doctorId: "D1" },
+        { id: "P4", name: "ليلى عمر", age: 19, doctorId: "D1" },
+        { id: "P5", name: "سامر فهد", age: 52, doctorId: "D1" },
+        { id: "P6", name: "نور الهدى", age: 60, doctorId: "D2" }
+      );
+      render();
+      const box = document.getElementById("consoleLog");
+      box.innerHTML = `<div class="log-entry"><span class="log-ok">✔</span> تم تهيئة نظام مشفى الحياة وتحميل البيانات الأولية (د. أحمد منصور لديه 5 مرضى).</div>`;
+    }
+
+    seedInitialData();
+  </script>
+</body>
+</html>
