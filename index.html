@@ -21,7 +21,7 @@
       --success: #16A34A;
       --border: rgba(10, 26, 63, 0.12);
       --shadow: 0 10px 28px rgba(10, 26, 63, 0.08);
-      --shadow-lg: 0 20px 50px rgba(5, 13, 36, 0.22);
+      --shadow-lg: 0 20px 50px rgba(5, 13, 36, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,29 +33,32 @@
       min-height: 100vh;
     }
 
-    button, input, select {
+    button, input, select, label {
       font-family: 'Cairo', sans-serif;
     }
 
-    /* ── شاشة تسجيل الدخول وإنشاء الحساب ── */
+    /* ── شاشة تسجيل الدخول وإنشاء الحساب: خلفية كاملة ثابتة ── */
     .auth-screen {
       position: relative;
       min-height: 100vh;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      background-color: var(--navy-deep);
+      background-repeat: no-repeat;
+      background-position: center center;
       background-size: cover;
-      background-position: center;
-      padding: 24px;
-      overflow: hidden;
+      background-attachment: fixed;
+      padding: 28px;
     }
 
     .auth-overlay {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      background: linear-gradient(125deg, rgba(5, 13, 36, 0.90) 0%, rgba(10, 26, 63, 0.78) 55%, rgba(5, 13, 36, 0.92) 100%);
-      backdrop-filter: blur(2px);
+      background: linear-gradient(125deg, rgba(5, 13, 36, 0.84) 0%, rgba(10, 26, 63, 0.72) 55%, rgba(5, 13, 36, 0.88) 100%);
       z-index: 1;
+      pointer-events: none;
     }
 
     .auth-container {
@@ -64,14 +67,14 @@
       width: 100%;
       max-width: 1180px;
       display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 48px;
+      grid-template-columns: 1.1fr 0.95fr;
+      gap: 44px;
       align-items: center;
     }
 
     .auth-brand {
       color: var(--white);
-      padding: 20px;
+      padding: 16px;
     }
 
     .brand-emblem {
@@ -83,15 +86,15 @@
       display: grid;
       place-items: center;
       font-size: 42px;
-      margin-bottom: 22px;
-      box-shadow: 0 10px 30px rgba(255, 199, 44, 0.2);
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(255, 199, 44, 0.22);
     }
 
     .auth-brand h1 {
       font-size: clamp(40px, 5vw, 66px);
       font-weight: 900;
       line-height: 1.12;
-      letter-spacing: -0.5px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
     }
 
     .gold-line {
@@ -99,40 +102,43 @@
       height: 6px;
       background: var(--gold);
       border-radius: 99px;
-      margin: 18px 0 22px;
+      margin: 18px 0 20px;
     }
 
     .auth-brand p {
       font-size: 20px;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.92);
       line-height: 1.7;
       max-width: 520px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
     .bg-picker-pill {
-      margin-top: 28px;
+      margin-top: 26px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 199, 44, 0.5);
-      color: var(--white);
+      background: rgba(10, 26, 63, 0.72);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
     .bg-picker-pill:hover {
-      background: rgba(255, 199, 44, 0.22);
+      background: var(--gold);
+      color: var(--navy);
     }
 
     .auth-card {
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-radius: 24px;
-      padding: 36px;
+      padding: 34px;
       box-shadow: var(--shadow-lg);
       border-top: 5px solid var(--gold);
     }
@@ -143,7 +149,7 @@
       background: var(--bg);
       padding: 5px;
       border-radius: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .auth-tab {
@@ -165,7 +171,7 @@
     }
 
     .field {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
 
     .field label {
@@ -198,7 +204,7 @@
 
     .input, .select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: 1.5px solid rgba(10, 26, 63, 0.18);
       border-radius: 12px;
       font-size: 15px;
@@ -254,7 +260,7 @@
       color: var(--gold);
       border: none;
       border-radius: 13px;
-      padding: 14px 20px;
+      padding: 13px 20px;
       font-size: 17px;
       font-weight: 800;
       cursor: pointer;
@@ -309,7 +315,6 @@
     .sidebar-brand h1 {
       font-size: 22px;
       font-weight: 900;
-      letter-spacing: 0.3px;
     }
 
     .nav-item {
@@ -485,7 +490,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(95deg, rgba(5, 13, 36, 0.92) 35%, rgba(10, 26, 63, 0.68) 100%);
+      background: linear-gradient(95deg, rgba(5, 13, 36, 0.90) 35%, rgba(10, 26, 63, 0.65) 100%);
       z-index: 1;
     }
 
@@ -603,7 +608,6 @@
       background: var(--navy);
       box-shadow: var(--shadow);
       border: 1px solid rgba(10, 26, 63, 0.12);
-      group: true;
     }
 
     .facility-card img {
@@ -976,8 +980,8 @@
 </head>
 <body>
 
-  <!-- مدخل مخفي لتغيير صورة خلفية المشفى من اللابتوب -->
-  <input type="file" id="hospitalBgFileInput" accept="image/*" class="hidden" />
+  <!-- مدخل اختيار صورة خلفية المشفى من اللابتوب -->
+  <input type="file" id="hospitalBgFileInput" accept="image/*" style="display:none;" />
 
   <!-- 1. شاشة تسجيل الدخول وإنشاء الحساب -->
   <section id="authView" class="auth-screen">
@@ -988,10 +992,10 @@
         <h1>مشفى الحياة</h1>
         <div class="gold-line"></div>
         <p>نظام الإدارة المتكامل للعيادات والأطباء والمرضى والمواعيد والمحاسبة الطبية.</p>
-        <button type="button" id="changeHospitalBgLogin" class="bg-picker-pill">
+        <label for="hospitalBgFileInput" class="bg-picker-pill">
           <span>🖼️</span>
           <span>تغيير صورة خلفية المشفى من اللابتوب</span>
-        </button>
+        </label>
       </div>
 
       <div class="auth-card">
@@ -1001,12 +1005,12 @@
         </div>
 
         <!-- نموذج تسجيل الدخول -->
-        <form id="loginForm">
+        <form id="loginForm" novalidate>
           <div class="field">
             <label for="loginUser">اسم المستخدم</label>
             <div class="input-wrap">
               <span class="input-prefix">👤</span>
-              <input id="loginUser" type="text" class="input with-prefix" placeholder="أدخل اسم المستخدم" required />
+              <input id="loginUser" type="text" class="input with-prefix" placeholder="أدخل اسم المستخدم" />
             </div>
           </div>
 
@@ -1014,23 +1018,23 @@
             <label for="loginPass">كلمة المرور</label>
             <div class="input-wrap">
               <span class="input-prefix">🔒</span>
-              <input id="loginPass" type="password" class="input with-prefix" placeholder="••••••••" required />
+              <input id="loginPass" type="password" class="input with-prefix" placeholder="••••••••" />
               <button type="button" id="toggleLoginPass" class="eye-btn" title="إظهار/إخفاء">👁️</button>
             </div>
           </div>
 
           <div id="loginMsg" class="msg-box msg-err hidden"></div>
 
-          <button type="submit" class="btn-primary">دخول إلى النظام</button>
+          <button type="submit" id="submitLoginBtn" class="btn-primary">دخول إلى النظام</button>
         </form>
 
         <!-- نموذج إنشاء حساب جديد -->
-        <form id="registerForm" class="hidden">
+        <form id="registerForm" class="hidden" novalidate>
           <div class="field">
             <label for="regFullName">الاسم الكامل</label>
             <div class="input-wrap">
               <span class="input-prefix">🪪</span>
-              <input id="regFullName" type="text" class="input with-prefix" placeholder="مثال: د. سامر العلي" required />
+              <input id="regFullName" type="text" class="input with-prefix" placeholder="مثال: د. سامر العلي" />
             </div>
           </div>
 
@@ -1038,7 +1042,7 @@
             <label for="regUser">اسم المستخدم (للدخول)</label>
             <div class="input-wrap">
               <span class="input-prefix">👤</span>
-              <input id="regUser" type="text" class="input with-prefix" placeholder="مثال: samer2026" required />
+              <input id="regUser" type="text" class="input with-prefix" placeholder="مثال: samer2026" />
             </div>
           </div>
 
@@ -1056,13 +1060,13 @@
             <label for="regPass">كلمة المرور</label>
             <div class="input-wrap">
               <span class="input-prefix">🔒</span>
-              <input id="regPass" type="password" class="input with-prefix" placeholder="اختر كلمة مرور قوية" required />
+              <input id="regPass" type="password" class="input with-prefix" placeholder="اختر كلمة مرور" />
             </div>
           </div>
 
           <div id="regMsg" class="msg-box hidden"></div>
 
-          <button type="submit" class="btn-primary">إنشاء الحساب وحفظه</button>
+          <button type="submit" id="submitRegisterBtn" class="btn-primary">إنشاء الحساب وحفظه</button>
         </form>
       </div>
     </div>
@@ -1077,12 +1081,12 @@
       </div>
 
       <nav id="navList">
-        <button class="nav-item active" data-tab="home"><span class="ico">🏠</span><span>الرئيسية</span></button>
-        <button class="nav-item" data-tab="spec"><span class="ico">🩺</span><span>التخصصات والعيادات</span></button>
-        <button class="nav-item" data-tab="doc"><span class="ico">👨‍⚕️</span><span>الأطباء</span></button>
-        <button class="nav-item" data-tab="pat"><span class="ico">🧑‍🤝‍🧑</span><span>المرضى</span></button>
-        <button class="nav-item" data-tab="apt"><span class="ico">📅</span><span>المواعيد والروزنامة</span></button>
-        <button class="nav-item" data-tab="acc"><span class="ico">💰</span><span>المحاسبة والرواتب</span></button>
+        <button type="button" class="nav-item active" data-tab="home"><span class="ico">🏠</span><span>الرئيسية</span></button>
+        <button type="button" class="nav-item" data-tab="spec"><span class="ico">🩺</span><span>التخصصات والعيادات</span></button>
+        <button type="button" class="nav-item" data-tab="doc"><span class="ico">👨‍⚕️</span><span>الأطباء</span></button>
+        <button type="button" class="nav-item" data-tab="pat"><span class="ico">🧑‍🤝‍🧑</span><span>المرضى</span></button>
+        <button type="button" class="nav-item" data-tab="apt"><span class="ico">📅</span><span>المواعيد والروزنامة</span></button>
+        <button type="button" class="nav-item" data-tab="acc"><span class="ico">💰</span><span>المحاسبة والرواتب</span></button>
       </nav>
 
       <div class="sidebar-footer">
@@ -1093,7 +1097,7 @@
             <div id="sidebarUserRole" style="font-size:12px;color:var(--gold);">مدير النظام</div>
           </div>
         </div>
-        <button id="logoutBtn" class="logout-btn">
+        <button type="button" id="logoutBtn" class="logout-btn">
           <span>🚪</span>
           <span>تسجيل الخروج</span>
         </button>
@@ -1113,17 +1117,15 @@
   <script>
     const kHospital = 'مشفى الحياة';
     const kCur = 'ل.س';
-    const STORAGE_KEY = 'alhayat_hospital_v2';
-    const USERS_KEY = 'alhayat_users_v2';
-    const BG_KEY = 'alhayat_hospital_bg_v2';
+    const STORAGE_KEY = 'alhayat_hospital_v3';
+    const USERS_KEY = 'alhayat_users_v3';
+    const BG_KEY = 'alhayat_hospital_bg_v3';
 
-    // صورة افتراضية لمبنى مشفى حديث ويمكن استبدالها بصورة المشفى المحفوظة عندك بنقرة واحدة
     const DEFAULT_HOSPITAL_BG = 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=85';
 
     const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
-    // صور حقيقية لكل عيادة وقسم في الصفحة الرئيسية
     const defaultFacilities = [
       { id: 'clinics', label: 'العيادات الخارجية', tag: 'عيادات 101 - 110', img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80' },
       { id: 'surgery', label: 'غرف العمليات', tag: 'جراحة متقدمة', img: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80' },
@@ -1179,33 +1181,42 @@
     function loadUsers() {
       try {
         const raw = localStorage.getItem(USERS_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
       } catch {
         return [];
       }
     }
 
     function getHospitalBg() {
-      return localStorage.getItem(BG_KEY) || DEFAULT_HOSPITAL_BG;
+      try {
+        return localStorage.getItem(BG_KEY) || DEFAULT_HOSPITAL_BG;
+      } catch {
+        return DEFAULT_HOSPITAL_BG;
+      }
     }
 
     function applyHospitalBg() {
       const url = getHospitalBg();
       const authEl = document.getElementById('authView');
-      if (authEl) authEl.style.backgroundImage = `url('${url}')`;
+      if (authEl) authEl.style.backgroundImage = `url("${url}")`;
       const bannerEl = document.getElementById('homeHeroBanner');
-      if (bannerEl) bannerEl.style.backgroundImage = `url('${url}')`;
+      if (bannerEl) bannerEl.style.backgroundImage = `url("${url}")`;
     }
 
     let db = loadStore();
     let users = loadUsers();
     let currentUser = null;
     let currentTab = 'home';
-    let selectedAptDate = ds(new Date()); // التاريخ المختار من الروزنامة الكاملة
+    let selectedAptDate = ds(new Date());
     let aptDocId = null;
 
     function saveStore() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch {
+        showToast('تعذر حفظ التغييرات بسبب حجم البيانات');
+      }
       renderCurrentTab();
     }
 
@@ -1284,17 +1295,18 @@
 
     // تغيير صورة خلفية المشفى من اللابتوب
     const bgFileInput = document.getElementById('hospitalBgFileInput');
-    document.getElementById('changeHospitalBgLogin').onclick = () => bgFileInput.click();
     bgFileInput.addEventListener('change', async () => {
-      const dataUrl = await readImageFile(bgFileInput.files[0]);
+      const file = bgFileInput.files && bgFileInput.files[0];
+      if (!file) return;
+      const dataUrl = await readImageFile(file);
       if (dataUrl) {
         try {
           localStorage.setItem(BG_KEY, dataUrl);
-          applyHospitalBg();
-          showToast('تم تحديث صورة خلفية المشفى بنجاح');
         } catch {
-          showToast('حجم الصورة كبير جداً للتخزين، اختر صورة أصغر حجماً');
+          showToast('تم تطبيق الصورة مؤقتاً (حجم الصورة كبير للتخزين الدائم)');
         }
+        applyHospitalBg();
+        showToast('تم تغيير صورة خلفية المشفى بنجاح');
       }
       bgFileInput.value = '';
     });
@@ -1314,17 +1326,19 @@
 
     function openFormDialog({ title, fields, init = {}, allowImage = false, imageLabel = 'اختيار صورة من اللابتوب', onSave }) {
       const draft = { ...init };
+      const uniqueInputId = `imgUpload_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+
       modalBox.innerHTML = `
         <div class="modal-title">${esc(title)}</div>
         <form id="dynForm">
           ${allowImage ? `
             <div class="upload-box">
               <div id="imgPreview">${renderAvatar(draft, 94, '📷')}</div>
-              <label for="imgInput" class="upload-btn">
+              <label for="${uniqueInputId}" class="upload-btn">
                 <span>💻</span>
                 <span>${esc(imageLabel)}</span>
               </label>
-              <input type="file" accept="image/*" id="imgInput" class="hidden" />
+              <input type="file" accept="image/*" id="${uniqueInputId}" style="display:none;" />
               <span style="font-size:12px;color:var(--muted);">يتم حفظ الصورة تلقائياً في النظام</span>
             </div>
           ` : ''}
@@ -1360,9 +1374,9 @@
       document.getElementById('cancelModalBtn').onclick = closeModal;
 
       if (allowImage) {
-        const imgInput = document.getElementById('imgInput');
+        const imgInput = document.getElementById(uniqueInputId);
         imgInput.addEventListener('change', async () => {
-          const dataUrl = await readImageFile(imgInput.files[0]);
+          const dataUrl = await readImageFile(imgInput.files && imgInput.files[0]);
           if (dataUrl) {
             draft.img = dataUrl;
             document.getElementById('imgPreview').innerHTML = renderAvatar(draft, 94, '📷');
@@ -1440,21 +1454,20 @@
       document.getElementById('regMsg').classList.add('hidden');
     }
 
-    tabLoginBtn.onclick = () => switchAuthTab('login');
-    tabRegisterBtn.onclick = () => switchAuthTab('register');
+    tabLoginBtn.addEventListener('click', () => switchAuthTab('login'));
+    tabRegisterBtn.addEventListener('click', () => switchAuthTab('register'));
 
-    // إذا لم يكن هناك حسابات مسجلة بعد، افتح تبويب إنشاء حساب تلقائياً لتسهيل البدء
     if (users.length === 0) {
       switchAuthTab('register');
     }
 
-    document.getElementById('toggleLoginPass').onclick = () => {
+    document.getElementById('toggleLoginPass').addEventListener('click', () => {
       const inp = document.getElementById('loginPass');
       inp.type = inp.type === 'password' ? 'text' : 'password';
-    };
+    });
 
-    registerForm.onsubmit = (e) => {
-      e.preventDefault();
+    function handleRegisterSubmit(e) {
+      if (e) e.preventDefault();
       const fullName = document.getElementById('regFullName').value.trim();
       const username = document.getElementById('regUser').value.trim();
       const role = document.getElementById('regRole').value;
@@ -1463,42 +1476,54 @@
 
       if (!fullName || !username || !password) {
         msgEl.className = 'msg-box msg-err';
-        msgEl.textContent = 'يرجى إدخال جميع البيانات المطلوبة';
+        msgEl.textContent = 'يرجى تعبئة الاسم الكامل واسم المستخدم وكلمة المرور';
         msgEl.classList.remove('hidden');
         return;
       }
 
       if (users.some((u) => u.username.toLowerCase() === username.toLowerCase())) {
         msgEl.className = 'msg-box msg-err';
-        msgEl.textContent = 'اسم المستخدم مسجل مسبقاً، اختر اسماً آخر';
+        msgEl.textContent = 'اسم المستخدم مستخدم مسبقاً، اختر اسماً آخر';
         msgEl.classList.remove('hidden');
         return;
       }
 
       const newUser = { fullName, username, role, password };
       users.push(newUser);
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      try {
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      } catch {
+        // استمرار حتى لو تعذر التخزين المحلي
+      }
 
       registerForm.reset();
       switchAuthTab('login');
       document.getElementById('loginUser').value = username;
+      document.getElementById('loginPass').value = '';
       const loginMsg = document.getElementById('loginMsg');
       loginMsg.className = 'msg-box msg-ok';
       loginMsg.textContent = 'تم إنشاء الحساب بنجاح! أدخل كلمة المرور للدخول.';
       loginMsg.classList.remove('hidden');
-    };
+    }
 
-    loginForm.onsubmit = (e) => {
+    registerForm.addEventListener('submit', handleRegisterSubmit);
+    document.getElementById('submitRegisterBtn').addEventListener('click', (e) => {
       e.preventDefault();
+      handleRegisterSubmit(e);
+    });
+
+    function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
       const u = document.getElementById('loginUser').value.trim();
       const p = document.getElementById('loginPass').value;
       const msgEl = document.getElementById('loginMsg');
 
+      users = loadUsers();
       const found = users.find((acc) => acc.username.toLowerCase() === u.toLowerCase() && acc.password === p);
       if (!found) {
         msgEl.className = 'msg-box msg-err';
         msgEl.textContent = users.length === 0
-          ? 'لا يوجد حساب مسجل بعد. انتقل إلى "إنشاء حساب جديد" أولاً.'
+          ? 'لا يوجد حساب مسجل بعد. اضغط على "إنشاء حساب جديد" أولاً.'
           : 'اسم المستخدم أو كلمة المرور غير صحيحة';
         msgEl.classList.remove('hidden');
         return;
@@ -1514,14 +1539,21 @@
       currentTab = 'home';
       syncNavActive();
       renderCurrentTab();
-    };
+    }
 
-    document.getElementById('logoutBtn').onclick = () => {
+    loginForm.addEventListener('submit', handleLoginSubmit);
+    document.getElementById('submitLoginBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      handleLoginSubmit(e);
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
       currentUser = null;
       document.getElementById('appView').classList.add('hidden');
       document.getElementById('authView').classList.remove('hidden');
       document.getElementById('loginPass').value = '';
-    };
+      applyHospitalBg();
+    });
 
     function syncNavActive() {
       document.querySelectorAll('#navList .nav-item').forEach((btn) => {
@@ -1530,14 +1562,14 @@
     }
 
     document.querySelectorAll('#navList .nav-item').forEach((btn) => {
-      btn.onclick = () => {
+      btn.addEventListener('click', () => {
         currentTab = btn.dataset.tab;
         syncNavActive();
         renderCurrentTab();
-      };
+      });
     });
 
-    // ── 1. الصفحة الرئيسية (خلفية المشفى + إحصائيات + صور حقيقية لكل عيادة) ──
+    // ── 1. الصفحة الرئيسية ──
     function renderHome(container) {
       const todayCount = db.apt.filter((a) => a.date === ds(new Date())).length;
       const stats = [
@@ -1557,10 +1589,10 @@
                 <span>📅</span>
                 <span>حجز موعد جديد</span>
               </button>
-              <button type="button" class="btn-glass" id="changeBgHomeBtn">
+              <label for="hospitalBgFileInput" class="btn-glass">
                 <span>🖼️</span>
                 <span>تغيير صورة خلفية المشفى</span>
-              </button>
+              </label>
             </div>
           </div>
           <div style="position:relative;z-index:2;font-size:84px;color:var(--gold);">🏥</div>
@@ -1594,13 +1626,11 @@
         </div>
       `;
 
-      document.getElementById('quickAptBtn').onclick = () => {
+      document.getElementById('quickAptBtn').addEventListener('click', () => {
         currentTab = 'apt';
         syncNavActive();
         renderCurrentTab();
-      };
-
-      document.getElementById('changeBgHomeBtn').onclick = () => bgFileInput.click();
+      });
     }
 
     // ── 2. التخصصات والعيادات ──
@@ -1613,7 +1643,7 @@
       container.innerHTML = `
         <div class="page-header">
           <h2 class="page-title">التخصصات والعيادات</h2>
-          <button class="btn-add" id="addSpecBtn"><span class="plus">+</span><span>إضافة تخصص</span></button>
+          <button type="button" class="btn-add" id="addSpecBtn"><span class="plus">+</span><span>إضافة تخصص</span></button>
         </div>
         <div class="cards-grid">
           ${db.spec.map((s) => {
@@ -1627,8 +1657,8 @@
                 <div class="sub-muted">${esc(s.room)}</div>
                 <div style="margin-top:6px;font-size:14px;font-weight:700;color:var(--navy);">${docCount} أطباء</div>
                 <div class="row-actions" style="justify-content:center;margin-top:12px;">
-                  <button class="icon-btn edit-spec" title="تعديل">✏️</button>
-                  <button class="icon-btn del-spec" title="حذف">🗑️</button>
+                  <button type="button" class="icon-btn edit-spec" title="تعديل">✏️</button>
+                  <button type="button" class="icon-btn del-spec" title="حذف">🗑️</button>
                 </div>
               </div>
             `;
@@ -1636,7 +1666,7 @@
         </div>
       `;
 
-      document.getElementById('addSpecBtn').onclick = () => {
+      document.getElementById('addSpecBtn').addEventListener('click', () => {
         openFormDialog({
           title: 'إضافة تخصص جديد',
           fields,
@@ -1649,10 +1679,10 @@
             showToast('تمت إضافة التخصص بنجاح');
           },
         });
-      };
+      });
 
       container.querySelectorAll('.edit-spec').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           const id = btn.closest('[data-id]').dataset.id;
           const item = db.spec.find((x) => x.id === id);
           openFormDialog({
@@ -1667,20 +1697,20 @@
               showToast('تم تحديث التخصص');
             },
           });
-        };
+        });
       });
 
       container.querySelectorAll('.del-spec').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           const id = btn.closest('[data-id]').dataset.id;
           const item = db.spec.find((x) => x.id === id);
           const hasDocs = db.doc.some((d) => d.spec === id);
           askDel('spec', item, 'التخصص', hasDocs ? 'يوجد أطباء مسجلون في هذا التخصص، احذفهم أو انقلهم أولاً.' : null);
-        };
+        });
       });
     }
 
-    // ── 3. الأطباء (مع رفع صورة الطبيب من اللابتوب) ──
+    // ── 3. الأطباء ──
     function renderDoc(container) {
       const specOpts = db.spec.map((s) => [s.id, s.name]);
       const fields = [
@@ -1693,7 +1723,7 @@
       container.innerHTML = `
         <div class="page-header">
           <h2 class="page-title">الأطباء</h2>
-          <button class="btn-add" id="addDocBtn"><span class="plus">+</span><span>إضافة طبيب</span></button>
+          <button type="button" class="btn-add" id="addDocBtn"><span class="plus">+</span><span>إضافة طبيب</span></button>
         </div>
         <div class="cards-grid wide">
           ${db.doc.map((d) => {
@@ -1709,8 +1739,8 @@
                   <div style="font-size:13px;font-weight:700;margin-top:3px;">${patCount} مريض مسجل</div>
                 </div>
                 <div class="row-actions">
-                  <button class="icon-btn edit-doc" title="تعديل">✏️</button>
-                  <button class="icon-btn del-doc" title="حذف">🗑️</button>
+                  <button type="button" class="icon-btn edit-doc" title="تعديل">✏️</button>
+                  <button type="button" class="icon-btn del-doc" title="حذف">🗑️</button>
                 </div>
               </div>
             `;
@@ -1718,7 +1748,7 @@
         </div>
       `;
 
-      document.getElementById('addDocBtn').onclick = () => {
+      document.getElementById('addDocBtn').addEventListener('click', () => {
         if (!db.spec.length) {
           showToast('يرجى إضافة تخصص طبي أولاً');
           return;
@@ -1737,10 +1767,10 @@
             showToast('تمت إضافة الطبيب بنجاح');
           },
         });
-      };
+      });
 
       container.querySelectorAll('.edit-doc').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           const id = btn.closest('[data-id]').dataset.id;
           const item = db.doc.find((x) => x.id === id);
           openFormDialog({
@@ -1755,20 +1785,20 @@
               showToast('تم تحديث بيانات الطبيب');
             },
           });
-        };
+        });
       });
 
       container.querySelectorAll('.del-doc').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           const id = btn.closest('[data-id]').dataset.id;
           const item = db.doc.find((x) => x.id === id);
           const hasPats = db.pat.some((p) => p.doc === id);
           askDel('doc', item, 'الطبيب', hasPats ? 'لدى هذا الطبيب مرضى مسجلون، لا يمكن حذفه.' : null);
-        };
+        });
       });
     }
 
-    // ── 4. المرضى (مع رفع صورة المريض من اللابتوب) ──
+    // ── 4. المرضى ──
     function renderPat(container) {
       const docOpts = db.doc.map((d) => [d.id, `د. ${d.name}`]);
       const fields = [
@@ -1780,7 +1810,7 @@
       container.innerHTML = `
         <div class="page-header">
           <h2 class="page-title">المرضى</h2>
-          <button class="btn-add" id="addPatBtn"><span class="plus">+</span><span>تسجيل مريض</span></button>
+          <button type="button" class="btn-add" id="addPatBtn"><span class="plus">+</span><span>تسجيل مريض</span></button>
         </div>
         <div class="cards-grid wide">
           ${db.pat.map((p) => {
@@ -1794,8 +1824,8 @@
                   <div class="sub-muted">الطبيب: د. ${doc ? esc(doc.name) : ''}</div>
                 </div>
                 <div class="row-actions">
-                  <button class="icon-btn edit-pat" title="تعديل">✏️</button>
-                  <button class="icon-btn del-pat" title="حذف">🗑️</button>
+                  <button type="button" class="icon-btn edit-pat" title="تعديل">✏️</button>
+                  <button type="button" class="icon-btn del-pat" title="حذف">🗑️</button>
                 </div>
               </div>
             `;
@@ -1803,7 +1833,7 @@
         </div>
       `;
 
-      document.getElementById('addPatBtn').onclick = () => {
+      document.getElementById('addPatBtn').addEventListener('click', () => {
         if (!db.doc.length) {
           showToast('يرجى إضافة طبيب أولاً');
           return;
@@ -1820,10 +1850,10 @@
             showToast('تم تسجيل المريض بنجاح');
           },
         });
-      };
+      });
 
       container.querySelectorAll('.edit-pat').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           const id = btn.closest('[data-id]').dataset.id;
           const item = db.pat.find((x) => x.id === id);
           openFormDialog({
@@ -1838,19 +1868,19 @@
               showToast('تم تحديث بيانات المريض');
             },
           });
-        };
+        });
       });
 
       container.querySelectorAll('.del-pat').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           const id = btn.closest('[data-id]').dataset.id;
           const item = db.pat.find((x) => x.id === id);
           askDel('pat', item, 'المريض');
-        };
+        });
       });
     }
 
-    // ── 5. المواعيد والروزنامة الكاملة (اختيار اليوم والشهر والسنة) ──
+    // ── 5. المواعيد والروزنامة الكاملة ──
     function renderApt(container) {
       container.innerHTML = `<div class="page-header"><h2 class="page-title">المواعيد والروزنامة</h2></div>`;
       if (!db.doc.length) {
@@ -1865,7 +1895,6 @@
       const baseDate = parseDateLocal(selectedAptDate);
       const formattedHeaderDate = `${dayNames[baseDate.getDay()]}، ${baseDate.getDate()} ${monthNames[baseDate.getMonth()]} ${baseDate.getFullYear()}`;
 
-      // توليد 14 يوماً بدءاً من التاريخ المختار في الروزنامة
       const dates = Array.from({ length: 14 }, (_, i) => {
         const dt = new Date(baseDate);
         dt.setDate(baseDate.getDate() + i);
@@ -1901,7 +1930,7 @@
             const dStr = ds(dt);
             const active = dStr === selectedAptDate;
             return `
-              <button class="day-pill ${active ? 'active' : ''}" data-date="${dStr}">
+              <button type="button" class="day-pill ${active ? 'active' : ''}" data-date="${dStr}">
                 <div class="d-name">${dayNames[dt.getDay()]}</div>
                 <div class="d-num">${dt.getDate()}</div>
                 <div class="d-mon">${monthNames[dt.getMonth()]} ${dt.getFullYear()}</div>
@@ -1912,7 +1941,7 @@
 
         <div class="chips-row">
           ${db.doc.map((d) => `
-            <button class="chip-btn ${d.id === aptDocId ? 'active' : ''}" data-doc="${esc(d.id)}">د. ${esc(d.name)}</button>
+            <button type="button" class="chip-btn ${d.id === aptDocId ? 'active' : ''}" data-doc="${esc(d.id)}">د. ${esc(d.name)}</button>
           `).join('')}
         </div>
 
@@ -1925,7 +1954,7 @@
             const icon = a ? (a.st === 'تمت' ? '✅' : '🕒') : '🕒';
             const label = a ? (pat ? pat.name : 'مريض') : 'متاح للحجز';
             return `
-              <button class="slot-card ${a ? 'booked' : ''}" data-time="${t}">
+              <button type="button" class="slot-card ${a ? 'booked' : ''}" data-time="${t}">
                 <div style="display:flex;align-items:center;gap:6px;">
                   <span>${icon}</span>
                   <span class="bold-16">${t}</span>
@@ -1939,34 +1968,34 @@
         </div>
       `;
 
-      document.getElementById('fullCalendarInput').onchange = (e) => {
+      document.getElementById('fullCalendarInput').addEventListener('change', (e) => {
         if (e.target.value) {
           selectedAptDate = e.target.value;
           renderApt(container);
         }
-      };
+      });
 
-      document.getElementById('todayJumpBtn').onclick = () => {
+      document.getElementById('todayJumpBtn').addEventListener('click', () => {
         selectedAptDate = ds(new Date());
         renderApt(container);
-      };
+      });
 
       container.querySelectorAll('.day-pill').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           selectedAptDate = btn.dataset.date;
           renderApt(container);
-        };
+        });
       });
 
       container.querySelectorAll('.chip-btn').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           aptDocId = btn.dataset.doc;
           renderApt(container);
-        };
+        });
       });
 
       container.querySelectorAll('.slot-card').forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           const t = btn.dataset.time;
           const existing = bookedMap[t];
           if (!existing) {
@@ -2023,7 +2052,7 @@
               showToast('تم تأكيد إتمام الزيارة');
             };
           }
-        };
+        });
       });
     }
 
@@ -2076,37 +2105,4 @@
                 <div>مكافآت: <strong>${fmt(n(d.bon))}</strong></div>
                 <div>خصومات: <strong>${fmt(n(d.ded))}</strong></div>
                 <div class="bold-16">الصافي: ${fmt(net(d))} ${kCur}</div>
-                <span class="status-chip ${isPaid ? 'paid' : 'unpaid'}">${isPaid ? 'مصروف' : 'غير مصروف'}</span>
-                <div class="row-actions">
-                  <button class="icon-btn edit-sal" title="تعديل الراتب">✏️</button>
-                  <button class="icon-btn toggle-paid" title="${isPaid ? 'إلغاء الصرف' : 'صرف الراتب'}">${isPaid ? '↩️' : '💵'}</button>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      container.querySelectorAll('.edit-sal').forEach((btn) => {
-        btn.onclick = () => {
-          const id = btn.closest('[data-id]').dataset.id;
-          const doc = db.doc.find((x) => x.id === id);
-          openFormDialog({
-            title: `تعديل راتب د. ${doc.name}`,
-            fields: [
-              { k: 'sal', label: 'الراتب الأساسي', num: true },
-              { k: 'bon', label: 'مكافآت', num: true },
-              { k: 'ded', label: 'خصومات', num: true },
-            ],
-            init: doc,
-            onSave: (m) => {
-              Object.assign(doc, m);
-              saveStore();
-              showToast('تم تحديث تفاصيل الراتب');
-            },
-          });
-        };
-      });
-
-      container.querySelectorAll('.toggle-paid').forEach((btn) => {
-        btn.onclick 
+                <span class="status-chip ${isPaid ? 'paid' : 'unpaid
