@@ -1,1024 +1,200 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مشفى الحياة</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Tahoma, Arial, sans-serif;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    linear-gradient(rgba(5, 25, 45, .78), rgba(5, 25, 45, .88)),
-    url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=85")
-    center/cover fixed;
-  color: #fff;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 18px;
-  background: #16a6a1;
-  color: white;
-  font-weight: bold;
-}
-
-button:hover {
-  background: #118781;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.auth-container {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 35px;
-  border-radius: 20px;
-  background: rgba(7, 31, 52, .94);
-  border: 1px solid rgba(255,255,255,.18);
-  box-shadow: 0 15px 45px rgba(0,0,0,.4);
-}
-
-.logo {
-  text-align: center;
-  font-size: 35px;
-  margin-bottom: 10px;
-}
-
-.auth-card h2 {
-  text-align: center;
-  margin-bottom: 25px;
-  color: #55d5ce;
-}
-
-.field {
-  margin-bottom: 16px;
-}
-
-.field label {
-  display: block;
-  margin-bottom: 7px;
-}
-
-.field input, .field select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #456176;
-  background: #f7fbff;
-  color: #173047;
-}
-
-.auth-card button {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.auth-switch {
-  text-align: center;
-  margin-top: 20px;
-  color: #d6e5ef;
-}
-
-.auth-switch span {
-  color: #55d5ce;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-#errorMessage {
-  color: #ffaaaa;
-  margin-top: 12px;
-  text-align: center;
-}
-
-#app {
-  min-height: 100vh;
-  background: rgba(5, 22, 38, .92);
-}
-
-header {
-  padding: 18px 25px;
-  background: #09263d;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  border-bottom: 2px solid #16a6a1;
-}
-
-header h1 {
-  color: #55d5ce;
-}
-
-.layout {
-  display: flex;
-  min-height: calc(100vh - 75px);
-}
-
-.sidebar {
-  width: 230px;
-  padding: 20px 12px;
-  background: #0b304b;
-}
-
-.sidebar button {
-  display: block;
-  width: 100%;
-  text-align: right;
-  margin-bottom: 10px;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,.12);
-}
-
-.sidebar button:hover,
-.sidebar button.active {
-  background: #147f83;
-}
-
-main {
-  flex: 1;
-  padding: 25px;
-  min-width: 0;
-}
-
-.section {
-  display: none;
-}
-
-.section.active {
-  display: block;
-}
-
-.section h2 {
-  margin-bottom: 20px;
-  color: #55d5ce;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 18px;
-  margin-bottom: 25px;
-}
-
-.stat-card, .panel {
-  background: #123650;
-  padding: 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(255,255,255,.1);
-}
-
-.stat-card h3 {
-  color: #b8d2e2;
-  margin-bottom: 12px;
-}
-
-.stat-card strong {
-  font-size: 30px;
-  color: #55d5ce;
-}
-
-.panel {
-  margin-bottom: 20px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
-}
-
-.form-grid input, .form-grid select {
-  width: 100%;
-  padding: 12px;
-  border-radius: 8px;
-  border: 0;
-  color: #173047;
-}
-
-.item-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.item {
-  background: #19435e;
-  border-radius: 12px;
-  overflow: hidden;
-  padding-bottom: 15px;
-}
-
-.item img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  background: #dce8ef;
-}
-
-.item h3, .item p {
-  padding: 5px 14px;
-}
-
-.item button {
-  margin: 10px 14px 0;
-  background: #b94b4b;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 15px;
-  background: #19435e;
-}
-
-th, td {
-  padding: 12px;
-  border: 1px solid #41647a;
-  text-align: right;
-}
-
-th {
-  background: #0c5965;
-}
-
-@media(max-width: 700px) {
-  .layout {
-    flex-direction: column;
-  }
-  .sidebar {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  .sidebar button {
-    margin: 0;
-  }
-  main {
-    padding: 15px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشفى الحياة</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div id="authScreen" class="auth-container">
-  <div class="auth-card">
-    <div class="logo">🏥</div>
-    <h2>مشفى الحياة</h2>
-
-    <div id="registerForm">
-      <h3 style="margin-bottom:18px">إنشاء حساب جديد</h3>
-
-      <div class="field">
-        <label>اسم المستخدم</label>
-        <input id="regUsername" type="text" placeholder="أدخل اسم المستخدم">
-      </div>
-
-      <div class="field">
-        <label>كلمة المرور</label>
-        <input id="regPassword" type="password" placeholder="أنشئ كلمة مرور">
-      </div>
-
-      <button onclick="registerUser()">إنشاء الحساب</button>
-
-      <p class="auth-switch">
-        لديك حساب؟
-        <span onclick="showLogin()">تسجيل الدخول</span>
-      </p>
-    </div>
-
-    <div id="loginForm" class="hidden">
-      <h3 style="margin-bottom:18px">تسجيل الدخول</h3>
-
-      <div class="field">
-        <label>اسم المستخدم</label>
-        <input id="loginUsername" type="text" placeholder="اسم المستخدم">
-      </div>
-
-      <div class="field">
-        <label>كلمة المرور</label>
-        <input id="loginPassword" type="password" placeholder="كلمة المرور">
-      </div>
-
-      <button onclick="loginUser()">دخول إلى النظام</button>
-
-      <p class="auth-switch">
-        ليس لديك حساب؟
-        <span onclick="showRegister()">إنشاء حساب</span>
-      </p>
-    </div>
-
-    <p id="errorMessage"></p>
-  </div>
-</div>
-<div id="app" class="hidden">
-
-  <header>
-    <h1>🏥 مشفى الحياة</h1>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✚</span>
     <div>
-      <span id="welcomeUser">أهلاً بك</span>
-      <button onclick="logout()">تسجيل الخروج</button>
+      <h1>مشفى الحياة</h1>
+      <small>نظام إدارة المشفى</small>
     </div>
-  </header>
-
-  <div class="layout">
-
-    <aside class="sidebar">
-      <button class="active" onclick="showSection('dashboard', this)">🏠 الرئيسية</button>
-      <button onclick="showSection('doctors', this)">👨‍⚕️ الأطباء والممرضون</button>
-      <button onclick="showSection('patients', this)">🧑‍🤝‍🧑 المرضى</button>
-      <button onclick="showSection('clinics', this)">🏥 العيادات</button>
-      <button onclick="showSection('appointments', this)">📅 المواعيد</button>
-      <button onclick="showSection('accounting', this)">💰 المحاسبة</button>
-    </aside>
-
-    <main>
-
-      <!-- الرئيسية -->
-      <section id="dashboard" class="section active">
-        <h2>لوحة التحكم الرئيسية</h2>
-
-        <div class="cards">
-          <div class="stat-card">
-            <h3>عدد الأطباء والممرضين</h3>
-            <strong id="doctorCount">0</strong>
-          </div>
-
-          <div class="stat-card">
-            <h3>عدد المرضى</h3>
-            <strong id="patientCount">0</strong>
-          </div>
-
-          <div class="stat-card">
-            <h3>عدد العيادات</h3>
-            <strong id="clinicCount">0</strong>
-          </div>
-
-          <div class="stat-card">
-            <h3>عدد المواعيد</h3>
-            <strong id="appointmentCount">0</strong>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>مرحباً بك في نظام إدارة مشفى الحياة</h3>
-          <p style="margin-top:12px">
-            يمكنك إدارة الأطباء والمرضى والعيادات والمواعيد
-            ومتابعة الحسابات من خلال القائمة الجانبية.
-          </p>
-        </div>
-      </section>
-
-      <!-- الأطباء والممرضون -->
-      <section id="doctors" class="section">
-        <h2>إدارة الأطباء والممرضين</h2>
-
-        <div class="panel">
-          <h3>إضافة طبيب أو ممرض</h3>
-
-          <div class="form-grid" style="margin-top:15px">
-            <input id="staffName" placeholder="الاسم الكامل">
-
-            <select id="staffType">
-              <option value="طبيب">طبيب</option>
-              <option value="ممرض">ممرض</option>
-            </select>
-
-            <input id="staffSpecialty" placeholder="الاختصاص أو القسم">
-
-            <input id="staffSalary" type="number" placeholder="الراتب">
-
-            <input id="staffFee" type="number" placeholder="أجرة المعاينة">
-
-            <input id="staffPhoto" type="file" accept="image/*">
-          </div>
-
-          <button onclick="addStaff()" style="margin-top:15px">
-            إضافة
-          </button>
-        </div>
-
-        <div id="staffList" class="item-list"></div>
-      </section>
-
-      <!-- المرضى -->
-      <section id="patients" class="section">
-        <h2>إدارة المرضى</h2>
-
-        <div class="panel">
-          <h3>إضافة مريض جديد</h3>
-
-          <div class="form-grid" style="margin-top:15px">
-            <input id="patientName" placeholder="اسم المريض">
-
-            <input id="patientAge" type="number" placeholder="العمر">
-
-            <select id="patientDoctor">
-              <option value="">اختر الطبيب</option>
-            </select>
-
-            <input id="patientCondition" placeholder="الحالة أو الملاحظات">
-
-            <input id="patientPhoto" type="file" accept="image/*">
-          </div>
-
-          <button onclick="addPatient()" style="margin-top:15px">
-            إضافة المريض
-          </button>
-        </div>
-
-        <div id="patientList" class="item-list"></div>
-      </section>
-
-      <!-- العيادات -->
-      <section id="clinics" class="section">
-        <h2>إدارة العيادات</h2>
-
-        <div class="panel">
-          <h3>إضافة عيادة</h3>
-
-          <div class="form-grid" style="margin-top:15px">
-            <input id="clinicName" placeholder="اسم العيادة">
-
-            <input id="clinicDescription" placeholder="وصف العيادة">
-
-            <input id="clinicPhoto" type="file" accept="image/*">
-          </div>
-
-          <button onclick="addClinic()" style="margin-top:15px">
-            إضافة العيادة
-          </button>
-        </div>
-
-        <div id="clinicList" class="item-list"></div>
-      </section>
-
-      <!-- المواعيد -->
-      <section id="appointments" class="section">
-        <h2>إدارة المواعيد</h2>
-
-        <div class="panel">
-          <h3>حجز موعد جديد</h3>
-
-          <div class="form-grid" style="margin-top:15px">
-            <input id="appointmentPatient" placeholder="اسم المريض">
-
-            <select id="appointmentDoctor">
-              <option value="">اختر الطبيب</option>
-            </select>
-
-            <input id="appointmentDate" type="date">
-
-            <input id="appointmentTime" type="time">
-          </div>
-
-          <button onclick="addAppointment()" style="margin-top:15px">
-            حجز الموعد
-          </button>
-        </div>
-
-        <div class="panel">
-          <h3>المواعيد المسجلة</h3>
-          <div id="appointmentList"></div>
-        </div>
-      </section>
-
-      <!-- المحاسبة -->
-      <section id="accounting" class="section">
-        <h2>المحاسبة والإيرادات</h2>
-
-        <div class="cards">
-          <div class="stat-card">
-            <h3>إجمالي رواتب الكادر</h3>
-            <strong id="totalSalaries">0</strong>
-            <p>ليرة سورية</p>
-          </div>
-
-          <div class="stat-card">
-            <h3>إجمالي أجور المعاينات</h3>
-            <strong id="totalFees">0</strong>
-            <p>ليرة سورية</p>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>تسجيل مصروف جديد</h3>
-
-          <div class="form-grid" style="margin-top:15px">
-            <input id="expenseName" placeholder="اسم المصروف">
-
-            <input id="expenseAmount" type="number" placeholder="المبلغ">
-          </div>
-
-          <button onclick="addExpense()" style="margin-top:15px">
-            تسجيل المصروف
-          </button>
-
-          <div id="expenseList"></div>
-        </div>
-      </section>
-
-    </main>
   </div>
+  <div class="role-box">
+    <label for="roleSelect">وضع العرض:</label>
+    <select id="roleSelect">
+      <option value="admin">مدير</option>
+      <option value="accountant">محاسب</option>
+      <option value="user">مستخدم</option>
+    </select>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <button class="nav active" data-page="home">🏠 الرئيسية</button>
+    <button class="nav" data-page="doctors">👨‍⚕️ الأطباء</button>
+    <button class="nav" data-page="patients">🧑‍🤝‍🧑 المرضى</button>
+    <button class="nav" data-page="appointments">📅 المواعيد</button>
+    <button class="nav" data-page="clinics">🏥 العيادات</button>
+    <button class="nav" data-page="equipment">🩺 المعدات</button>
+    <button class="nav finance-nav" data-page="accounting">💰 المحاسبة</button>
+  </aside>
+
+  <main class="main">
+
+    <section id="home" class="page">
+      <div class="hero">
+        <div>
+          <span class="hero-label">مرحباً بكم في</span>
+          <h2>مشفى الحياة</h2>
+          <p>رعاية طبية متكاملة وإدارة أكثر تنظيماً</p>
+        </div>
+        <div class="hero-symbol">✚</div>
+      </div>
+
+      <div class="stats">
+        <article class="stat"><span>الأطباء</span><strong id="statDoctors">0</strong></article>
+        <article class="stat"><span>المرضى</span><strong id="statPatients">0</strong></article>
+        <article class="stat"><span>المواعيد</span><strong id="statAppointments">0</strong></article>
+        <article class="stat"><span>العيادات</span><strong id="statClinics">0</strong></article>
+      </div>
+
+      <div class="stats finance-only">
+        <article class="stat"><span>الإيرادات</span><strong id="statRevenue">0</strong><small>ل.س</small></article>
+        <article class="stat"><span>المصروفات</span><strong id="statExpenses">0</strong><small>ل.س</small></article>
+        <article class="stat"><span>الصافي</span><strong id="statProfit">0</strong><small>ل.س</small></article>
+      </div>
+
+      <div class="panel welcome">
+        <h3>أهلاً بك في نظام مشفى الحياة</h3>
+        <p>اختر القسم الذي تريد إدارته من القائمة الجانبية.</p>
+      </div>
+    </section>
+
+    <section id="doctors" class="page hidden">
+      <div class="panel">
+        <h2>إدارة الأطباء</h2>
+        <form id="doctorForm" class="form-grid">
+          <input id="doctorName" placeholder="اسم الطبيب" required>
+          <input id="doctorSpecialty" placeholder="الاختصاص" required>
+          <input id="doctorSalary" type="number" min="0" placeholder="الراتب بالليرة" required>
+          <input id="doctorFee" type="number" min="0" placeholder="أجرة المعاينة" required>
+          <input id="doctorPhoto" type="url" placeholder="رابط صورة الطبيب (اختياري)">
+          <div class="form-actions">
+            <button type="submit" id="doctorSubmit">إضافة طبيب</button>
+            <button type="button" class="btn-muted hidden" id="doctorCancel">إلغاء</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الصورة</th><th>الاسم</th><th>الاختصاص</th><th>الراتب</th><th>المعاينة</th><th>عدد المرضى</th><th>الإجراءات</th></tr></thead>
+            <tbody id="doctorsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="patients" class="page hidden">
+      <div class="panel">
+        <h2>إدارة المرضى</h2>
+        <form id="patientForm" class="form-grid">
+          <input id="patientName" placeholder="اسم المريض" required>
+          <input id="patientAge" type="number" min="0" placeholder="العمر" required>
+          <select id="patientDoctor" required><option value="">اختر الطبيب</option></select>
+          <input id="patientCondition" placeholder="الحالة المرضية">
+          <input id="patientPhoto" type="url" placeholder="رابط صورة المريض (اختياري)">
+          <div class="form-actions">
+            <button type="submit" id="patientSubmit">إضافة مريض</button>
+            <button type="button" class="btn-muted hidden" id="patientCancel">إلغاء</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الصورة</th><th>الاسم</th><th>العمر</th><th>الطبيب</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+            <tbody id="patientsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="appointments" class="page hidden">
+      <div class="panel">
+        <h2>المواعيد والحجوزات</h2>
+        <form id="appointmentForm" class="form-grid">
+          <select id="appointmentPatient" required><option value="">اختر المريض</option></select>
+          <select id="appointmentDoctor" required><option value="">اختر الطبيب</option></select>
+          <input id="appointmentDate" type="date" required>
+          <input id="appointmentTime" type="time" required>
+          <div class="form-actions"><button type="submit">حجز الموعد</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المريض</th><th>الطبيب</th><th>التاريخ</th><th>الوقت</th><th>الإجراء</th></tr></thead>
+            <tbody id="appointmentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinics" class="page hidden">
+      <div class="panel">
+        <h2>العيادات والاختصاصات</h2>
+        <form id="clinicForm" class="form-grid">
+          <input id="clinicName" placeholder="اسم العيادة" required>
+          <input id="clinicDescription" placeholder="وصف العيادة">
+          <div class="form-actions"><button type="submit">إضافة عيادة</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>اسم العيادة</th><th>الوصف</th><th>الإجراء</th></tr></thead>
+            <tbody id="clinicsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipment" class="page hidden">
+      <div class="panel">
+        <h2>الأجهزة والمعدات الطبية</h2>
+        <form id="equipmentForm" class="form-grid">
+          <input id="equipmentName" placeholder="اسم الجهاز" required>
+          <input id="equipmentQuantity" type="number" min="0" placeholder="الكمية" required>
+          <input id="equipmentDescription" placeholder="الوصف أو الحالة">
+          <div class="form-actions"><button type="submit">إضافة جهاز</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الجهاز</th><th>الكمية</th><th>الوصف</th><th>الإجراء</th></tr></thead>
+            <tbody id="equipmentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="accounting" class="page hidden">
+      <div class="panel">
+        <h2>المحاسبة المالية</h2>
+        <form id="financeForm" class="form-grid">
+          <select id="financeType">
+            <option value="revenue">إيراد</option>
+            <option value="expense">مصروف</option>
+          </select>
+          <input id="financeName" placeholder="البيان" required>
+          <input id="financeAmount" type="number" min="0.01" step="0.01" placeholder="المبلغ بالليرة السورية" required>
+          <input id="financeDate" type="date" required>
+          <div class="form-actions"><button type="submit">تسجيل الحركة</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>النوع</th><th>البيان</th><th>المبلغ</th><th>التاريخ</th><th>الإجراء</th></tr></thead>
+            <tbody id="financeTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <p id="notice" class="notice" role="status"></p>
+    <footer>© مشفى الحياة - نظام الإدارة</footer>
+  </main>
 </div>
-<script>
-const $ = id => document.getElementById(id);
 
-let staff = JSON.parse(localStorage.getItem("hayat_staff") || "[]");
-let patients = JSON.parse(localStorage.getItem("hayat_patients") || "[]");
-let clinics = JSON.parse(localStorage.getItem("hayat_clinics") || "[]");
-let appointments = JSON.parse(localStorage.getItem("hayat_appointments") || "[]");
-let expenses = JSON.parse(localStorage.getItem("hayat_expenses") || "[]");
-
-function saveData() {
-  localStorage.setItem("hayat_staff", JSON.stringify(staff));
-  localStorage.setItem("hayat_patients", JSON.stringify(patients));
-  localStorage.setItem("hayat_clinics", JSON.stringify(clinics));
-  localStorage.setItem("hayat_appointments", JSON.stringify(appointments));
-  localStorage.setItem("hayat_expenses", JSON.stringify(expenses));
-}
-
-function showRegister() {
-  $("registerForm").classList.remove("hidden");
-  $("loginForm").classList.add("hidden");
-  $("errorMessage").textContent = "";
-}
-
-function showLogin() {
-  $("registerForm").classList.add("hidden");
-  $("loginForm").classList.remove("hidden");
-  $("errorMessage").textContent = "";
-}
-
-function registerUser() {
-  const username = $("regUsername").value.trim();
-  const password = $("regPassword").value;
-
-  if (!username || !password) {
-    $("errorMessage").textContent = "يرجى إدخال اسم المستخدم وكلمة المرور";
-    return;
-  }
-
-  if (password.length < 6) {
-    $("errorMessage").textContent = "كلمة المرور يجب أن تكون 6 أحرف على الأقل";
-    return;
-  }
-
-  let users = JSON.parse(localStorage.getItem("hayat_users") || "[]");
-
-  if (users.some(u => u.username === username)) {
-    $("errorMessage").textContent = "اسم المستخدم موجود مسبقاً";
-    return;
-  }
-
-  users.push({ username, password });
-  localStorage.setItem("hayat_users", JSON.stringify(users));
-
-  $("loginUsername").value = username;
-  $("loginPassword").value = "";
-  showLogin();
-  $("errorMessage").textContent = "تم إنشاء الحساب بنجاح، سجل دخولك الآن";
-}
-
-function loginUser() {
-  const username = $("loginUsername").value.trim();
-  const password = $("loginPassword").value;
-
-  const users = JSON.parse(localStorage.getItem("hayat_users") || "[]");
-
-  const user = users.find(u =>
-    u.username === username && u.password === password
-  );
-
-  if (!user) {
-    $("errorMessage").textContent = "اسم المستخدم أو كلمة المرور غير صحيحة";
-    return;
-  }
-
-  localStorage.setItem("hayat_current_user", username);
-
-  $("authScreen").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("welcomeUser").textContent = "أهلاً " + username;
-
-  renderAll();
-}
-
-function logout() {
-  localStorage.removeItem("hayat_current_user");
-  $("app").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-  showLogin();
-}
-
-function showSection(id, button) {
-  document.querySelectorAll(".section").forEach(s =>
-    s.classList.remove("active")
-  );
-
-  document.querySelectorAll(".sidebar button").forEach(b =>
-    b.classList.remove("active")
-  );
-
-  $(id).classList.add("active");
-  button.classList.add("active");
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function readPhoto(input, callback) {
-  const file = input.files[0];
-
-  if (!file) {
-    callback("");
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    alert("يرجى اختيار ملف صورة");
-    input.value = "";
-    return;
-  }
-
-  if (file.size > 700000) {
-    alert("حجم الصورة كبير. اختر صورة أصغر من 700 كيلوبايت");
-    input.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => callback(reader.result);
-  reader.readAsDataURL(file);
-}
-
-function addStaff() {
-  const name = $("staffName").value.trim();
-  const type = $("staffType").value;
-  const specialty = $("staffSpecialty").value.trim();
-  const salary = Number($("staffSalary").value) || 0;
-  const fee = Number($("staffFee").value) || 0;
-
-  if (!name) {
-    alert("أدخل اسم الطبيب أو الممرض");
-    return;
-  }
-
-  readPhoto($("staffPhoto"), photo => {
-    staff.push({
-      id: Date.now(),
-      name,
-      type,
-      specialty,
-      salary,
-      fee,
-      photo
-    });
-
-    saveData();
-    $("staffName").value = "";
-    $("staffSpecialty").value = "";
-    $("staffSalary").value = "";
-    $("staffFee").value = "";
-    $("staffPhoto").value = "";
-
-    renderAll();
-    alert("تمت الإضافة بنجاح");
-  });
-}
-
-function deleteStaff(id) {
-  if (!confirm("هل تريد حذف هذا الموظف؟")) return;
-
-  staff = staff.filter(s => s.id !== id);
-  saveData();
-  renderAll();
-}
-
-function addPatient() {
-  const name = $("patientName").value.trim();
-  const age = $("patientAge").value;
-  const doctorId = $("patientDoctor").value;
-  const condition = $("patientCondition").value.trim();
-
-  if (!name) {
-    alert("أدخل اسم المريض");
-    return;
-  }
-
-  readPhoto($("patientPhoto"), photo => {
-    patients.push({
-      id: Date.now(),
-      name,
-      age,
-      doctorId,
-      condition,
-      photo
-    });
-
-    saveData();
-
-    $("patientName").value = "";
-    $("patientAge").value = "";
-    $("patientCondition").value = "";
-    $("patientPhoto").value = "";
-
-    renderAll();
-    alert("تم تسجيل المريض بنجاح");
-  });
-}
-
-function deletePatient(id) {
-  if (!confirm("هل تريد حذف هذا المريض؟")) return;
-
-  patients = patients.filter(p => p.id !== id);
-  saveData();
-  renderAll();
-}
-
-function addClinic() {
-  const name = $("clinicName").value.trim();
-  const description = $("clinicDescription").value.trim();
-
-  if (!name) {
-    alert("أدخل اسم العيادة");
-    return;
-  }
-
-  readPhoto($("clinicPhoto"), photo => {
-    clinics.push({
-      id: Date.now(),
-      name,
-      description,
-      photo
-    });
-
-    saveData();
-
-    $("clinicName").value = "";
-    $("clinicDescription").value = "";
-    $("clinicPhoto").value = "";
-
-    renderAll();
-    alert("تمت إضافة العيادة");
-  });
-}
-
-function deleteClinic(id) {
-  if (!confirm("هل تريد حذف العيادة؟")) return;
-
-  clinics = clinics.filter(c => c.id !== id);
-  saveData();
-  renderAll();
-}
-
-function addAppointment() {
-  const patient = $("appointmentPatient").value.trim();
-  const doctorId = $("appointmentDoctor").value;
-  const date = $("appointmentDate").value;
-  const time = $("appointmentTime").value;
-
-  if (!patient || !doctorId || !date || !time) {
-    alert("يرجى تعبئة جميع معلومات الموعد");
-    return;
-  }
-
-  const doctor = staff.find(s =>
-    String(s.id) === String(doctorId)
-  );
-
-  if (!doctor || doctor.type !== "طبيب") {
-    alert("اختر طبيباً صحيحاً");
-    return;
-  }
-
-  appointments.push({
-    id: Date.now(),
-    patient,
-    doctorId,
-    doctorName: doctor.name,
-    date,
-    time
-  });
-
-  saveData();
-
-  $("appointmentPatient").value = "";
-  $("appointmentDate").value = "";
-  $("appointmentTime").value = "";
-
-  renderAll();
-  alert("تم حجز الموعد بنجاح");
-}
-
-function deleteAppointment(id) {
-  if (!confirm("هل تريد حذف الموعد؟")) return;
-
-  appointments = appointments.filter(a => a.id !== id);
-  saveData();
-  renderAll();
-}
-
-function addExpense() {
-  const name = $("expenseName").value.trim();
-  const amount = Number($("expenseAmount").value);
-
-  if (!name || !Number.isFinite(amount) || amount <= 0) {
-    alert("أدخل اسم المصروف ومبلغاً صحيحاً");
-    return;
-  }
-
-  expenses.push({
-    id: Date.now(),
-    name,
-    amount
-  });
-
-  saveData();
-
-  $("expenseName").value = "";
-  $("expenseAmount").value = "";
-
-  renderAll();
-  alert("تم تسجيل المصروف");
-}
-
-function deleteExpense(id) {
-  if (!confirm("هل تريد حذف المصروف؟")) return;
-
-  expenses = expenses.filter(e => e.id !== id);
-  saveData();
-  renderAll();
-}
-
-function renderStaff() {
-  $("staffList").innerHTML = staff.map(s => `
-    <div class="item">
-      <img src="${s.photo || "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600"}" alt="صورة الموظف">
-      <h3>${escapeHTML(s.name)}</h3>
-      <p>الصفة: ${escapeHTML(s.type)}</p>
-      <p>الاختصاص: ${escapeHTML(s.specialty)}</p>
-      <p>الراتب: ${s.salary} ل.س</p>
-      <p>أجرة المعاينة: ${s.fee} ل.س</p>
-      <button onclick="deleteStaff(${s.id})">حذف</button>
-    </div>
-  `).join("");
-
-  const doctors = staff.filter(s => s.type === "طبيب");
-
-  $("patientDoctor").innerHTML =
-    '<option value="">اختر الطبيب</option>' +
-    doctors.map(d =>
-      `<option value="${d.id}">${escapeHTML(d.name)}</option>`
-    ).join("");
-
-  $("appointmentDoctor").innerHTML =
-    '<option value="">اختر الطبيب</option>' +
-    doctors.map(d =>
-      `<option value="${d.id}">${escapeHTML(d.name)}</option>`
-    ).join("");
-}
-
-function renderPatients() {
-  $("patientList").innerHTML = patients.map(p => `
-    <div class="item">
-      <img src="${p.photo || "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600"}" alt="صورة المريض">
-      <h3>${escapeHTML(p.name)}</h3>
-      <p>العمر: ${escapeHTML(p.age || "غير محدد")}</p>
-      <p>الطبيب: ${escapeHTML(
-        staff.find(s => String(s.id) === String(p.doctorId))?.name || "غير محدد"
-      )}</p>
-      <p>ملاحظات: ${escapeHTML(p.condition)}</p>
-      <button onclick="deletePatient(${p.id})">حذف</button>
-    </div>
-  `).join("");
-}
-
-function renderClinics() {
-  $("clinicList").innerHTML = clinics.map(c => `
-    <div class="item">
-      <img src="${c.photo || "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600"}" alt="صورة العيادة">
-      <h3>${escapeHTML(c.name)}</h3>
-      <p>${escapeHTML(c.description)}</p>
-      <button onclick="deleteClinic(${c.id})">حذف</button>
-    </div>
-  `).join("");
-}
-
-function renderAppointments() {
-  $("appointmentList").innerHTML = appointments.length
-    ? `
-      <table>
-        <thead>
-          <tr>
-            <th>المريض</th>
-            <th>الطبيب</th>
-            <th>التاريخ</th>
-            <th>الوقت</th>
-            <th>إجراء</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${appointments.map(a => `
-            <tr>
-              <td>${escapeHTML(a.patient)}</td>
-              <td>${escapeHTML(a.doctorName)}</td>
-              <td>${escapeHTML(a.date)}</td>
-              <td>${escapeHTML(a.time)}</td>
-              <td><button onclick="deleteAppointment(${a.id})">حذف</button></td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    `
-    : "<p>لا توجد مواعيد مسجلة حالياً</p>";
-}
-
-function renderAccounting() {
-  const salaries = staff.reduce((sum, s) => sum + s.salary, 0);
-
-  const fees = appointments.reduce((sum, a) => {
-    const doctor = staff.find(s => String(s.id) === String(a.doctorId));
-    return sum + (doctor ? doctor.fee : 0);
-  }, 0);
-
-  $("totalSalaries").textContent = salaries.toLocaleString("en-US");
-  $("totalFees").textContent = fees.toLocaleString("en-US");
-
-  $("expenseList").innerHTML = expenses.map(e => `
-    <div class="panel">
-      ${escapeHTML(e.name)} — ${e.amount.toLocaleString("en-US")} ل.س
-      <button onclick="deleteExpense(${e.id})">حذف</button>
-    </div>
-  `).join("");
-}
-
-function renderAll() {
-  $("doctorCount").textContent = staff.length;
-  $("patientCount").textContent = patients.length;
-  $("clinicCount").textContent = clinics.length;
-  $("appointmentCount").textContent = appointments.length;
-
-  renderStaff();
-  renderPatients();
-  renderClinics();
-  renderAppointments();
-  renderAccounting();
-}
-
-// استعادة تسجيل الدخول عند تحديث الصفحة
-window.addEventListener("DOMContentLoaded", () => {
-  const currentUser = localStorage.getItem("hayat_current_user");
-
-  if (currentUser) {
-    $("authScreen").classList.add("hidden");
-    $("app").classList.remove("hidden");
-    $("welcomeUser").textContent = "أهلاً " + currentUser;
-    renderAll();
-  } else {
-    $("authScreen").classList.remove("hidden");
-    $("app").classList.add("hidden");
-    showRegister();
-  }
-});
-</script>
-
+<script src="app.js"></script>
 </body>
 </html>
