@@ -8,6 +8,47 @@
 </head>
 <body>
 
+<!-- صفحة تسجيل الدخول -->
+<section id="loginScreen" class="login-screen">
+  <div class="login-overlay"></div>
+
+  <div class="login-card">
+    <div class="login-logo">✚</div>
+    <h1>مشفى الحياة</h1>
+    <p class="login-subtitle">نظام إدارة المشفى</p>
+
+    <form id="loginForm">
+      <label for="loginUsername">اسم المستخدم</label>
+      <input id="loginUsername" type="text"
+             placeholder="أدخل اسم المستخدم" required>
+
+      <label for="loginPassword">كلمة المرور</label>
+      <input id="loginPassword" type="password"
+             placeholder="أدخل كلمة المرور" required>
+
+      <label for="loginRole">نوع الحساب</label>
+      <select id="loginRole">
+        <option value="admin">مدير</option>
+        <option value="accountant">محاسب</option>
+        <option value="user">مستخدم</option>
+      </select>
+
+      <button type="submit" class="login-button">
+        تسجيل الدخول
+      </button>
+
+      <p id="loginError" class="login-error"></p>
+    </form>
+
+    <div class="login-footer">
+      رعاية طبية متكاملة .. لحياة أفضل
+    </div>
+  </div>
+</section>
+
+<!-- النظام الرئيسي -->
+<div id="appShell" class="hidden">
+
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark">✚</span>
@@ -16,17 +57,15 @@
       <small>نظام إدارة المشفى</small>
     </div>
   </div>
+
   <div class="role-box">
-    <label for="roleSelect">وضع العرض:</label>
-    <select id="roleSelect">
-      <option value="admin">مدير</option>
-      <option value="accountant">محاسب</option>
-      <option value="user">مستخدم</option>
-    </select>
+    <span id="currentRole">مدير</span>
+    <button id="logoutButton" type="button">تسجيل الخروج</button>
   </div>
 </header>
 
 <div class="layout">
+
   <aside class="sidebar">
     <button class="nav active" data-page="home">🏠 الرئيسية</button>
     <button class="nav" data-page="doctors">👨‍⚕️ الأطباء</button>
@@ -50,16 +89,40 @@
       </div>
 
       <div class="stats">
-        <article class="stat"><span>الأطباء</span><strong id="statDoctors">0</strong></article>
-        <article class="stat"><span>المرضى</span><strong id="statPatients">0</strong></article>
-        <article class="stat"><span>المواعيد</span><strong id="statAppointments">0</strong></article>
-        <article class="stat"><span>العيادات</span><strong id="statClinics">0</strong></article>
+        <article class="stat">
+          <span>الأطباء</span>
+          <strong id="statDoctors">0</strong>
+        </article>
+        <article class="stat">
+          <span>المرضى</span>
+          <strong id="statPatients">0</strong>
+        </article>
+        <article class="stat">
+          <span>المواعيد</span>
+          <strong id="statAppointments">0</strong>
+        </article>
+        <article class="stat">
+          <span>العيادات</span>
+          <strong id="statClinics">0</strong>
+        </article>
       </div>
 
       <div class="stats finance-only">
-        <article class="stat"><span>الإيرادات</span><strong id="statRevenue">0</strong><small>ل.س</small></article>
-        <article class="stat"><span>المصروفات</span><strong id="statExpenses">0</strong><small>ل.س</small></article>
-        <article class="stat"><span>الصافي</span><strong id="statProfit">0</strong><small>ل.س</small></article>
+        <article class="stat">
+          <span>الإيرادات</span>
+          <strong id="statRevenue">0</strong>
+          <small>ل.س</small>
+        </article>
+        <article class="stat">
+          <span>المصروفات</span>
+          <strong id="statExpenses">0</strong>
+          <small>ل.س</small>
+        </article>
+        <article class="stat">
+          <span>الصافي</span>
+          <strong id="statProfit">0</strong>
+          <small>ل.س</small>
+        </article>
       </div>
 
       <div class="panel welcome">
@@ -71,20 +134,35 @@
     <section id="doctors" class="page hidden">
       <div class="panel">
         <h2>إدارة الأطباء</h2>
+
         <form id="doctorForm" class="form-grid">
           <input id="doctorName" placeholder="اسم الطبيب" required>
           <input id="doctorSpecialty" placeholder="الاختصاص" required>
           <input id="doctorSalary" type="number" min="0" placeholder="الراتب بالليرة" required>
           <input id="doctorFee" type="number" min="0" placeholder="أجرة المعاينة" required>
-          <input id="doctorPhoto" type="url" placeholder="رابط صورة الطبيب (اختياري)">
+
+          <label>صورة الطبيب من اللابتوب</label>
+          <input id="doctorPhoto" type="file" accept="image/*">
+
           <div class="form-actions">
             <button type="submit" id="doctorSubmit">إضافة طبيب</button>
             <button type="button" class="btn-muted hidden" id="doctorCancel">إلغاء</button>
           </div>
         </form>
+
         <div class="table-wrap">
           <table>
-            <thead><tr><th>الصورة</th><th>الاسم</th><th>الاختصاص</th><th>الراتب</th><th>المعاينة</th><th>عدد المرضى</th><th>الإجراءات</th></tr></thead>
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>الاسم</th>
+                <th>الاختصاص</th>
+                <th>الراتب</th>
+                <th>المعاينة</th>
+                <th>عدد المرضى</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
             <tbody id="doctorsTable"></tbody>
           </table>
         </div>
@@ -94,20 +172,36 @@
     <section id="patients" class="page hidden">
       <div class="panel">
         <h2>إدارة المرضى</h2>
+
         <form id="patientForm" class="form-grid">
           <input id="patientName" placeholder="اسم المريض" required>
           <input id="patientAge" type="number" min="0" placeholder="العمر" required>
-          <select id="patientDoctor" required><option value="">اختر الطبيب</option></select>
+          <select id="patientDoctor" required>
+            <option value="">اختر الطبيب</option>
+          </select>
           <input id="patientCondition" placeholder="الحالة المرضية">
-          <input id="patientPhoto" type="url" placeholder="رابط صورة المريض (اختياري)">
+
+          <label>صورة المريض من اللابتوب</label>
+          <input id="patientPhoto" type="file" accept="image/*">
+
           <div class="form-actions">
             <button type="submit" id="patientSubmit">إضافة مريض</button>
             <button type="button" class="btn-muted hidden" id="patientCancel">إلغاء</button>
           </div>
         </form>
+
         <div class="table-wrap">
           <table>
-            <thead><tr><th>الصورة</th><th>الاسم</th><th>العمر</th><th>الطبيب</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>الاسم</th>
+                <th>العمر</th>
+                <th>الطبيب</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
             <tbody id="patientsTable"></tbody>
           </table>
         </div>
@@ -117,16 +211,32 @@
     <section id="appointments" class="page hidden">
       <div class="panel">
         <h2>المواعيد والحجوزات</h2>
+
         <form id="appointmentForm" class="form-grid">
-          <select id="appointmentPatient" required><option value="">اختر المريض</option></select>
-          <select id="appointmentDoctor" required><option value="">اختر الطبيب</option></select>
+          <select id="appointmentPatient" required>
+            <option value="">اختر المريض</option>
+          </select>
+          <select id="appointmentDoctor" required>
+            <option value="">اختر الطبيب</option>
+          </select>
           <input id="appointmentDate" type="date" required>
           <input id="appointmentTime" type="time" required>
-          <div class="form-actions"><button type="submit">حجز الموعد</button></div>
+          <div class="form-actions">
+            <button type="submit">حجز الموعد</button>
+          </div>
         </form>
+
         <div class="table-wrap">
           <table>
-            <thead><tr><th>المريض</th><th>الطبيب</th><th>التاريخ</th><th>الوقت</th><th>الإجراء</th></tr></thead>
+            <thead>
+              <tr>
+                <th>المريض</th>
+                <th>الطبيب</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
             <tbody id="appointmentsTable"></tbody>
           </table>
         </div>
@@ -136,14 +246,29 @@
     <section id="clinics" class="page hidden">
       <div class="panel">
         <h2>العيادات والاختصاصات</h2>
+
         <form id="clinicForm" class="form-grid">
-          <input id="clinicName" placeholder="اسم العيادة" required>
+          <input id="clinicName" placeholder="اسم العيادة أو الاختصاص" required>
           <input id="clinicDescription" placeholder="وصف العيادة">
-          <div class="form-actions"><button type="submit">إضافة عيادة</button></div>
+
+          <div id="specialtyImagePreview" class="specialty-preview hidden">
+            <img id="specialtyImage" alt="صورة الاختصاص">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">إضافة عيادة</button>
+          </div>
         </form>
+
         <div class="table-wrap">
           <table>
-            <thead><tr><th>اسم العيادة</th><th>الوصف</th><th>الإجراء</th></tr></thead>
+            <thead>
+              <tr>
+                <th>اسم العيادة</th>
+                <th>الوصف</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
             <tbody id="clinicsTable"></tbody>
           </table>
         </div>
@@ -153,15 +278,27 @@
     <section id="equipment" class="page hidden">
       <div class="panel">
         <h2>الأجهزة والمعدات الطبية</h2>
+
         <form id="equipmentForm" class="form-grid">
           <input id="equipmentName" placeholder="اسم الجهاز" required>
           <input id="equipmentQuantity" type="number" min="0" placeholder="الكمية" required>
           <input id="equipmentDescription" placeholder="الوصف أو الحالة">
-          <div class="form-actions"><button type="submit">إضافة جهاز</button></div>
+
+          <div class="form-actions">
+            <button type="submit">إضافة جهاز</button>
+          </div>
         </form>
+
         <div class="table-wrap">
           <table>
-            <thead><tr><th>الجهاز</th><th>الكمية</th><th>الوصف</th><th>الإجراء</th></tr></thead>
+            <thead>
+              <tr>
+                <th>الجهاز</th>
+                <th>الكمية</th>
+                <th>الوصف</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
             <tbody id="equipmentTable"></tbody>
           </table>
         </div>
@@ -171,6 +308,7 @@
     <section id="accounting" class="page hidden">
       <div class="panel">
         <h2>المحاسبة المالية</h2>
+
         <form id="financeForm" class="form-grid">
           <select id="financeType">
             <option value="revenue">إيراد</option>
@@ -179,11 +317,23 @@
           <input id="financeName" placeholder="البيان" required>
           <input id="financeAmount" type="number" min="0.01" step="0.01" placeholder="المبلغ بالليرة السورية" required>
           <input id="financeDate" type="date" required>
-          <div class="form-actions"><button type="submit">تسجيل الحركة</button></div>
+
+          <div class="form-actions">
+            <button type="submit">تسجيل الحركة</button>
+          </div>
         </form>
+
         <div class="table-wrap">
           <table>
-            <thead><tr><th>النوع</th><th>البيان</th><th>المبلغ</th><th>التاريخ</th><th>الإجراء</th></tr></thead>
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th>البيان</th>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
             <tbody id="financeTable"></tbody>
           </table>
         </div>
@@ -192,7 +342,9 @@
 
     <p id="notice" class="notice" role="status"></p>
     <footer>© مشفى الحياة - نظام الإدارة</footer>
+
   </main>
+</div>
 </div>
 
 <script src="app.js"></script>
