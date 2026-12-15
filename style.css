@@ -10,20 +10,16 @@
   --white: #ffffff;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   font-family: Tahoma, Arial, sans-serif;
   color: var(--text);
   background:
-    linear-gradient(rgba(9, 20, 43, .48), rgba(9, 20, 43, .55)),
+    linear-gradient(rgba(9,20,43,.25), rgba(9,20,43,.30)),
     url("assets/hospital-exterior.webp") center center / cover fixed no-repeat;
   min-height: 100vh;
 }
@@ -65,9 +61,7 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px rgba(242,194,48,.18);
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 /* تسجيل الدخول */
 
@@ -140,8 +134,7 @@ input:focus, select:focus, textarea:focus {
   margin: 14px 0 7px;
 }
 
-.login-card input,
-.login-card select {
+.login-card input, .login-card select {
   padding: 14px;
   background: #f8f9fc;
 }
@@ -155,9 +148,7 @@ input:focus, select:focus, textarea:focus {
   font-size: 16px;
 }
 
-.login-button:hover {
-  background: var(--yellow-dark);
-}
+.login-button:hover { background: var(--yellow-dark); }
 
 .login-error {
   color: var(--danger);
@@ -200,9 +191,7 @@ input:focus, select:focus, textarea:focus {
   margin: 0 0 5px;
 }
 
-.brand small {
-  color: #d2d9e8;
-}
+.brand small { color: #d2d9e8; }
 
 .brand-logo {
   width: 50px;
@@ -235,7 +224,7 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   min-height: calc(100vh - 83px);
   background:
-    linear-gradient(rgba(9,20,43,.20), rgba(9,20,43,.20)),
+    linear-gradient(rgba(9,20,43,.16), rgba(9,20,43,.16)),
     url("assets/hospital-exterior.webp") center center / cover fixed no-repeat;
 }
 
@@ -258,8 +247,7 @@ input:focus, select:focus, textarea:focus {
   padding: 14px;
 }
 
-.nav:hover,
-.nav.active {
+.nav:hover, .nav.active {
   background: var(--yellow);
   color: var(--navy);
 }
@@ -279,40 +267,43 @@ input:focus, select:focus, textarea:focus {
 }
 
 .hero {
-  min-height: 245px;
+  min-height: 280px;
   border-radius: 19px;
   padding: 35px;
   background:
-    linear-gradient(110deg, rgba(16,29,58,.94), rgba(27,49,88,.82)),
-    url("assets/hospital-exterior.webp") center / cover;
-  border-right: 7px solid var(--yellow);
+    linear-gradient(rgba(8,22,48,.32), rgba(8,22,48,.45)),
+    url("assets/hospital-exterior.webp") center 45% / cover no-repeat;
+  border: 2px solid var(--yellow);
   color: white;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   overflow: hidden;
   box-shadow: 0 8px 25px rgba(0,0,0,.22);
 }
 
 .hero h2 {
-  font-size: 42px;
-  margin: 10px 0;
+  font-size: 48px;
+  margin: 12px 0;
   color: var(--yellow);
+  text-shadow: 0 3px 8px rgba(0,0,0,.8);
 }
 
 .hero p {
-  color: #e0e6f2;
+  color: white;
+  font-size: 18px;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8);
 }
 
 .hero-label {
   color: var(--yellow);
+  font-size: 19px;
+  font-weight: bold;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8);
 }
 
-.hero-symbol {
-  font-size: 120px;
-  color: rgba(255,255,255,.18);
-  margin-left: 35px;
-}
+.hero-symbol { display: none; }
 
 /* الإحصائيات */
 
@@ -324,29 +315,27 @@ input:focus, select:focus, textarea:focus {
 }
 
 .stat {
-  background: rgba(255,255,255,.95);
+  background: linear-gradient(145deg, rgba(16,29,58,.96), rgba(27,49,88,.94));
   padding: 20px;
   border-radius: 13px;
   border-bottom: 4px solid var(--yellow);
-  box-shadow: 0 4px 15px rgba(0,0,0,.13);
+  box-shadow: 0 4px 15px rgba(0,0,0,.20);
 }
 
 .stat span {
   display: block;
-  color: var(--muted);
+  color: #f4d978;
   font-size: 14px;
   margin-bottom: 12px;
 }
 
 .stat strong {
   font-size: 27px;
-  color: var(--navy);
+  color: white;
   display: block;
 }
 
-.stat small {
-  color: var(--muted);
-}
+.stat small { color: #e2e8f2; }
 
 .finance-only {
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -377,9 +366,7 @@ input:focus, select:focus, textarea:focus {
   margin-top: 24px;
 }
 
-.welcome p {
-  color: var(--muted);
-}
+.welcome p { color: var(--muted); }
 
 /* النماذج */
 
@@ -500,7 +487,11 @@ td img {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 4px 14px rgba(0,0,0,.10);
+  cursor: pointer;
+  transition: .2s;
 }
+
+.specialty-card:hover { transform: translateY(-3px); }
 
 .specialty-card img {
   width: 100%;
@@ -508,10 +499,7 @@ td img {
   object-fit: cover;
 }
 
-.specialty-card h3,
-.specialty-card p {
-  padding: 0 13px;
-}
+.specialty-card h3, .specialty-card p { padding: 0 13px; }
 
 .specialty-card p {
   color: var(--muted);
@@ -534,11 +522,10 @@ td img {
   overflow: hidden;
   box-shadow: 0 4px 14px rgba(0,0,0,.10);
   transition: .2s;
+  cursor: pointer;
 }
 
-.equipment-card:hover {
-  transform: translateY(-3px);
-}
+.equipment-card:hover { transform: translateY(-3px); }
 
 .equipment-card img {
   width: 100%;
@@ -591,9 +578,7 @@ td img {
   cursor: zoom-in;
 }
 
-.doctor-profile-card h3 {
-  color: var(--navy);
-}
+.doctor-profile-card h3 { color: var(--navy); }
 
 .doctor-profile-card p {
   color: var(--muted);
@@ -632,9 +617,7 @@ td img {
   border-radius: 12px;
 }
 
-.modal-content h2 {
-  color: var(--navy);
-}
+.modal-content h2 { color: var(--navy); }
 
 .modal-content p {
   line-height: 1.9;
@@ -684,9 +667,7 @@ td img {
   line-height: 1.8;
 }
 
-.details-row strong {
-  color: var(--navy);
-}
+.details-row strong { color: var(--navy); }
 
 /* المساعد الذكي */
 
@@ -708,15 +689,13 @@ td img {
   max-width: 90%;
 }
 
-.ai-message.user,
-.user-message {
+.ai-message.user, .user-message {
   background: var(--navy);
   color: white;
   margin-right: auto;
 }
 
-.ai-message.assistant,
-.assistant-message {
+.ai-message.assistant, .assistant-message {
   background: white;
   color: var(--text);
   border: 1px solid var(--border);
@@ -736,9 +715,7 @@ footer {
 /* الشاشات المتوسطة */
 
 @media(max-width:850px) {
-  .layout {
-    display: block;
-  }
+  .layout { display: block; }
 
   .sidebar {
     width: 100%;
@@ -753,27 +730,16 @@ footer {
     margin: 0;
   }
 
-  .main {
-    padding: 13px;
-  }
+  .main { padding: 13px; }
 
-  .stats {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
 
   .hero {
-    min-height: 190px;
+    min-height: 210px;
     padding: 24px;
   }
 
-  .hero h2 {
-    font-size: 32px;
-  }
-
-  .hero-symbol {
-    font-size: 80px;
-    margin: 0;
-  }
+  .hero h2 { font-size: 34px; }
 }
 
 /* الموبايل */
@@ -785,13 +751,9 @@ footer {
     background-position: center;
   }
 
-  .login-card {
-    padding: 25px 20px;
-  }
+  .login-card { padding: 25px 20px; }
 
-  .login-card h1 {
-    font-size: 25px;
-  }
+  .login-card h1 { font-size: 25px; }
 
   .topbar {
     padding: 13px;
@@ -804,32 +766,16 @@ footer {
     justify-content: space-between;
   }
 
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
+  .form-grid { grid-template-columns: 1fr; }
 
-  .form-actions {
-    flex-wrap: wrap;
-  }
+  .form-actions { flex-wrap: wrap; }
 
-  .form-actions button {
-    width: 100%;
-  }
+  .form-actions button { width: 100%; }
 
-  .panel {
-    padding: 15px;
-  }
-
-  .hero-symbol {
-    display: none;
-  }
+  .panel { padding: 15px; }
 
   .equipment-catalog,
-  .specialty-catalog {
-    grid-template-columns: 1fr;
-  }
+  .specialty-catalog { grid-template-columns: 1fr; }
 
-  .layout {
-    background-attachment: scroll;
-  }
+  .layout { background-attachment: scroll; }
 }
