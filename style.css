@@ -11,7 +11,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -63,67 +62,76 @@ input:focus, select:focus, textarea:focus {
 
 .hidden { display: none !important; }
 
-/* تسجيل الدخول */
+/* صفحة تسجيل الدخول الملكية */
 
 .login-screen {
   min-height: 100vh;
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding: 45px;
+  justify-content: center;
+  padding: 42px 22px;
   background:
-    linear-gradient(90deg, rgba(8,19,43,.20), rgba(8,19,43,.72)),
-    url("assets/hospital-exterior.webp") right center / cover no-repeat;
+    linear-gradient(180deg, rgba(5,20,48,.58), rgba(5,20,48,.30) 48%, rgba(5,20,48,.62)),
+    url("assets/hospital-exterior.webp") center center / cover no-repeat;
   overflow: hidden;
 }
 
 .login-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(10,24,52,.08), rgba(10,24,52,.30));
+  background:
+    radial-gradient(circle at 50% 45%, rgba(242,194,48,.10), transparent 42%),
+    linear-gradient(90deg, rgba(5,20,48,.18), rgba(5,20,48,.36));
 }
 
 .login-card {
   position: relative;
   z-index: 2;
-  width: 390px;
-  max-width: 100%;
-  padding: 35px;
-  border-radius: 22px;
-  background: rgba(255,255,255,.96);
-  box-shadow: 0 20px 65px rgba(0,0,0,.30);
-  border-top: 6px solid var(--yellow);
+  width: min(440px, 100%);
+  padding: 34px 36px 28px;
+  border: 1px solid rgba(255,255,255,.68);
+  border-top: 5px solid var(--yellow);
+  border-radius: 26px;
+  background: rgba(248,250,255,.88);
+  box-shadow: 0 26px 80px rgba(0,0,0,.38);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
 }
 
 .login-logo {
-  width: 75px;
-  height: 75px;
+  width: 88px;
+  height: 88px;
   display: grid;
   place-items: center;
-  margin: 0 auto 15px;
-  border-radius: 18px;
+  margin: 0 auto 16px;
+  border: 2px solid var(--yellow);
+  border-radius: 50%;
   background: var(--navy);
   overflow: hidden;
+  box-shadow: 0 8px 24px rgba(16,29,58,.28);
 }
 
 .login-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  padding: 5px;
 }
 
 .login-card h1 {
   text-align: center;
   color: var(--navy);
-  font-size: 29px;
+  font-size: clamp(27px, 4vw, 32px);
+  font-weight: 900;
   margin: 0 0 8px;
 }
 
 .login-subtitle {
   text-align: center;
-  color: var(--muted);
-  margin: 0 0 28px;
+  color: #52617a;
+  font-size: 14px;
+  margin: 0 0 24px;
 }
 
 .login-card label {
@@ -131,24 +139,46 @@ input:focus, select:focus, textarea:focus {
   font-size: 13px;
   font-weight: bold;
   color: var(--navy);
-  margin: 14px 0 7px;
+  margin: 13px 0 7px;
 }
 
-.login-card input, .login-card select {
-  padding: 14px;
-  background: #f8f9fc;
+.login-card input,
+.login-card select {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px;
+  border: 1px solid #d8dfeb;
+  border-radius: 13px;
+  background: rgba(255,255,255,.94);
+  color: var(--navy);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.login-card input:focus,
+.login-card select:focus {
+  border-color: var(--yellow-dark);
+  box-shadow: 0 0 0 3px rgba(242,194,48,.20);
 }
 
 .login-button {
   width: 100%;
-  margin-top: 23px;
-  padding: 15px;
-  background: var(--yellow);
-  color: var(--navy);
+  min-height: 52px;
+  margin-top: 22px;
+  border: 1px solid var(--yellow);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10284f, #071a38);
+  color: white;
   font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 9px 22px rgba(9,27,58,.24);
 }
 
-.login-button:hover { background: var(--yellow-dark); }
+.login-button:hover {
+  background: linear-gradient(135deg, #1b3b6a, #10284f);
+  color: white;
+  transform: translateY(-2px);
+}
 
 .login-error {
   color: var(--danger);
@@ -158,12 +188,13 @@ input:focus, select:focus, textarea:focus {
 }
 
 .login-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(16,29,58,.15);
   margin-top: 24px;
   padding-top: 17px;
   text-align: center;
   color: var(--navy);
   font-size: 12px;
+  font-weight: bold;
 }
 
 /* الشريط العلوي */
@@ -252,7 +283,7 @@ input:focus, select:focus, textarea:focus {
   color: var(--navy);
 }
 
-/* المحتوى */
+/* المحتوى الرئيسي */
 
 .main {
   flex: 1;
@@ -746,12 +777,22 @@ footer {
 
 @media(max-width:520px) {
   .login-screen {
-    padding: 18px;
-    justify-content: center;
-    background-position: center;
+    min-height: 100svh;
+    padding: 20px 15px;
+    background-position: 58% center;
   }
 
-  .login-card { padding: 25px 20px; }
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 27px 21px 22px;
+    border-radius: 22px;
+  }
+
+  .login-logo {
+    width: 76px;
+    height: 76px;
+  }
 
   .login-card h1 { font-size: 25px; }
 
