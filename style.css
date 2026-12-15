@@ -77,7 +77,7 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   justify-content: center;
 }
-}
+
 
 .login-overlay {
   position: absolute;
