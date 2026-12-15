@@ -74,7 +74,7 @@ input:focus, select:focus, textarea:focus {
   padding: 45px;
   background:
     linear-gradient(90deg, rgba(8,19,43,.20), rgba(8,19,43,.72)),
-    url("assets/hospital-exterior.webp") center center / 100% 100% no-repeat;
+    url("assets/hospital-exterior.webp") right center / cover no-repeat;
   overflow: hidden;
 }
 
