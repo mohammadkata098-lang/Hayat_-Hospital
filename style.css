@@ -1,14 +1,19 @@
+/* =====================================
+   AL HAYAT HOSPITAL
+   Main Stylesheet
+===================================== */
+
 :root {
   --navy: #102d46;
   --navy-dark: #091d30;
-  --blue: #1b4965;
-  --yellow: #e6bd55;
+  --navy-light: #1d4965;
+  --yellow: #e8bd55;
   --white: #ffffff;
   --light: #f4f6f8;
   --text: #263746;
-  --muted: #718096;
-  --border: rgba(16, 45, 70, 0.12);
-  --shadow: 0 12px 35px rgba(5, 25, 45, 0.16);
+  --muted: #778795;
+  --border: #dce3e9;
+  --shadow: 0 8px 28px rgba(5, 25, 45, 0.16);
 }
 
 * {
@@ -23,11 +28,11 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  direction: rtl;
   font-family: Tahoma, Arial, sans-serif;
   color: var(--text);
-  direction: rtl;
   background:
-    linear-gradient(rgba(8, 25, 45, 0.78), rgba(8, 25, 45, 0.82)),
+    linear-gradient(rgba(8, 25, 45, 0.70), rgba(8, 25, 45, 0.78)),
     url("./assets/hospital-exterior.webp.png") center / cover fixed no-repeat;
 }
 
@@ -42,9 +47,9 @@ button {
   cursor: pointer;
 }
 
-/* =========================
-   LOGIN PAGE
-========================= */
+/* =====================================
+   LOGIN
+===================================== */
 
 .login-screen {
   min-height: 100vh;
@@ -55,67 +60,64 @@ button {
   justify-content: center;
   background:
     linear-gradient(
-      115deg,
-      rgba(5, 22, 40, 0.55),
-      rgba(5, 22, 40, 0.78)
+      rgba(5, 22, 40, 0.48),
+      rgba(5, 22, 40, 0.68)
     ),
-    url("./assets/hospital-exterior.webp.png") center center / cover no-repeat;
+    url("./assets/hospital-exterior.webp.png") center / cover no-repeat;
 }
 
 .login-card {
   width: 100%;
   max-width: 430px;
-  padding: 38px 32px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.3);
+  padding: 35px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.97);
   border-top: 5px solid var(--yellow);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.28);
   text-align: center;
 }
 
 .login-card h1,
 .login-card h2 {
   color: var(--navy);
-  margin-top: 10px;
 }
 
 .login-card input {
+  display: block;
   width: 100%;
-  padding: 14px 16px;
-  margin: 9px 0;
-  border: 1px solid #d8e0e8;
-  border-radius: 10px;
-  outline: none;
+  padding: 13px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
   font-size: 15px;
-  background: #fff;
 }
 
 .login-card input:focus {
+  outline: none;
   border-color: var(--yellow);
-  box-shadow: 0 0 0 3px rgba(230, 189, 85, 0.18);
+  box-shadow: 0 0 0 3px rgba(232, 189, 85, 0.18);
 }
 
 .login-card button {
   width: 100%;
-  padding: 14px;
-  margin-top: 15px;
+  padding: 13px;
+  margin-top: 12px;
   border: none;
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--navy);
   color: white;
   font-size: 16px;
   font-weight: bold;
-  transition: 0.2s;
 }
 
 .login-card button:hover {
-  background: var(--blue);
-  transform: translateY(-2px);
+  background: var(--navy-light);
 }
 
-/* =========================
-   MAIN APP
-========================= */
+/* =====================================
+   APPLICATION BACKGROUND
+===================================== */
 
 #app,
 .app,
@@ -126,9 +128,38 @@ button {
 .layout {
   min-height: 100vh;
   background:
-    linear-gradient(rgba(7, 26, 44, 0.72), rgba(7, 26, 44, 0.78)),
+    linear-gradient(
+      rgba(7, 26, 44, 0.70),
+      rgba(7, 26, 44, 0.76)
+    ),
     url("./assets/hospital-exterior.webp.png") center / cover fixed no-repeat;
 }
+
+main,
+.content,
+.page-content {
+  padding: 24px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header,
+.topbar,
+.navbar {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+header h1,
+.topbar h1 {
+  color: var(--navy);
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
 
 .sidebar {
   background: var(--navy-dark);
@@ -138,26 +169,18 @@ button {
 .sidebar a,
 .sidebar button {
   color: white;
+  text-decoration: none;
 }
 
 .sidebar a:hover,
 .sidebar button:hover {
-  background: rgba(230, 189, 85, 0.18);
   color: var(--yellow);
+  background: rgba(232, 189, 85, 0.15);
 }
 
-header,
-.topbar,
-.navbar {
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
-}
-
-main,
-.content,
-.page-content {
-  padding: 24px;
-}
+/* =====================================
+   HERO
+===================================== */
 
 .hero {
   min-height: 210px;
@@ -165,30 +188,32 @@ main,
   border-radius: 18px;
   color: white;
   background:
-    linear-gradient(rgba(8, 25, 45, 0.45), rgba(8, 25, 45, 0.7)),
+    linear-gradient(
+      rgba(8, 25, 45, 0.42),
+      rgba(8, 25, 45, 0.68)
+    ),
     url("./assets/hospital-exterior.webp.png") center / cover no-repeat;
 }
 
-/* =========================
-   CARDS AND SECTIONS
-========================= */
+.hero h1,
+.hero h2,
+.hero p {
+  color: white;
+}
+
+/* =====================================
+   CARDS
+===================================== */
 
 .card,
 .panel,
 .section-card,
 .stat-card,
-table,
 .form-container {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 15px;
   box-shadow: var(--shadow);
-}
-
-.card,
-.panel,
-.section-card,
-.stat-card {
   padding: 20px;
 }
 
@@ -199,84 +224,75 @@ h4 {
   color: var(--navy);
 }
 
-.section-title {
-  color: white;
-  font-size: 23px;
-  margin-bottom: 20px;
-}
-
-/* =========================
+/* =====================================
    BUTTONS
-========================= */
+===================================== */
 
 .btn,
-button.primary,
-.primary-btn {
-  background: var(--navy);
-  color: white;
+.primary-btn,
+button.primary {
+  padding: 11px 18px;
   border: none;
   border-radius: 9px;
-  padding: 11px 18px;
+  background: var(--navy);
+  color: white;
   font-weight: bold;
-  transition: 0.2s;
 }
 
 .btn:hover,
-button.primary:hover,
-.primary-btn:hover {
-  background: var(--blue);
-  transform: translateY(-1px);
+.primary-btn:hover,
+button.primary:hover {
+  background: var(--navy-light);
 }
 
-.btn-warning,
-.warning-btn {
+.btn-warning {
   background: var(--yellow);
   color: var(--navy-dark);
 }
 
-.btn-danger,
-.danger-btn {
+.btn-danger {
   background: #b83b42;
   color: white;
 }
 
-/* =========================
-   FORMS
-========================= */
+/* =====================================
+   INPUTS
+===================================== */
 
 input,
 select,
 textarea {
   max-width: 100%;
   padding: 11px 13px;
-  border: 1px solid #d5dde5;
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: white;
   color: var(--text);
-  outline: none;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
+  outline: none;
   border-color: var(--yellow);
-  box-shadow: 0 0 0 3px rgba(230, 189, 85, 0.15);
 }
 
-/* =========================
+/* =====================================
    TABLES
-========================= */
+===================================== */
 
 table {
   width: 100%;
   border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
   overflow: hidden;
 }
 
 th {
+  padding: 13px;
   background: var(--navy);
   color: white;
-  padding: 13px;
   text-align: right;
 }
 
@@ -284,16 +300,15 @@ td {
   padding: 12px;
   border-bottom: 1px solid #e8edf1;
   text-align: right;
-  background: rgba(255, 255, 255, 0.96);
 }
 
 tr:hover td {
   background: #f7f9fb;
 }
 
-/* =========================
+/* =====================================
    IMAGES
-========================= */
+===================================== */
 
 img {
   max-width: 100%;
@@ -305,9 +320,8 @@ img {
   width: 75px;
   height: 75px;
   object-fit: cover;
-  border-radius: 50%;
   border: 3px solid var(--yellow);
-  cursor: pointer;
+  border-radius: 50%;
 }
 
 .clinic-image,
@@ -318,23 +332,23 @@ img {
   border-radius: 12px;
 }
 
-/* =========================
+/* =====================================
    RESPONSIVE
-========================= */
+===================================== */
 
 @media (max-width: 768px) {
   .login-screen {
-    padding: 16px;
+    padding: 15px;
   }
 
   .login-card {
-    padding: 28px 20px;
+    padding: 25px 18px;
   }
 
   main,
   .content,
   .page-content {
-    padding: 14px;
+    padding: 13px;
   }
 
   .hero {
