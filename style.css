@@ -3,11 +3,12 @@
   --navy-light: #1b3158;
   --yellow: #f2c230;
   --yellow-dark: #d5a817;
-  --bg: #f3f5f9;
+  --bg: #edf1f6;
   --text: #202b40;
   --muted: #788398;
   --border: #e1e6ef;
   --danger: #c94444;
+  --white: #ffffff;
 }
 
 * {
@@ -17,11 +18,13 @@
 body {
   margin: 0;
   font-family: Tahoma, Arial, sans-serif;
-  background: var(--bg);
+  background:
+    linear-gradient(rgba(237,241,246,.90), rgba(237,241,246,.94)),
+    url("assets/hospital-exterior.webp") center / cover fixed;
   color: var(--text);
 }
 
-button, input, select {
+button, input, select, textarea {
   font-family: inherit;
   font-size: 14px;
 }
@@ -39,9 +42,10 @@ button {
 
 button:hover {
   background: var(--navy-light);
+  transform: translateY(-1px);
 }
 
-input, select {
+input, select, textarea {
   width: 100%;
   padding: 12px;
   border: 1px solid var(--border);
@@ -51,8 +55,9 @@ input, select {
   min-width: 0;
 }
 
-input:focus, select:focus {
+input:focus, select:focus, textarea:focus {
   border-color: var(--yellow-dark);
+  box-shadow: 0 0 0 3px rgba(242,194,48,.15);
 }
 
 .hidden {
@@ -60,7 +65,7 @@ input:focus, select:focus {
 }
 
 /* =========================
-   صفحة تسجيل الدخول
+   تسجيل الدخول
 ========================= */
 
 .login-screen {
@@ -71,10 +76,12 @@ input:focus, select:focus {
   justify-content: flex-start;
   padding: 45px;
   background:
-    linear-gradient(90deg,
-      rgba(8, 19, 43, .20),
-      rgba(8, 19, 43, .68)),
-    url("hospital-exterior.jpg") center center / cover no-repeat;
+    linear-gradient(
+      90deg,
+      rgba(8,19,43,.15),
+      rgba(8,19,43,.70)
+    ),
+    url("assets/hospital-exterior.webp") center / cover no-repeat;
   overflow: hidden;
 }
 
@@ -83,8 +90,8 @@ input:focus, select:focus {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(10, 24, 52, .10),
-    rgba(10, 24, 52, .45)
+    rgba(10,24,52,.08),
+    rgba(10,24,52,.40)
   );
 }
 
@@ -95,21 +102,26 @@ input:focus, select:focus {
   max-width: 100%;
   padding: 35px;
   border-radius: 22px;
-  background: rgba(255, 255, 255, .96);
+  background: rgba(255,255,255,.97);
   box-shadow: 0 20px 65px rgba(0,0,0,.30);
   border-top: 6px solid var(--yellow);
 }
 
 .login-logo {
-  width: 65px;
-  height: 65px;
+  width: 75px;
+  height: 75px;
   display: grid;
   place-items: center;
   margin: 0 auto 15px;
   border-radius: 18px;
   background: var(--navy);
-  color: var(--yellow);
-  font-size: 42px;
+  overflow: hidden;
+}
+
+.login-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .login-card h1 {
@@ -181,6 +193,7 @@ input:focus, select:focus {
   justify-content: space-between;
   gap: 15px;
   border-bottom: 4px solid var(--yellow);
+  box-shadow: 0 5px 18px rgba(0,0,0,.13);
 }
 
 .brand {
@@ -209,15 +222,19 @@ input:focus, select:focus {
   font-size: 30px;
 }
 
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  background: white;
+  padding: 4px;
+  border-radius: 12px;
+}
+
 .role-box {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.role-box select {
-  width: auto;
-  min-width: 110px;
 }
 
 #currentRole {
@@ -237,9 +254,10 @@ input:focus, select:focus {
 .sidebar {
   width: 225px;
   flex-shrink: 0;
-  background: white;
+  background: rgba(255,255,255,.96);
   padding: 17px 12px;
   border-left: 3px solid var(--yellow);
+  box-shadow: 3px 0 15px rgba(0,0,0,.05);
 }
 
 .nav {
@@ -278,15 +296,19 @@ input:focus, select:focus {
   border-radius: 19px;
   padding: 35px;
   background:
-    linear-gradient(110deg,
-      rgba(16,29,58,.96),
-      rgba(27,49,88,.88));
+    linear-gradient(
+      110deg,
+      rgba(16,29,58,.94),
+      rgba(27,49,88,.85)
+    ),
+    url("assets/hospital-exterior.webp") center / cover;
   border-right: 7px solid var(--yellow);
   color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,.13);
 }
 
 .hero h2 {
@@ -321,11 +343,11 @@ input:focus, select:focus {
 }
 
 .stat {
-  background: white;
+  background: rgba(255,255,255,.97);
   padding: 20px;
   border-radius: 13px;
   border-bottom: 4px solid var(--yellow);
-  box-shadow: 0 4px 15px #00000008;
+  box-shadow: 0 4px 15px rgba(0,0,0,.07);
 }
 
 .stat span {
@@ -350,15 +372,16 @@ input:focus, select:focus {
 }
 
 /* =========================
-   النماذج والجداول
+   النماذج واللوحات
 ========================= */
 
 .panel {
-  background: white;
+  background: rgba(255,255,255,.97);
   padding: 23px;
   border-radius: 15px;
   margin-top: 20px;
-  box-shadow: 0 4px 16px #00000008;
+  box-shadow: 0 4px 16px rgba(0,0,0,.07);
+  border: 1px solid rgba(255,255,255,.7);
 }
 
 .panel h2 {
@@ -367,6 +390,11 @@ input:focus, select:focus {
   color: var(--navy);
   border-right: 4px solid var(--yellow);
   padding-right: 12px;
+}
+
+.panel h3 {
+  color: var(--navy);
+  margin-top: 24px;
 }
 
 .welcome p {
@@ -378,6 +406,12 @@ input:focus, select:focus {
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 12px;
   margin: 18px 0 24px;
+}
+
+.form-grid label {
+  font-weight: bold;
+  color: var(--navy);
+  align-self: end;
 }
 
 .form-actions {
@@ -396,15 +430,21 @@ input:focus, select:focus {
   color: white;
 }
 
+/* =========================
+   الجداول
+========================= */
+
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  border-radius: 10px;
 }
 
 table {
   border-collapse: collapse;
   width: 100%;
   min-width: 700px;
+  background: white;
 }
 
 th, td {
@@ -460,6 +500,175 @@ td img {
   object-fit: cover;
   border-radius: 13px;
 }
+
+/* =========================
+   دليل المعدات الطبية
+========================= */
+
+.equipment-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.equipment-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,.07);
+}
+
+.equipment-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+}
+
+.equipment-card h3 {
+  padding: 0 14px;
+  color: var(--navy);
+}
+
+.equipment-card p {
+  padding: 0 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.equipment-card button {
+  margin: 10px 14px 15px;
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+/* =========================
+   ملفات الأطباء
+========================= */
+
+.doctor-profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.doctor-profile-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 17px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+
+.doctor-profile-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--yellow);
+}
+
+.doctor-profile-card h3 {
+  color: var(--navy);
+}
+
+.doctor-profile-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* =========================
+   النوافذ المنبثقة
+========================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5,13,30,.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  width: 550px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 24px;
+  position: relative;
+  text-align: right;
+}
+
+.modal-content img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.modal-content h2 {
+  color: var(--navy);
+}
+
+.modal-content p {
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--danger);
+  padding: 8px 12px;
+}
+
+/* =========================
+   مساعد الذكاء الاصطناعي
+========================= */
+
+.ai-chat-messages {
+  min-height: 180px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f3f5f9;
+  border: 1px solid var(--border);
+}
+
+.ai-message {
+  padding: 12px 15px;
+  margin: 9px 0;
+  border-radius: 12px;
+  line-height: 1.8;
+  max-width: 90%;
+}
+
+.ai-message.user {
+  background: var(--navy);
+  color: white;
+  margin-right: auto;
+}
+
+.ai-message.assistant {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  margin-left: auto;
+}
+
+/* =========================
+   التذييل
+========================= */
 
 footer {
   text-align: center;
@@ -547,6 +756,10 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
   .form-actions button {
     width: 100%;
   }
@@ -557,5 +770,9 @@ footer {
 
   .hero-symbol {
     display: none;
+  }
+
+  .equipment-catalog {
+    grid-template-columns: 1fr;
   }
 }
