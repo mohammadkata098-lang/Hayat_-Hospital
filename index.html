@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<!-- صفحة تسجيل الدخول -->
+<!-- تسجيل الدخول -->
 <section id="loginScreen" class="login-screen">
   <div class="login-overlay"></div>
 
@@ -20,11 +20,11 @@
     <form id="loginForm">
       <label for="loginUsername">اسم المستخدم</label>
       <input id="loginUsername" type="text"
-             placeholder="أدخل اسم المستخدم" required>
+        placeholder="أدخل اسم المستخدم" required>
 
       <label for="loginPassword">كلمة المرور</label>
       <input id="loginPassword" type="password"
-             placeholder="أدخل كلمة المرور" required>
+        placeholder="أدخل كلمة المرور" required>
 
       <label for="loginRole">نوع الحساب</label>
       <select id="loginRole">
@@ -51,7 +51,8 @@
 
 <header class="topbar">
   <div class="brand">
-    <span class="brand-mark">✚</span>
+    <img src="assets/hospital-emblem.png"
+      class="brand-logo" alt="شعار مشفى الحياة">
     <div>
       <h1>مشفى الحياة</h1>
       <small>نظام إدارة المشفى</small>
@@ -74,10 +75,12 @@
     <button class="nav" data-page="clinics">🏥 العيادات</button>
     <button class="nav" data-page="equipment">🩺 المعدات</button>
     <button class="nav finance-nav" data-page="accounting">💰 المحاسبة</button>
+    <button class="nav" data-page="ai">🤖 المساعد الذكي</button>
   </aside>
 
   <main class="main">
 
+    <!-- الرئيسية -->
     <section id="home" class="page">
       <div class="hero">
         <div>
@@ -131,6 +134,7 @@
       </div>
     </section>
 
+    <!-- الأطباء -->
     <section id="doctors" class="page hidden">
       <div class="panel">
         <h2>إدارة الأطباء</h2>
@@ -138,15 +142,21 @@
         <form id="doctorForm" class="form-grid">
           <input id="doctorName" placeholder="اسم الطبيب" required>
           <input id="doctorSpecialty" placeholder="الاختصاص" required>
-          <input id="doctorSalary" type="number" min="0" placeholder="الراتب بالليرة" required>
-          <input id="doctorFee" type="number" min="0" placeholder="أجرة المعاينة" required>
+          <input id="doctorSalary" type="number" min="0"
+            placeholder="الراتب بالليرة" required>
+          <input id="doctorFee" type="number" min="0"
+            placeholder="أجرة المعاينة" required>
 
-          <label>صورة الطبيب من اللابتوب</label>
+          <label for="doctorJoiningDate">تاريخ الانتساب للمشفى</label>
+          <input id="doctorJoiningDate" type="date">
+
+          <label for="doctorPhoto">صورة الطبيب من اللابتوب</label>
           <input id="doctorPhoto" type="file" accept="image/*">
 
           <div class="form-actions">
             <button type="submit" id="doctorSubmit">إضافة طبيب</button>
-            <button type="button" class="btn-muted hidden" id="doctorCancel">إلغاء</button>
+            <button type="button" class="btn-muted hidden"
+              id="doctorCancel">إلغاء</button>
           </div>
         </form>
 
@@ -159,6 +169,7 @@
                 <th>الاختصاص</th>
                 <th>الراتب</th>
                 <th>المعاينة</th>
+                <th>تاريخ الانتساب</th>
                 <th>عدد المرضى</th>
                 <th>الإجراءات</th>
               </tr>
@@ -169,24 +180,29 @@
       </div>
     </section>
 
+    <!-- المرضى -->
     <section id="patients" class="page hidden">
       <div class="panel">
         <h2>إدارة المرضى</h2>
 
         <form id="patientForm" class="form-grid">
           <input id="patientName" placeholder="اسم المريض" required>
-          <input id="patientAge" type="number" min="0" placeholder="العمر" required>
+          <input id="patientAge" type="number" min="0"
+            placeholder="العمر" required>
+
           <select id="patientDoctor" required>
             <option value="">اختر الطبيب</option>
           </select>
+
           <input id="patientCondition" placeholder="الحالة المرضية">
 
-          <label>صورة المريض من اللابتوب</label>
+          <label for="patientPhoto">صورة المريض من اللابتوب</label>
           <input id="patientPhoto" type="file" accept="image/*">
 
           <div class="form-actions">
             <button type="submit" id="patientSubmit">إضافة مريض</button>
-            <button type="button" class="btn-muted hidden" id="patientCancel">إلغاء</button>
+            <button type="button" class="btn-muted hidden"
+              id="patientCancel">إلغاء</button>
           </div>
         </form>
 
@@ -208,6 +224,7 @@
       </div>
     </section>
 
+    <!-- المواعيد -->
     <section id="appointments" class="page hidden">
       <div class="panel">
         <h2>المواعيد والحجوزات</h2>
@@ -216,11 +233,14 @@
           <select id="appointmentPatient" required>
             <option value="">اختر المريض</option>
           </select>
+
           <select id="appointmentDoctor" required>
             <option value="">اختر الطبيب</option>
           </select>
+
           <input id="appointmentDate" type="date" required>
           <input id="appointmentTime" type="time" required>
+
           <div class="form-actions">
             <button type="submit">حجز الموعد</button>
           </div>
@@ -243,15 +263,18 @@
       </div>
     </section>
 
+    <!-- العيادات -->
     <section id="clinics" class="page hidden">
       <div class="panel">
         <h2>العيادات والاختصاصات</h2>
 
         <form id="clinicForm" class="form-grid">
-          <input id="clinicName" placeholder="اسم العيادة أو الاختصاص" required>
+          <input id="clinicName"
+            placeholder="اسم العيادة أو الاختصاص" required>
           <input id="clinicDescription" placeholder="وصف العيادة">
 
-          <div id="specialtyImagePreview" class="specialty-preview hidden">
+          <div id="specialtyImagePreview"
+            class="specialty-preview hidden">
             <img id="specialtyImage" alt="صورة الاختصاص">
           </div>
 
@@ -275,14 +298,26 @@
       </div>
     </section>
 
+    <!-- المعدات الطبية -->
     <section id="equipment" class="page hidden">
       <div class="panel">
         <h2>الأجهزة والمعدات الطبية</h2>
+        <p>دليل الأجهزة الطبية ومعلوماتها واستخداماتها.</p>
+
+        <div id="medicalEquipmentCatalog"
+          class="equipment-catalog"></div>
+
+        <h3>إدارة مخزون الأجهزة</h3>
 
         <form id="equipmentForm" class="form-grid">
-          <input id="equipmentName" placeholder="اسم الجهاز" required>
-          <input id="equipmentQuantity" type="number" min="0" placeholder="الكمية" required>
-          <input id="equipmentDescription" placeholder="الوصف أو الحالة">
+          <input id="equipmentName"
+            placeholder="اسم الجهاز" required>
+
+          <input id="equipmentQuantity" type="number"
+            min="0" placeholder="الكمية" required>
+
+          <input id="equipmentDescription"
+            placeholder="الوصف أو الحالة">
 
           <div class="form-actions">
             <button type="submit">إضافة جهاز</button>
@@ -305,7 +340,37 @@
       </div>
     </section>
 
+    <!-- المحاسبة -->
     <section id="accounting" class="page hidden">
+
+      <div class="panel">
+        <h2>ملفات الأطباء ورواتبهم</h2>
+
+        <form id="doctorProfileForm" class="form-grid">
+          <input id="profileDoctorName"
+            placeholder="اسم الطبيب" required>
+
+          <input id="profileDoctorSpecialty"
+            placeholder="الاختصاص" required>
+
+          <input id="profileDoctorSalary"
+            type="number" min="0" placeholder="الراتب" required>
+
+          <input id="profileDoctorJoiningDate"
+            type="date" required>
+
+          <label for="profileDoctorPhoto">صورة الطبيب من اللابتوب</label>
+          <input id="profileDoctorPhoto"
+            type="file" accept="image/*">
+
+          <div class="form-actions">
+            <button type="submit">حفظ ملف الطبيب</button>
+          </div>
+        </form>
+
+        <div id="doctorProfiles" class="doctor-profiles"></div>
+      </div>
+
       <div class="panel">
         <h2>المحاسبة المالية</h2>
 
@@ -314,8 +379,13 @@
             <option value="revenue">إيراد</option>
             <option value="expense">مصروف</option>
           </select>
+
           <input id="financeName" placeholder="البيان" required>
-          <input id="financeAmount" type="number" min="0.01" step="0.01" placeholder="المبلغ بالليرة السورية" required>
+
+          <input id="financeAmount" type="number"
+            min="0.01" step="0.01"
+            placeholder="المبلغ بالليرة السورية" required>
+
           <input id="financeDate" type="date" required>
 
           <div class="form-actions">
@@ -340,7 +410,41 @@
       </div>
     </section>
 
+    <!-- نافذة تفاصيل الجهاز -->
+    <div id="equipmentModal" class="modal hidden">
+      <div class="modal-content">
+        <button id="closeEquipmentModal"
+          type="button" class="modal-close">✕</button>
+        <img id="equipmentModalImage" alt="">
+        <h2 id="equipmentModalTitle"></h2>
+        <p id="equipmentModalDescription"></p>
+        <p id="equipmentModalUse"></p>
+      </div>
+    </div>
+
+    <!-- الذكاء الاصطناعي -->
+    <section id="ai" class="page hidden">
+      <div class="panel">
+        <h2>المساعد الذكي - مشفى الحياة</h2>
+        <p>
+          سيتم تفعيل المساعد بعد إعداد خادم آمن وربط Gemini API.
+          لا تضع مفتاح API داخل ملفات الموقع.
+        </p>
+
+        <div id="aiChatMessages" class="ai-chat-messages"></div>
+
+        <form id="aiChatForm" class="form-grid">
+          <input id="aiMessage"
+            placeholder="اكتب سؤالك هنا..." autocomplete="off">
+          <div class="form-actions">
+            <button type="submit">إرسال</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <p id="notice" class="notice" role="status"></p>
+
     <footer>© مشفى الحياة - نظام الإدارة</footer>
 
   </main>
