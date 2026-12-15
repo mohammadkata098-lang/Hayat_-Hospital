@@ -3,7 +3,6 @@
   --navy-light: #1b3158;
   --yellow: #f2c230;
   --yellow-dark: #d5a817;
-  --bg: #edf1f6;
   --text: #202b40;
   --muted: #788398;
   --border: #e1e6ef;
@@ -15,13 +14,18 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: Tahoma, Arial, sans-serif;
-  background:
-    linear-gradient(rgba(237,241,246,.90), rgba(237,241,246,.94)),
-    url("assets/hospital-exterior.webp") center / cover fixed;
   color: var(--text);
+  background:
+    linear-gradient(rgba(9, 20, 43, .48), rgba(9, 20, 43, .55)),
+    url("assets/hospital-exterior.webp") center center / cover fixed no-repeat;
+  min-height: 100vh;
 }
 
 button, input, select, textarea {
@@ -50,23 +54,22 @@ input, select, textarea {
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: white;
+  background: rgba(255,255,255,.97);
   outline: none;
   min-width: 0;
+  color: var(--text);
 }
 
 input:focus, select:focus, textarea:focus {
   border-color: var(--yellow-dark);
-  box-shadow: 0 0 0 3px rgba(242,194,48,.15);
+  box-shadow: 0 0 0 3px rgba(242,194,48,.18);
 }
 
 .hidden {
   display: none !important;
 }
 
-/* =========================
-   تسجيل الدخول
-========================= */
+/* تسجيل الدخول */
 
 .login-screen {
   min-height: 100vh;
@@ -76,11 +79,7 @@ input:focus, select:focus, textarea:focus {
   justify-content: flex-start;
   padding: 45px;
   background:
-    linear-gradient(
-      90deg,
-      rgba(8,19,43,.15),
-      rgba(8,19,43,.70)
-    ),
+    linear-gradient(90deg, rgba(8,19,43,.20), rgba(8,19,43,.72)),
     url("assets/hospital-exterior.webp") center / cover no-repeat;
   overflow: hidden;
 }
@@ -88,11 +87,7 @@ input:focus, select:focus, textarea:focus {
 .login-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(10,24,52,.08),
-    rgba(10,24,52,.40)
-  );
+  background: linear-gradient(90deg, rgba(10,24,52,.08), rgba(10,24,52,.30));
 }
 
 .login-card {
@@ -102,7 +97,7 @@ input:focus, select:focus, textarea:focus {
   max-width: 100%;
   padding: 35px;
   border-radius: 22px;
-  background: rgba(255,255,255,.97);
+  background: rgba(255,255,255,.96);
   box-shadow: 0 20px 65px rgba(0,0,0,.30);
   border-top: 6px solid var(--yellow);
 }
@@ -180,12 +175,10 @@ input:focus, select:focus, textarea:focus {
   font-size: 12px;
 }
 
-/* =========================
-   الشريط العلوي
-========================= */
+/* الشريط العلوي */
 
 .topbar {
-  background: var(--navy);
+  background: rgba(16,29,58,.97);
   color: white;
   padding: 17px 25px;
   display: flex;
@@ -193,7 +186,7 @@ input:focus, select:focus, textarea:focus {
   justify-content: space-between;
   gap: 15px;
   border-bottom: 4px solid var(--yellow);
-  box-shadow: 0 5px 18px rgba(0,0,0,.13);
+  box-shadow: 0 5px 18px rgba(0,0,0,.20);
 }
 
 .brand {
@@ -209,17 +202,6 @@ input:focus, select:focus, textarea:focus {
 
 .brand small {
   color: #d2d9e8;
-}
-
-.brand-mark {
-  background: var(--yellow);
-  color: var(--navy);
-  width: 45px;
-  height: 45px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
 }
 
 .brand-logo {
@@ -242,22 +224,28 @@ input:focus, select:focus, textarea:focus {
   font-weight: bold;
 }
 
-/* =========================
-   القائمة الجانبية
-========================= */
+#logoutButton {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+/* تخطيط النظام */
 
 .layout {
   display: flex;
   min-height: calc(100vh - 83px);
+  background:
+    linear-gradient(rgba(9,20,43,.20), rgba(9,20,43,.20)),
+    url("assets/hospital-exterior.webp") center center / cover fixed no-repeat;
 }
 
 .sidebar {
   width: 225px;
   flex-shrink: 0;
-  background: rgba(255,255,255,.96);
+  background: rgba(16,29,58,.94);
   padding: 17px 12px;
   border-left: 3px solid var(--yellow);
-  box-shadow: 3px 0 15px rgba(0,0,0,.05);
+  box-shadow: 3px 0 15px rgba(0,0,0,.15);
 }
 
 .nav {
@@ -265,25 +253,24 @@ input:focus, select:focus, textarea:focus {
   display: block;
   text-align: right;
   background: transparent;
-  color: var(--navy);
+  color: white;
   margin: 4px 0;
   padding: 14px;
 }
 
 .nav:hover,
 .nav.active {
-  background: var(--navy);
-  color: var(--yellow);
+  background: var(--yellow);
+  color: var(--navy);
 }
 
-/* =========================
-   المحتوى الرئيسي
-========================= */
+/* المحتوى */
 
 .main {
   flex: 1;
   min-width: 0;
   padding: 24px;
+  background: transparent;
 }
 
 .page {
@@ -296,11 +283,7 @@ input:focus, select:focus, textarea:focus {
   border-radius: 19px;
   padding: 35px;
   background:
-    linear-gradient(
-      110deg,
-      rgba(16,29,58,.94),
-      rgba(27,49,88,.85)
-    ),
+    linear-gradient(110deg, rgba(16,29,58,.94), rgba(27,49,88,.82)),
     url("assets/hospital-exterior.webp") center / cover;
   border-right: 7px solid var(--yellow);
   color: white;
@@ -308,7 +291,7 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0,0,0,.13);
+  box-shadow: 0 8px 25px rgba(0,0,0,.22);
 }
 
 .hero h2 {
@@ -331,9 +314,7 @@ input:focus, select:focus, textarea:focus {
   margin-left: 35px;
 }
 
-/* =========================
-   الإحصائيات
-========================= */
+/* الإحصائيات */
 
 .stats {
   display: grid;
@@ -343,11 +324,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 .stat {
-  background: rgba(255,255,255,.97);
+  background: rgba(255,255,255,.95);
   padding: 20px;
   border-radius: 13px;
   border-bottom: 4px solid var(--yellow);
-  box-shadow: 0 4px 15px rgba(0,0,0,.07);
+  box-shadow: 0 4px 15px rgba(0,0,0,.13);
 }
 
 .stat span {
@@ -371,17 +352,16 @@ input:focus, select:focus, textarea:focus {
   grid-template-columns: repeat(3,minmax(0,1fr));
 }
 
-/* =========================
-   النماذج واللوحات
-========================= */
+/* اللوحات */
 
 .panel {
-  background: rgba(255,255,255,.97);
+  background: rgba(255,255,255,.95);
   padding: 23px;
   border-radius: 15px;
   margin-top: 20px;
-  box-shadow: 0 4px 16px rgba(0,0,0,.07);
-  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 4px 18px rgba(0,0,0,.14);
+  border: 1px solid rgba(255,255,255,.8);
+  backdrop-filter: blur(5px);
 }
 
 .panel h2 {
@@ -400,6 +380,8 @@ input:focus, select:focus, textarea:focus {
 .welcome p {
   color: var(--muted);
 }
+
+/* النماذج */
 
 .form-grid {
   display: grid;
@@ -430,21 +412,20 @@ input:focus, select:focus, textarea:focus {
   color: white;
 }
 
-/* =========================
-   الجداول
-========================= */
+/* الجداول */
 
 .table-wrap {
   width: 100%;
   overflow-x: auto;
   border-radius: 10px;
+  margin-top: 15px;
 }
 
 table {
   border-collapse: collapse;
   width: 100%;
-  min-width: 700px;
-  background: white;
+  min-width: 750px;
+  background: rgba(255,255,255,.98);
 }
 
 th, td {
@@ -460,8 +441,8 @@ th {
 }
 
 td img {
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   object-fit: cover;
   vertical-align: middle;
@@ -485,9 +466,14 @@ td img {
 
 .notice {
   min-height: 24px;
-  color: var(--navy);
+  color: white;
   font-weight: bold;
+  background: rgba(16,29,58,.88);
+  border-radius: 8px;
+  padding: 7px 12px;
 }
+
+/* صور الاختصاصات */
 
 .specialty-preview {
   width: 100%;
@@ -501,9 +487,38 @@ td img {
   border-radius: 13px;
 }
 
-/* =========================
-   دليل المعدات الطبية
-========================= */
+.specialty-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 17px;
+  margin: 20px 0;
+}
+
+.specialty-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,.10);
+}
+
+.specialty-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+}
+
+.specialty-card h3,
+.specialty-card p {
+  padding: 0 13px;
+}
+
+.specialty-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* دليل المعدات */
 
 .equipment-catalog {
   display: grid;
@@ -517,13 +532,19 @@ td img {
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0,0,0,.07);
+  box-shadow: 0 4px 14px rgba(0,0,0,.10);
+  transition: .2s;
+}
+
+.equipment-card:hover {
+  transform: translateY(-3px);
 }
 
 .equipment-card img {
   width: 100%;
-  height: 155px;
+  height: 165px;
   object-fit: cover;
+  cursor: zoom-in;
 }
 
 .equipment-card h3 {
@@ -543,9 +564,7 @@ td img {
   color: var(--navy);
 }
 
-/* =========================
-   ملفات الأطباء
-========================= */
+/* ملفات الأطباء */
 
 .doctor-profiles {
   display: grid;
@@ -560,7 +579,7 @@ td img {
   border-radius: 14px;
   padding: 17px;
   text-align: center;
-  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  box-shadow: 0 4px 14px rgba(0,0,0,.09);
 }
 
 .doctor-profile-card img {
@@ -569,6 +588,7 @@ td img {
   object-fit: cover;
   border-radius: 50%;
   border: 4px solid var(--yellow);
+  cursor: zoom-in;
 }
 
 .doctor-profile-card h3 {
@@ -580,15 +600,13 @@ td img {
   line-height: 1.8;
 }
 
-/* =========================
-   النوافذ المنبثقة
-========================= */
+/* النوافذ المنبثقة */
 
 .modal {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(5,13,30,.75);
+  background: rgba(5,13,30,.82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -627,13 +645,50 @@ td img {
   position: absolute;
   top: 12px;
   left: 12px;
+  z-index: 2;
   background: var(--danger);
   padding: 8px 12px;
 }
 
-/* =========================
-   مساعد الذكاء الاصطناعي
-========================= */
+.photo-modal-content {
+  width: 850px;
+  text-align: center;
+}
+
+.photo-modal-content img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  background: #101d3a;
+}
+
+.photo-modal-content p {
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.details-modal-content .details-photo {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--yellow);
+  display: block;
+  margin: 10px auto 20px;
+  cursor: zoom-in;
+}
+
+.details-row {
+  padding: 11px;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.8;
+}
+
+.details-row strong {
+  color: var(--navy);
+}
+
+/* المساعد الذكي */
 
 .ai-chat-messages {
   min-height: 180px;
@@ -653,33 +708,32 @@ td img {
   max-width: 90%;
 }
 
-.ai-message.user {
+.ai-message.user,
+.user-message {
   background: var(--navy);
   color: white;
   margin-right: auto;
 }
 
-.ai-message.assistant {
+.ai-message.assistant,
+.assistant-message {
   background: white;
   color: var(--text);
   border: 1px solid var(--border);
   margin-left: auto;
 }
 
-/* =========================
-   التذييل
-========================= */
+/* التذييل */
 
 footer {
   text-align: center;
-  color: var(--muted);
+  color: white;
   padding: 20px;
   font-size: 12px;
+  text-shadow: 0 1px 4px rgba(0,0,0,.7);
 }
 
-/* =========================
-   الشاشات المتوسطة
-========================= */
+/* الشاشات المتوسطة */
 
 @media(max-width:850px) {
   .layout {
@@ -722,9 +776,7 @@ footer {
   }
 }
 
-/* =========================
-   الموبايل
-========================= */
+/* الموبايل */
 
 @media(max-width:520px) {
   .login-screen {
@@ -772,7 +824,12 @@ footer {
     display: none;
   }
 
-  .equipment-catalog {
+  .equipment-catalog,
+  .specialty-catalog {
     grid-template-columns: 1fr;
+  }
+
+  .layout {
+    background-attachment: scroll;
   }
 }
