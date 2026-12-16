@@ -199,7 +199,66 @@ function saveData() {
     return false;
   }
 }
+function exportBackup() {
+   function exportBackup() {
+  try {
+    const backup = {
+      app: "Al Hayat Hospital",
+      exportedAt: new Date().toISOString(),
+      data: data,
+      branding: localStorage.getItem(BRANDING_KEY)
+    };
 
+    const blob = new Blob(
+      [JSON.stringify(backup, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Al-Hayat-Hospital-Backup.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    alert("تم تصدير النسخة الاحتياطية بنجاح.");
+  } catch (error) {
+    console.error(error);
+    alert("تعذر تصدير النسخة الاحتياطية.");
+  }
+}
+  try {
+    const backup = {
+      data: data,
+      branding: localStorage.getItem(BRANDING_KEY),
+      exportedAt: new Date().toISOString()
+    };
+
+    const blob = new Blob(
+      [JSON.stringify(backup)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Al-Hayat-Hospital-Backup.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    alert("تم تصدير النسخة الاحتياطية بنجاح.");
+  } catch (error) {
+    console.error(error);
+    alert("تعذر تصدير النسخة الاحتياطية.");
+  }
+}
 function readImage(file) {
   return new Promise((resolve, reject) => {
     if (!file) {
@@ -1968,7 +2027,10 @@ function bindEvents() {
     "click",
     resetBrandingSettings
   );
-
+$("exportBackupButton").addEventListener(
+  "click",
+  exportBackup
+);
   bindModalEvents();
 
   /* التعامل مع الأزرار والصور */
