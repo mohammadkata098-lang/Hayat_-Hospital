@@ -1292,3 +1292,622 @@ footer {
     height: 190px;
   }
 }
+/* =========================================
+   لوحة التحكم الرئيسية - التصميم المطور
+   AL HAYAT HOSPITAL
+========================================= */
+
+#homeDashboard {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: dashboardFade .45s ease;
+}
+
+@keyframes dashboardFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* الواجهة الرئيسية */
+
+.home-hero {
+  min-height: 255px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 35px;
+  border-radius: 19px;
+  border: 2px solid var(--yellow);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 9px 28px rgba(5,15,35,.24);
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  color: white;
+}
+
+.home-hero-label {
+  display: inline-block;
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.home-hero h2 {
+  color: white;
+  font-size: 43px;
+  margin: 0 0 10px;
+  text-shadow: 0 3px 12px rgba(0,0,0,.45);
+}
+
+.home-hero p {
+  color: #f1f4fa;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 22px;
+}
+
+.home-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-date span,
+.home-date strong {
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(8px);
+  color: white;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+
+.home-date strong {
+  color: var(--yellow);
+}
+
+/* عناوين أقسام لوحة التحكم */
+
+.dashboard-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 -8px;
+}
+
+.dashboard-section-heading h2 {
+  color: var(--navy);
+  font-size: 22px;
+  margin: 0 0 5px;
+}
+
+.dashboard-section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* بطاقات الإحصائيات */
+
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 14px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 19px 16px;
+  background: rgba(255,255,255,.97);
+  border: 1px solid #e6eaf1;
+  border-bottom: 4px solid var(--yellow);
+  border-radius: 14px;
+  box-shadow: 0 5px 17px rgba(12,27,55,.09);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(12,27,55,.14);
+}
+
+.dashboard-card-icon {
+  width: 49px;
+  height: 49px;
+  min-width: 49px;
+  display: grid;
+  place-items: center;
+  background: #edf1f8;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.dashboard-card div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.dashboard-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dashboard-card strong {
+  color: var(--navy);
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.dashboard-card div span {
+  color: #8993a4;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* اللوحات */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(280px,1fr);
+  gap: 17px;
+  align-items: stretch;
+}
+
+.dashboard-panel {
+  min-width: 0;
+  padding: 21px;
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 15px;
+  box-shadow: 0 6px 21px rgba(9,20,43,.10);
+}
+
+.dashboard-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.dashboard-panel-heading h3 {
+  color: var(--navy);
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.dashboard-panel-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.dashboard-count {
+  flex-shrink: 0;
+  background: #fff6d8;
+  color: #856400;
+  border: 1px solid #f1dc91;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* جدول مواعيد اليوم */
+
+.dashboard-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.dashboard-table {
+  min-width: 540px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dashboard-table th {
+  position: static;
+  background: var(--navy);
+  color: var(--yellow);
+  padding: 12px;
+  font-size: 12px;
+}
+
+.dashboard-table td {
+  padding: 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dashboard-table tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #fff8e2;
+}
+
+.dashboard-table td strong {
+  color: var(--navy);
+}
+
+/* الحالة الفارغة */
+
+.dashboard-empty {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: #f8f9fc;
+  border: 1px dashed #d9dfeb;
+  border-radius: 12px;
+}
+
+.dashboard-empty > span {
+  font-size: 30px;
+  margin-bottom: 9px;
+}
+
+.dashboard-empty strong {
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.dashboard-empty p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 7px 0 0;
+}
+
+/* مخطط المواعيد الأسبوعية */
+
+.weekly-chart {
+  min-height: 195px;
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  align-items: end;
+  gap: 9px;
+  padding: 14px 5px 4px;
+}
+
+.weekly-chart-column {
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.weekly-chart-column > strong {
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.weekly-chart-track {
+  width: 100%;
+  max-width: 30px;
+  height: 125px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #edf0f6;
+  border-radius: 8px;
+}
+
+.weekly-chart-bar {
+  width: 100%;
+  min-height: 3px;
+  background: linear-gradient(
+    180deg,
+    var(--yellow),
+    var(--navy-light)
+  );
+  border-radius: 7px;
+  transition: height .4s ease;
+}
+
+.weekly-chart-column small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* بطاقات العيادات */
+
+.dashboard-clinics-panel {
+  width: 100%;
+}
+
+.dashboard-link {
+  background: var(--navy);
+  color: var(--yellow);
+  padding: 9px 13px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dashboard-link:hover {
+  background: var(--navy-light);
+  color: white;
+}
+
+.dashboard-clinics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+
+.dashboard-clinic-card {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--navy);
+  box-shadow: 0 3px 12px rgba(10,25,50,.07);
+}
+
+.dashboard-clinic-card:hover {
+  background: white;
+  color: var(--navy);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 19px rgba(10,25,50,.13);
+}
+
+.dashboard-clinic-card > img,
+.dashboard-clinic-placeholder {
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  display: block;
+}
+
+.dashboard-clinic-placeholder {
+  display: grid;
+  place-items: center;
+  background: #edf1f7;
+  font-size: 35px;
+}
+
+.dashboard-clinic-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+}
+
+.dashboard-clinic-info strong {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.dashboard-clinic-info small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* سجل النشاطات */
+
+.dashboard-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 4px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.dashboard-activity-item:last-child {
+  border-bottom: 0;
+}
+
+.dashboard-activity-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  display: grid;
+  place-items: center;
+  background: #f1f3f8;
+  border-radius: 11px;
+  font-size: 17px;
+}
+
+.dashboard-activity-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dashboard-activity-item strong {
+  color: var(--navy);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dashboard-activity-item small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* إخفاء بطاقات الإحصائيات القديمة عند عرض لوحة التحكم الجديدة */
+#home > .stats:first-child {
+  display: none;
+}
+
+/* =========================================
+   توافق لوحة التحكم مع الشاشات المتوسطة
+========================================= */
+
+@media (max-width: 1100px) {
+  .dashboard-overview {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-clinics {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+/* =========================================
+   توافق لوحة التحكم مع الموبايل
+========================================= */
+
+@media (max-width: 600px) {
+  #homeDashboard {
+    gap: 14px;
+    margin-top: 15px;
+  }
+
+  .home-hero {
+    min-height: 205px;
+    padding: 20px;
+    background-position: center;
+  }
+
+  .home-hero h2 {
+    font-size: 30px;
+  }
+
+  .home-hero p {
+    font-size: 13px;
+  }
+
+  .home-hero-label {
+    font-size: 11px;
+  }
+
+  .home-date {
+    gap: 7px;
+  }
+
+  .home-date span,
+  .home-date strong {
+    font-size: 10px;
+    padding: 8px;
+  }
+
+  .dashboard-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .dashboard-overview {
+    gap: 9px;
+  }
+
+  .dashboard-card {
+    padding: 12px 9px;
+    gap: 9px;
+  }
+
+  .dashboard-card-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    font-size: 18px;
+  }
+
+  .dashboard-card strong {
+    font-size: 22px;
+  }
+
+  .dashboard-card div span {
+    font-size: 9px;
+  }
+
+  .dashboard-panel {
+    padding: 14px;
+  }
+
+  .dashboard-panel-heading h3 {
+    font-size: 16px;
+  }
+
+  .dashboard-clinics {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+  }
+
+  .dashboard-clinic-card > img,
+  .dashboard-clinic-placeholder {
+    height: 100px;
+  }
+
+  .dashboard-clinic-info {
+    padding: 9px;
+  }
+
+  .dashboard-clinic-info strong {
+    font-size: 11px;
+  }
+
+  .weekly-chart {
+    gap: 5px;
+  }
+
+  .weekly-chart-column {
+    height: 160px;
+  }
+
+  .weekly-chart-track {
+    height: 110px;
+    max-width: 23px;
+  }
+
+  .dashboard-table {
+    min-width: 500px;
+  }
+
+  .dashboard-activity-item {
+    gap: 9px;
+  }
+
+  .dashboard-activity-item strong {
+    font-size: 11px;
+  }
+}
