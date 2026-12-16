@@ -480,12 +480,13 @@ function canUseFinance() {
   return ["admin", "accountant"].includes(currentUser?.role);
 }
 
+
 function applyPermissions() {
   const role = currentUser.role;
 
   document.querySelectorAll(".finance-nav,.finance-only")
     .forEach(element => {
-      element;.classList.toggle("hidden", !canUseFinance());
+      element.classList.toggle("hidden", !canUseFinance());
     });
 
   document.querySelectorAll(".admin-only")
@@ -501,12 +502,13 @@ function applyPermissions() {
         "hidden",
         !["home", "accounting", "ai"].includes(page)
       );
-      if (role === "doctor") {
-  button.classList.toggle(
-    "hidden",
-    !["home", "patients", "appointments"].includes(page)
-  );
-} 
+    }
+
+    if (role === "doctor") {
+      button.classList.toggle(
+        "hidden",
+        !["home", "patients", "appointments"].includes(page)
+      );
     }
   });
 
@@ -521,48 +523,16 @@ function applyPermissions() {
     $(id)?.classList.toggle("hidden", role !== "admin");
   });
 
-if (["المستخدم", "المحاسب"].includes(role)) {
-  $("patientForm")?.classList.add("hidden");
-  $("appointmentForm")?.classList.add("hidden");
-} else {
-  $("patientForm")?.classList.remove("hidden");
-  $("appointmentForm")?.classList.remove("hidden");
-}
+  if (["user", "accountant"].includes(role)) {
+    $("patientForm")?.classList.add("hidden");
+    $("appointmentForm")?.classList.add("hidden");
+  } else {
+    $("patientForm")?.classList.remove("hidden");
+    $("appointmentForm")?.classList.remove("hidden");
   }
 }
 
 
-function openPage(pageId) {
-  if (!currentUser) return;
-
-  if (pageId === "settings" && !canManage()) return;
-
-  if (
-    currentUser.role === "accountant" &&
-    !["home", "accounting", "ai"].includes(pageId)
-  ) return;
-
-  if (
-    currentUser.role === "user" &&
-    pageId === "accounting"
-  ) return;
-
-  if (
-    currentUser.role === "doctor" &&
-    !["home", "patients", "appointments"].includes(pageId)
-  ) return;
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("hidden", page.id !== pageId);
-  });
-
-  document.querySelectorAll(".nav").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.page === pageId
-    );
-  });
-}
 
 /* =========================================
    تحديث وعرض جميع الأقسام
