@@ -1926,3 +1926,517 @@ document.addEventListener("DOMContentLoaded", () => {
 
   restoreSession();
 });
+/* =========================================
+   لوحة التحكم الرئيسية - تطوير مشفى الحياة
+========================================= */
+
+// تجهيز سجل النشاطات مع الحفاظ على البيانات القديمة
+if (!Array.isArray(data.activity)) {
+  data.activity = [];
+}
+
+// تسجيل نشاط جديد
+function addHospitalActivity(message, type = "normal") {
+  data.activity.unshift({
+    id: makeId(),
+    message,
+    type,
+    date: new Date().toISOString()
+  });
+
+  // الاحتفاظ بآخر 30 نشاطاً فقط
+  data.activity = data.activity.slice(0, 30);
+
+  saveData();
+  renderHomeDashboard();
+}
+
+// تنسيق التاريخ
+function formatDashboardDate(date) {
+  return new Date(date).toLocaleDateString("ar-SY", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+}
+
+// تنسيق الساعة
+function formatDashboardTime(date) {
+  return new Date(date).toLocaleTimeString("ar-SY", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+// آخر المواعيد
+function getTodayAppointments() {
+  return data.appointments
+    .filter(item => item.date === today())
+    .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+}
+
+// حساب مواعيد آخر سبعة أيام
+function getWeeklyAppointments() {
+  const days = [];
+
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const dateKey = new Date(
+      date.getTime() - date.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+
+    days.push({
+      date: dateKey,
+      label: date.toLocaleDateString("ar-SY", {
+        weekday: "short"
+      }),
+      count: data.appointments.filter(
+        item => item.date === dateKey
+      ).length
+    });
+  }
+
+  return days;
+}
+
+// عرض لوحة التحكم
+function renderHomeDashboard() {
+  const home = $("home");
+  if (!home) return;
+
+  let dashboard = $("homeDashboard");
+
+  if (!dashboard) {
+    dashboard = document.createElement("div");
+    dashboard.id = "homeDashboard";
+
+    const stats = home.querySelector(".stats");
+
+    if (stats) {
+      stats.insertAdjacentElement("afterend", dashboard);
+    } else {
+      home.appendChild(dashboard);
+    }
+  }
+
+  const appointments = getTodayAppointments();
+  const weekly = getWeeklyAppointments();
+
+  const maxAppointments = Math.max(
+    1,
+    ...weekly.map(day => day.count)
+  );
+
+  const clinics = data.clinics.slice(0, 6);
+
+  const activities = (data.activity || []).slice(0, 8);
+
+  dashboard.innerHTML = `
+    <section class="home-hero">
+      <div class="home-hero-content">
+        <span class="home-hero-label">AL HAYAT HOSPITAL</span>
+        <h2>مشفى الحياة</h2>
+        <p>نظام إدارة ومتابعة الخدمات الطبية</p>
+
+        <div class="home-date">
+          <span id="dashboardDate"></span>
+          <strong id="dashboardClock"></strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="dashboard-section-heading">
+      <div>
+        <h2>نظرة عامة</h2>
+        <p>ملخص العمل في المشفى</p>
+      </div>
+    </div>
+
+    <section class="dashboard-overview">
+      <article class="dashboard-card">
+        <span class="dashboard-card-icon">🩺</span>
+        <div>
+          <small>الأطباء</small>
+          <strong>${data.doctors.length}</strong>
+          <span>إجمالي الأطباء المسجلين</span>
+        </div>
+      </article>
+
+      <article class="dashboard-card">
+        <span class="dashboard-card-icon">👥</span>
+        <div>
+          <small>المرضى</small>
+          <strong>${data.patients.length}</strong>
+          <span>إجمالي المرضى المسجلين</span>
+        </div>
+      </article>
+
+      <article class="dashboard-card">
+        <span class="dashboard-card-icon">📅</span>
+        <div>
+          <small>مواعيد اليوم</small>
+          <strong>${appointments.length}</strong>
+          <span>المواعيد المحددة لهذا اليوم</span>
+        </div>
+      </article>
+
+      <article class="dashboard-card">
+        <span class="dashboard-card-icon">🏥</span>
+        <div>
+          <small>العيادات</small>
+          <strong>${data.clinics.length}</strong>
+          <span>العيادات المتوفرة في المشفى</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+
+      <article class="dashboard-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <h3>مواعيد اليوم</h3>
+            <p>جدول المراجعات اليومية</p>
+          </div>
+          <span class="dashboard-count">${appointments.length} موعد</span>
+        </div>
+
+        ${
+          appointments.length
+            ? `
+              <div class="dashboard-table-wrap">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>المريض</th>
+                      <th>الطبيب</th>
+                      <th>العيادة</th>
+                      <th>الوقت</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${appointments.map(item => {
+                      const doctor = data.doctors.find(
+                        d => d.id === item.doctorId
+                      );
+
+                      return `
+                        <tr>
+                          <td>${escapeHTML(patientName(item.patientId))}</td>
+                          <td>${escapeHTML(doctorName(item.doctorId))}</td>
+                          <td>${escapeHTML(
+                            doctor ? doctorClinicName(doctor) : "غير محددة"
+                          )}</td>
+                          <td><strong>${escapeHTML(item.time)}</strong></td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `
+            : `
+              <div class="dashboard-empty">
+                <span>📅</span>
+                <strong>لا توجد مواعيد اليوم</strong>
+                <p>ستظهر المواعيد هنا عند حجزها.</p>
+              </div>
+            `
+        }
+      </article>
+
+      <article class="dashboard-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <h3>المواعيد الأسبوعية</h3>
+            <p>عدد المواعيد خلال آخر سبعة أيام</p>
+          </div>
+        </div>
+
+        <div class="weekly-chart">
+          ${weekly.map(day => {
+            const height = Math.max(
+              day.count > 0 ? 8 : 3,
+              (day.count / maxAppointments) * 100
+            );
+
+            return `
+              <div class="weekly-chart-column">
+                <strong>${day.count}</strong>
+                <div class="weekly-chart-track">
+                  <div
+                    class="weekly-chart-bar"
+                    style="height:${height}%"
+                  ></div>
+                </div>
+                <small>${escapeHTML(day.label)}</small>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </article>
+
+    </section>
+
+    <section class="dashboard-panel dashboard-clinics-panel">
+      <div class="dashboard-panel-heading">
+        <div>
+          <h3>العيادات الطبية</h3>
+          <p>الأقسام والاختصاصات المتوفرة</p>
+        </div>
+
+        <button
+          type="button"
+          class="dashboard-link"
+          data-home-page="clinics"
+        >
+          عرض جميع العيادات
+        </button>
+      </div>
+
+      ${
+        clinics.length
+          ? `
+            <div class="dashboard-clinics">
+              ${clinics.map(clinic => {
+                const count = data.doctors.filter(
+                  doctor => doctor.clinicId === clinic.id
+                ).length;
+
+                return `
+                  <button
+                    type="button"
+                    class="dashboard-clinic-card"
+                    data-details="clinic"
+                    data-id="${escapeHTML(clinic.id)}"
+                  >
+                    ${
+                      clinic.image
+                        ? `<img src="${escapeHTML(clinic.image)}" alt="${escapeHTML(clinic.name)}">`
+                        : `<div class="dashboard-clinic-placeholder">🏥</div>`
+                    }
+
+                    <span class="dashboard-clinic-info">
+                      <strong>${escapeHTML(clinic.name)}</strong>
+                      <small>${count} طبيب</small>
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `
+          : `
+            <div class="dashboard-empty">
+              <span>🏥</span>
+              <strong>لا توجد عيادات مضافة</strong>
+              <p>يمكنك إضافة العيادات من قسم العيادات.</p>
+            </div>
+          `
+      }
+    </section>
+
+    <section class="dashboard-panel dashboard-activity-panel">
+      <div class="dashboard-panel-heading">
+        <div>
+          <h3>آخر النشاطات</h3>
+          <p>متابعة آخر التغييرات في النظام</p>
+        </div>
+      </div>
+
+      ${
+        activities.length
+          ? `
+            <div class="dashboard-activity-list">
+              ${activities.map(activity => `
+                <div class="dashboard-activity-item">
+                  <span class="dashboard-activity-icon">
+                    ${activity.type === "delete" ? "🗑️" :
+                      activity.type === "appointment" ? "📅" :
+                      activity.type === "finance" ? "💰" : "✦"}
+                  </span>
+
+                  <div>
+                    <strong>${escapeHTML(activity.message)}</strong>
+                    <small>
+                      ${escapeHTML(formatDashboardDate(activity.date))}
+                      - ${escapeHTML(formatDashboardTime(activity.date))}
+                    </small>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `
+          : `
+            <div class="dashboard-empty">
+              <span>✦</span>
+              <strong>لا توجد نشاطات مسجلة بعد</strong>
+              <p>ستظهر العمليات الجديدة هنا تلقائياً.</p>
+            </div>
+          `
+      }
+    </section>
+  `;
+
+  const dateElement = $("dashboardDate");
+  const clockElement = $("dashboardClock");
+
+  if (dateElement) {
+    dateElement.textContent = formatDashboardDate(new Date());
+  }
+
+  if (clockElement) {
+    clockElement.textContent = formatDashboardTime(new Date());
+  }
+
+  // تطبيق خلفية المشفى على الواجهة الجديدة
+  const hero = dashboard.querySelector(".home-hero");
+  const branding = readBranding();
+
+  if (hero && branding.homeBg) {
+    hero.style.backgroundImage =
+      `linear-gradient(90deg, rgba(8,22,48,.88), rgba(8,22,48,.35)), url("${branding.homeBg}")`;
+  }
+}
+
+// تحديث الساعة كل دقيقة
+setInterval(() => {
+  const clock = $("dashboardClock");
+
+  if (clock) {
+    clock.textContent = formatDashboardTime(new Date());
+  }
+}, 60000);
+
+// ربط زر عرض العيادات
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-home-page]");
+
+  if (button) {
+    openPage(button.dataset.homePage);
+  }
+});
+
+// توسيع renderAll ليحدّث لوحة التحكم أيضاً
+const originalRenderAll = renderAll;
+
+renderAll = function () {
+  originalRenderAll();
+  renderHomeDashboard();
+};
+
+/* =========================================
+   تسجيل العمليات في سجل النشاطات
+========================================= */
+
+function trackActivity(functionName, collectionName, message, type = "normal") {
+  const originalFunction = window[functionName];
+
+  if (typeof originalFunction !== "function") return;
+
+  window[functionName] = async function (...args) {
+    const before = JSON.stringify(data[collectionName] || []);
+
+    const result = await originalFunction.apply(this, args);
+
+    const after = JSON.stringify(data[collectionName] || []);
+
+    if (before !== after) {
+      const activityMessage = typeof message === "function"
+        ? message(args)
+        : message;
+
+      addHospitalActivity(activityMessage, type);
+    }
+
+    return result;
+  };
+}
+
+// الأطباء
+trackActivity(
+  "saveDoctor",
+  "doctors",
+  () => editingDoctor ? "تم تعديل بيانات طبيب." : "تمت إضافة طبيب جديد."
+);
+
+trackActivity(
+  "deleteDoctor",
+  "doctors",
+  () => "تم حذف طبيب من النظام.",
+  "delete"
+);
+
+// المرضى
+trackActivity(
+  "savePatient",
+  "patients",
+  () => editingPatient ? "تم تعديل بيانات مريض." : "تم تسجيل مريض جديد."
+);
+
+trackActivity(
+  "deletePatient",
+  "patients",
+  () => "تم حذف مريض من النظام.",
+  "delete"
+);
+
+// المواعيد
+trackActivity(
+  "saveAppointment",
+  "appointments",
+  () => editingAppointment ? "تم تعديل موعد." : "تم حجز موعد جديد.",
+  "appointment"
+);
+
+trackActivity(
+  "deleteAppointment",
+  "appointments",
+  () => "تم إلغاء موعد.",
+  "delete"
+);
+
+// العيادات
+trackActivity(
+  "saveClinic",
+  "clinics",
+  () => editingClinic ? "تم تعديل بيانات عيادة." : "تمت إضافة عيادة جديدة."
+);
+
+trackActivity(
+  "deleteClinic",
+  "clinics",
+  () => "تم حذف عيادة.",
+  "delete"
+);
+
+// المعدات
+trackActivity(
+  "saveEquipment",
+  "equipment",
+  () => editingEquipment ? "تم تعديل بيانات جهاز طبي." : "تمت إضافة جهاز طبي جديد."
+);
+
+trackActivity(
+  "deleteEquipment",
+  "equipment",
+  () => "تم حذف جهاز طبي.",
+  "delete"
+);
+
+// المحاسبة
+trackActivity(
+  "saveFinance",
+  "finance",
+  () => "تم تسجيل حركة مالية جديدة.",
+  "finance"
+);
+
+trackActivity(
+  "deleteFinance",
+  "finance",
+  () => "تم حذف حركة مالية.",
+  "delete"
+);
