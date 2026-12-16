@@ -184,6 +184,7 @@ function loadData() {
   }
 }
 
+
 function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
