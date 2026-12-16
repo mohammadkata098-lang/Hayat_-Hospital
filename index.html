@@ -79,45 +79,159 @@
 
     <main class="main">
 
-      <!-- الرئيسية -->
-    <section id="home" class="page">
-  <div class="stats">
-    <article class="stat">
-      <span>الأطباء</span>
+      <!-- الصفحة الرئيسية -->
+<section id="home" class="page">
+
+  <!-- واجهة المشفى الرئيسية -->
+  <div class="home-hero">
+    <div class="home-hero-content">
+      <span class="home-hero-label">AL HAYAT HOSPITAL</span>
+      <h2>مشفى الحياة</h2>
+      <p>لوحة التحكم والإدارة العامة للمشفى</p>
+      <div class="home-date">
+        <span>📅</span>
+        <strong id="homeDate">--</strong>
+        <span class="home-date-divider">|</span>
+        <span>🕒</span>
+        <strong id="homeClock">--:--</strong>
+      </div>
+    </div>
+    <div class="home-hero-decoration">✚</div>
+  </div>
+
+  <!-- الإحصائيات الرئيسية -->
+  <div class="home-section-heading">
+    <div>
+      <span class="home-section-kicker">OVERVIEW</span>
+      <h2>نظرة عامة على المشفى</h2>
+    </div>
+    <span class="home-section-line"></span>
+  </div>
+
+  <div class="stats home-stats">
+    <article class="stat home-stat">
+      <div class="home-stat-icon">👨‍⚕️</div>
+      <span>إجمالي الأطباء</span>
       <strong id="statDoctors">0</strong>
+      <small>الكوادر الطبية</small>
     </article>
-    <article class="stat">
-      <span>المرضى</span>
+
+    <article class="stat home-stat">
+      <div class="home-stat-icon">🧑‍🤝‍🧑</div>
+      <span>إجمالي المرضى</span>
       <strong id="statPatients">0</strong>
+      <small>المرضى المسجلون</small>
     </article>
-    <article class="stat">
-      <span>المواعيد</span>
+
+    <article class="stat home-stat">
+      <div class="home-stat-icon">📅</div>
+      <span>إجمالي المواعيد</span>
       <strong id="statAppointments">0</strong>
+      <small>الحجوزات المسجلة</small>
     </article>
-    <article class="stat">
+
+    <article class="stat home-stat">
+      <div class="home-stat-icon">🏥</div>
       <span>العيادات</span>
       <strong id="statClinics">0</strong>
+      <small>الاختصاصات الطبية</small>
     </article>
   </div>
 
-  <div class="stats finance-only">
+  <!-- الإحصائيات المالية -->
+  <div class="stats finance-only home-finance-stats">
     <article class="stat">
+      <div class="home-stat-icon">💰</div>
       <span>الإيرادات</span>
       <strong id="statRevenue">0</strong>
       <small>ل.س</small>
     </article>
+
     <article class="stat">
+      <div class="home-stat-icon">💳</div>
       <span>المصروفات</span>
       <strong id="statExpenses">0</strong>
       <small>ل.س</small>
     </article>
+
     <article class="stat">
+      <div class="home-stat-icon">📊</div>
       <span>الصافي</span>
       <strong id="statProfit">0</strong>
       <small>ل.س</small>
     </article>
   </div>
+
+  <!-- المواعيد والعيادات -->
+  <div class="home-dashboard-grid">
+
+    <div class="panel home-panel">
+      <div class="home-panel-heading">
+        <div>
+          <span class="home-section-kicker">TODAY</span>
+          <h2>مواعيد اليوم</h2>
+        </div>
+        <button type="button" class="home-link-button" data-home-page="appointments">
+          عرض الكل ←
+        </button>
+      </div>
+
+      <div id="homeTodayAppointments" class="home-appointments">
+        <p class="home-empty">سيتم عرض مواعيد اليوم هنا.</p>
+      </div>
+    </div>
+
+    <div class="panel home-panel">
+      <div class="home-panel-heading">
+        <div>
+          <span class="home-section-kicker">OUR CLINICS</span>
+          <h2>العيادات الطبية</h2>
+        </div>
+        <button type="button" class="home-link-button" data-home-page="clinics">
+          عرض الكل ←
+        </button>
+      </div>
+
+      <div id="homeClinics" class="home-clinics">
+        <p class="home-empty">ستظهر العيادات المسجلة هنا.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- النشاط والمخطط -->
+  <div class="home-dashboard-grid">
+
+    <div class="panel home-panel">
+      <div class="home-panel-heading">
+        <div>
+          <span class="home-section-kicker">RECENT ACTIVITY</span>
+          <h2>آخر النشاطات</h2>
+        </div>
+      </div>
+
+      <div id="homeRecentActivity" class="home-activity">
+        <p class="home-empty">ستظهر النشاطات الجديدة هنا.</p>
+      </div>
+    </div>
+
+    <div class="panel home-panel">
+      <div class="home-panel-heading">
+        <div>
+          <span class="home-section-kicker">WEEKLY REPORT</span>
+          <h2>مواعيد الأسبوع</h2>
+        </div>
+      </div>
+
+      <div id="homeWeeklyChart" class="home-weekly-chart">
+        <p class="home-empty">سيظهر مخطط المواعيد الأسبوعي هنا.</p>
+      </div>
+    </div>
+
+  </div>
+
 </section>
+   
       <!-- الأطباء -->
       <section id="doctors" class="page hidden">
         <div class="panel">
