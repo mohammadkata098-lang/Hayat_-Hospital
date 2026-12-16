@@ -1,19 +1,36 @@
 "use strict";
 
-/* مشفى الحياة - نسخة مطورة مع الحفاظ على التخزين المحلي والصلاحيات الحالية */
+/* =========================================
+   مشفى الحياة - نظام الإدارة
+   تخزين محلي + صلاحيات المستخدمين
+========================================= */
+
 const STORAGE_KEY = "alhayat_hospital_data_v1";
 const SESSION_KEY = "alhayat_hospital_session";
 const BRANDING_KEY = "alhayat_hospital_branding_v1";
 
-// بعد نشر Worker ضع عنوانه الكامل هنا
-const AI_API_URL = "";
-
 const ACCOUNTS = {
-  admin: { username: "admin", password: "admin123", role: "admin", title: "مدير" },
-  accountant: { username: "accountant", password: "account123", role: "accountant", title: "محاسب" },
-  user: { username: "user", password: "user123", role: "user", title: "مستخدم" }
+  admin: {
+    username: "admin",
+    password: "admin123",
+    role: "admin",
+    title: "مدير النظام"
+  },
+  accountant: {
+    username: "accountant",
+    password: "account123",
+    role: "accountant",
+    title: "المحاسب"
+  },
+  user: {
+    username: "user",
+    password: "user123",
+    role: "user",
+    title: "مستخدم"
+  }
 };
 
+/* صور العيادات */
 const SPECIALTY_IMAGES = {
   "قلبية": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000",
   "قلب": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000",
@@ -24,65 +41,76 @@ const SPECIALTY_IMAGES = {
   "أطفال": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=1000",
   "جلدية": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1000",
   "أسنان": "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1000",
-  "نسائية": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1000"
+  "نسائية": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1000",
+  "داخلية": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000",
+  "بولية": "https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000"
 };
 
+/* دليل المعدات الطبية */
 const EQUIPMENT_CATALOG = [
   {
     id: "ecg",
     name: "جهاز تخطيط القلب",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900",
-    description: "جهاز يسجل النشاط الكهربائي للقلب على شكل مخطط، ويساعد الفريق الطبي على تقييم انتظام النبض وبعض التغيرات القلبية.",
-    use: "تسجيل الإشارات الكهربائية للقلب أثناء الفحص، ويقرأ النتائج الطبيب المختص."
+    keywords: ["تخطيط", "قلب", "ecg"],
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000",
+    description: "جهاز يسجل النشاط الكهربائي للقلب على شكل مخطط.",
+    use: "يستخدم أثناء الفحص لتسجيل الإشارات الكهربائية للقلب، ويقوم الطبيب المختص بتقييم النتائج."
   },
   {
     id: "ultrasound",
-    name: "جهاز التصوير بالأمواج فوق الصوتية",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900",
-    description: "يعرض صوراً للأعضاء والأنسجة باستخدام موجات صوتية عالية التردد، دون استخدام الأشعة المؤينة.",
-    use: "فحص أعضاء الجسم والأنسجة ومتابعة بعض الحالات وفق طلب الطبيب."
+    name: "جهاز الأمواج فوق الصوتية",
+    keywords: ["ايكو", "أمواج", "سونار", "ultrasound"],
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000",
+    description: "جهاز تصوير طبي يستخدم الموجات الصوتية لإظهار صور الأعضاء والأنسجة.",
+    use: "يساعد الطبيب في فحص الأعضاء والأنسجة ومتابعة بعض الحالات."
   },
   {
     id: "xray",
     name: "جهاز الأشعة السينية",
-    image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=900",
-    description: "نظام تصوير طبي يستخدم الأشعة السينية لإنتاج صور داخلية، خصوصاً للعظام والصدر.",
-    use: "يساعد الأطباء على تقييم الكسور وبعض التغيرات في الصدر والأسنان وغيرها."
+    keywords: ["أشعة", "اشعة", "xray", "x-ray"],
+    image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=1000",
+    description: "جهاز تصوير طبي يستخدم الأشعة السينية لإظهار صور داخلية للجسم.",
+    use: "يساعد الفريق الطبي في تقييم العظام والصدر وبعض الحالات الأخرى."
   },
   {
     id: "monitor",
     name: "جهاز مراقبة العلامات الحيوية",
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=900",
-    description: "شاشة متابعة تعرض مؤشرات حيوية مثل معدل النبض وتشبع الأكسجين وضغط الدم بحسب المجسات المتصلة.",
-    use: "مراقبة حالة المريض بشكل مستمر، والتنبيه عند تجاوز حدود يحددها الفريق الطبي."
+    keywords: ["مراقبة", "مراقب", "علامات", "monitor"],
+    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1000",
+    description: "شاشة تعرض مؤشرات حيوية مثل النبض وتشبع الأكسجين وضغط الدم بحسب المجسات المتصلة.",
+    use: "يستخدم لمتابعة حالة المريض من قبل الكادر الصحي."
   },
   {
     id: "ventilator",
     name: "جهاز دعم التنفس",
-    image: "https://images.unsplash.com/photo-1583912267550-d1f3d3c8e7c2?w=900",
-    description: "جهاز طبي مخصص لمساندة تنفس المرضى عند الحاجة وتحت إشراف طبي مباشر.",
-    use: "تقديم دعم تنفسي وفق إعدادات يحددها مختصون مدربون؛ لا يستخدم دون إشراف."
+    keywords: ["تنفس", "منفسة", "ventilator"],
+    image: "https://images.unsplash.com/photo-1583912267550-d1f3d3c8e7c2?w=1000",
+    description: "جهاز طبي مخصص لمساندة تنفس المرضى عند الحاجة.",
+    use: "يستخدم تحت إشراف طبي مباشر ومن قبل أشخاص مدربين فقط."
   },
   {
     id: "defib",
     name: "جهاز مزيل الرجفان",
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=900",
-    description: "جهاز إسعافي متخصص يستخدمه الفريق المدرّب في حالات محددة من اضطرابات نظم القلب الخطيرة.",
-    use: "جزء من تجهيزات الاستجابة الإسعافية ويستخدم حصراً من قبل أشخاص مدربين ووفق بروتوكول الطوارئ."
+    keywords: ["رجفان", "صدمات", "defibrillator"],
+    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1000",
+    description: "جهاز إسعافي متخصص يستخدمه الفريق المدرّب في حالات محددة.",
+    use: "جزء من تجهيزات الاستجابة الإسعافية ويستخدم وفق بروتوكول الطوارئ."
   },
   {
     id: "infusion",
     name: "مضخة المحاليل",
-    image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=900",
-    description: "مضخة إلكترونية تتحكم بمعدل إعطاء السوائل أو الأدوية الوريدية حسب الوصفة والإعدادات الطبية.",
-    use: "تنظيم معدل التسريب بدقة تحت إشراف الكادر الصحي."
+    keywords: ["مضخة", "محاليل", "تسريب", "infusion"],
+    image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=1000",
+    description: "مضخة إلكترونية تنظم إعطاء السوائل أو الأدوية الوريدية.",
+    use: "تستخدم لتنظيم معدل التسريب وفق الوصفة وتحت إشراف الكادر الصحي."
   },
   {
     id: "sterilizer",
     name: "جهاز التعقيم بالبخار",
-    image: "https://images.unsplash.com/photo-1581093458791-9d42e3c6f3f1?w=900",
-    description: "جهاز يستخدم البخار ودرجات حرارة وضغطاً مضبوطاً لتعقيم أدوات طبية متوافقة معه.",
-    use: "معالجة الأدوات القابلة لإعادة الاستخدام وفق تعليمات الشركة وسياسة مكافحة العدوى."
+    keywords: ["تعقيم", "معقم", "sterilizer"],
+    image: "https://images.unsplash.com/photo-1581093458791-9d42e3c6f3f1?w=1000",
+    description: "جهاز يستخدم البخار لتعقيم الأدوات الطبية المتوافقة معه.",
+    use: "يستخدم وفق تعليمات الشركة المصنعة وسياسة مكافحة العدوى."
   }
 ];
 
@@ -95,22 +123,41 @@ const DEFAULT_DATA = {
   finance: []
 };
 
+const DEFAULT_BRANDING = {
+  logo: "assets/logo.png",
+  loginBg: "assets/login-bg.jpg",
+  homeBg: "assets/home-bg.jpg"
+};
+
 let data = loadData();
 let currentUser = null;
+
 let editingDoctor = null;
 let editingPatient = null;
+let editingAppointment = null;
+let editingClinic = null;
+let editingEquipment = null;
+
+let pendingBranding = {};
 
 const $ = id => document.getElementById(id);
-const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+const makeId = () =>
+  Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+
+/* =========================================
+   أدوات عامة
+========================================= */
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#39;"
-  }[c]));
+  }[char]));
 }
 
 function money(value) {
@@ -118,19 +165,23 @@ function money(value) {
 }
 
 function today() {
-  const d = new Date();
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+  const date = new Date();
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
     .toISOString()
     .slice(0, 10);
 }
 
 function showNotice(message) {
-  const n = $("notice");
-  if (!n) return;
+  const notice = $("notice");
+  if (!notice) return;
 
-  n.textContent = message;
+  notice.textContent = message;
+
   clearTimeout(showNotice.timer);
-  showNotice.timer = setTimeout(() => n.textContent = "", 3500);
+
+  showNotice.timer = setTimeout(() => {
+    notice.textContent = "";
+  }, 3500);
 }
 
 function loadData() {
@@ -143,10 +194,16 @@ function loadData() {
 
     return {
       ...structuredClone(DEFAULT_DATA),
-      ...saved
+      ...saved,
+      doctors: Array.isArray(saved.doctors) ? saved.doctors : [],
+      patients: Array.isArray(saved.patients) ? saved.patients : [],
+      appointments: Array.isArray(saved.appointments) ? saved.appointments : [],
+      clinics: Array.isArray(saved.clinics) ? saved.clinics : [],
+      equipment: Array.isArray(saved.equipment) ? saved.equipment : [],
+      finance: Array.isArray(saved.finance) ? saved.finance : []
     };
-  } catch (e) {
-    console.error("تعذر قراءة البيانات", e);
+  } catch (error) {
+    console.error("تعذر قراءة البيانات", error);
     return structuredClone(DEFAULT_DATA);
   }
 }
@@ -155,9 +212,13 @@ function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     return true;
-  } catch (e) {
-    console.error(e);
-    alert("مساحة التخزين غير كافية. جرّب صورة أصغر أو أقل حجماً.");
+  } catch (error) {
+    console.error(error);
+
+    alert(
+      "تعذر حفظ البيانات. قد تكون مساحة التخزين ممتلئة. جرّب صورة أصغر."
+    );
+
     return false;
   }
 }
@@ -170,41 +231,116 @@ function readImage(file) {
     }
 
     if (!file.type.startsWith("image/")) {
-      reject(new Error("الملف المختار ليس صورة"));
+      reject(new Error("الملف المختار ليس صورة."));
       return;
     }
 
-    if (file.size > 2 * 1024 * 1024) {
-      reject(new Error("حجم الصورة يجب ألا يتجاوز 2 ميغابايت"));
+    if (file.size > 4 * 1024 * 1024) {
+      reject(new Error("حجم الصورة يجب ألا يتجاوز 4 ميغابايت."));
       return;
     }
 
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+
+    reader.onerror = () => reject(new Error("تعذرت قراءة الصورة."));
+
+    reader.onload = () => {
+      const image = new Image();
+
+      image.onerror = () => reject(new Error("تعذر فتح الصورة."));
+
+      image.onload = () => {
+        const maxSide = 1100;
+        const scale = Math.min(
+          1,
+          maxSide / Math.max(image.width, image.height)
+        );
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = Math.max(1, Math.round(image.width * scale));
+        canvas.height = Math.max(1, Math.round(image.height * scale));
+
+        const context = canvas.getContext("2d");
+
+        if (!context) {
+          reject(new Error("تعذرت معالجة الصورة."));
+          return;
+        }
+
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+
+        context.drawImage(
+          image,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        const result = canvas.toDataURL("image/jpeg", 0.76);
+
+        if (result.length > 850000) {
+          reject(new Error("الصورة كبيرة بعد الضغط. اختر صورة أصغر."));
+          return;
+        }
+
+        resolve(result);
+      };
+
+      image.src = reader.result;
+    };
+
     reader.readAsDataURL(file);
   });
 }
 
 function doctorName(id) {
-  return data.doctors.find(x => x.id === id)?.name || "غير محدد";
+  return data.doctors.find(item => item.id === id)?.name || "غير محدد";
 }
 
 function patientName(id) {
-  return data.patients.find(x => x.id === id)?.name || "غير محدد";
+  return data.patients.find(item => item.id === id)?.name || "غير محدد";
 }
 
-/* تسجيل الدخول التجريبي */
+function clinicName(id) {
+  return data.clinics.find(item => item.id === id)?.name || "غير محددة";
+}
+
+function doctorClinicName(doctor) {
+  if (doctor.clinicId) {
+    return clinicName(doctor.clinicId);
+  }
+
+  return doctor.clinicName || "غير محددة";
+}
+
+function emptyImage(text = "لا توجد صورة") {
+  return `<div class="empty-image">${escapeHTML(text)}</div>`;
+}
+
+
+/* =========================================
+   تسجيل الدخول والصلاحيات
+========================================= */
+
 function login(event) {
   event.preventDefault();
 
   const username = $("loginUsername").value.trim();
   const password = $("loginPassword").value;
   const role = $("loginRole").value;
+
   const account = ACCOUNTS[role];
 
-  if (!account || account.username !== username || account.password !== password) {
-    $("loginError").textContent = "اسم المستخدم أو كلمة المرور غير صحيحة";
+  if (
+    !account ||
+    account.username !== username ||
+    account.password !== password
+  ) {
+    $("loginError").textContent =
+      "اسم المستخدم أو كلمة المرور غير صحيحة";
     return;
   }
 
@@ -214,14 +350,20 @@ function login(event) {
     title: account.title
   };
 
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+  sessionStorage.setItem(
+    SESSION_KEY,
+    JSON.stringify(currentUser)
+  );
+
   $("loginError").textContent = "";
+
   showApplication();
 }
 
 function showApplication() {
   $("loginScreen").classList.add("hidden");
   $("appShell").classList.remove("hidden");
+
   $("currentRole").textContent = currentUser.title;
 
   applyPermissions();
@@ -231,17 +373,21 @@ function showApplication() {
 
 function logout() {
   sessionStorage.removeItem(SESSION_KEY);
+
   currentUser = null;
 
   $("appShell").classList.add("hidden");
   $("loginScreen").classList.remove("hidden");
+
   $("loginForm").reset();
   $("loginError").textContent = "";
 }
 
 function restoreSession() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+    const saved = JSON.parse(
+      sessionStorage.getItem(SESSION_KEY)
+    );
 
     if (
       saved &&
@@ -251,61 +397,71 @@ function restoreSession() {
       currentUser = saved;
       showApplication();
     }
-  } catch (e) {
+  } catch (error) {
     sessionStorage.removeItem(SESSION_KEY);
   }
 }
 
-/* الصلاحيات */
+function canManage() {
+  return currentUser?.role === "admin";
+}
+
+function canUseFinance() {
+  return ["admin", "accountant"].includes(currentUser?.role);
+}
+
 function applyPermissions() {
   const role = currentUser.role;
 
-  document.querySelectorAll(".finance-nav,.finance-only").forEach(el => {
-    el.classList.toggle("hidden", role === "user");
-  });
+  document.querySelectorAll(".finance-nav,.finance-only")
+    .forEach(element => {
+      element.classList.toggle("hidden", role === "user");
+    });
 
-  document.querySelectorAll(".admin-only").forEach(el => {
-    el.classList.toggle("hidden", role !== "admin");
-  });
+  document.querySelectorAll(".admin-only")
+    .forEach(element => {
+      element.classList.toggle("hidden", role !== "admin");
+    });
 
-  document.querySelectorAll(".nav").forEach(btn => {
-    const page = btn.dataset.page;
+  document.querySelectorAll(".nav").forEach(button => {
+    const page = button.dataset.page;
 
     if (role === "accountant") {
-      btn.classList.toggle(
+      button.classList.toggle(
         "hidden",
         !["home", "accounting", "ai"].includes(page)
       );
     }
   });
 
+  const managerForms = [
+    "doctorForm",
+    "clinicForm",
+    "equipmentForm",
+    "financeForm"
+  ];
+
+  managerForms.forEach(id => {
+    $(id)?.classList.toggle("hidden", role !== "admin");
+  });
+
   if (role === "user") {
-    ["doctorForm", "clinicForm", "equipmentForm", "financeForm"].forEach(id => {
-      $(id)?.classList.add("hidden");
-    });
+    $("patientForm")?.classList.add("hidden");
+    $("appointmentForm")?.classList.add("hidden");
   } else {
-    ["doctorForm", "clinicForm", "equipmentForm", "financeForm"].forEach(id => {
-      $(id)?.classList.remove("hidden");
-    });
+    $("patientForm")?.classList.remove("hidden");
+    $("appointmentForm")?.classList.remove("hidden");
   }
 
   if (role === "accountant") {
-    ["doctorForm", "clinicForm", "equipmentForm"].forEach(id => {
-      $(id)?.classList.add("hidden");
-    });
+    $("patientForm")?.classList.add("hidden");
+    $("appointmentForm")?.classList.add("hidden");
   }
-}
-
-function canManage() {
-  return currentUser && currentUser.role === "admin";
-}
-
-function canUseFinance() {
-  return currentUser && ["admin", "accountant"].includes(currentUser.role);
 }
 
 function openPage(pageId) {
   if (!currentUser) return;
+
   if (pageId === "settings" && !canManage()) return;
 
   if (
@@ -313,19 +469,31 @@ function openPage(pageId) {
     !["home", "accounting", "ai"].includes(pageId)
   ) return;
 
-  if (currentUser.role === "user" && pageId === "accounting") return;
+  if (
+    currentUser.role === "user" &&
+    pageId === "accounting"
+  ) return;
 
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.toggle("hidden", p.id !== pageId);
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("hidden", page.id !== pageId);
   });
 
-  document.querySelectorAll(".nav").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === pageId);
+  document.querySelectorAll(".nav").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageId
+    );
   });
 }
 
-/* العرض العام */
+
+/* =========================================
+   تحديث وعرض جميع الأقسام
+========================================= */
+
 function renderAll() {
+  updateSelects();
+
   renderDoctors();
   renderPatients();
   renderAppointments();
@@ -334,7 +502,6 @@ function renderAll() {
   renderFinance();
   renderStats();
   renderDoctorFinanceProfiles();
-  updateSelects();
 }
 
 function renderStats() {
@@ -343,64 +510,116 @@ function renderStats() {
   $("statAppointments").textContent = data.appointments.length;
   $("statClinics").textContent = data.clinics.length;
 
-  const rev = data.finance
-    .filter(x => x.type === "revenue")
-    .reduce((s, x) => s + Number(x.amount), 0);
+  const revenue = data.finance
+    .filter(item => item.type === "revenue")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
 
-  const exp = data.finance
-    .filter(x => x.type === "expense")
-    .reduce((s, x) => s + Number(x.amount), 0);
+  const expenses = data.finance
+    .filter(item => item.type === "expense")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
 
-  $("statRevenue").textContent = money(rev);
-  $("statExpenses").textContent = money(exp);
-  $("statProfit").textContent = money(rev - exp);
+  $("statRevenue").textContent = money(revenue);
+  $("statExpenses").textContent = money(expenses);
+  $("statProfit").textContent = money(revenue - expenses);
 }
 
 function updateSelects() {
-  const doctors = data.doctors
-    .map(d => `<option value="${escapeHTML(d.id)}">${escapeHTML(d.name)} - ${escapeHTML(d.specialty)}</option>`)
-    .join("");
+  const doctorOptions = data.doctors.map(doctor => `
+    <option value="${escapeHTML(doctor.id)}">
+      ${escapeHTML(doctor.name)} - ${escapeHTML(doctor.specialty)}
+    </option>
+  `).join("");
 
-  const patients = data.patients
-    .map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`)
-    .join("");
+  const patientOptions = data.patients.map(patient => `
+    <option value="${escapeHTML(patient.id)}">
+      ${escapeHTML(patient.name)}
+    </option>
+  `).join("");
 
-  $("patientDoctor").innerHTML = '<option value="">اختر الطبيب</option>' + doctors;
-  $("appointmentDoctor").innerHTML = '<option value="">اختر الطبيب</option>' + doctors;
-  $("appointmentPatient").innerHTML = '<option value="">اختر المريض</option>' + patients;
+  const clinicOptions = data.clinics.map(clinic => `
+    <option value="${escapeHTML(clinic.id)}">
+      ${escapeHTML(clinic.name)}
+    </option>
+  `).join("");
+
+  const patientDoctor = $("patientDoctor");
+  const appointmentDoctor = $("appointmentDoctor");
+  const appointmentPatient = $("appointmentPatient");
+  const doctorClinic = $("doctorClinic");
+
+  const oldPatientDoctor = patientDoctor.value;
+  const oldAppointmentDoctor = appointmentDoctor.value;
+  const oldAppointmentPatient = appointmentPatient.value;
+  const oldClinic = doctorClinic.value;
+
+  patientDoctor.innerHTML =
+    '<option value="">اختر الطبيب</option>' + doctorOptions;
+
+  appointmentDoctor.innerHTML =
+    '<option value="">اختر الطبيب</option>' + doctorOptions;
+
+  appointmentPatient.innerHTML =
+    '<option value="">اختر المريض</option>' + patientOptions;
+
+  doctorClinic.innerHTML =
+    '<option value="">اختر العيادة</option>' + clinicOptions;
+
+  patientDoctor.value = oldPatientDoctor;
+  appointmentDoctor.value = oldAppointmentDoctor;
+  appointmentPatient.value = oldAppointmentPatient;
+  doctorClinic.value = oldClinic;
 }
 
-/* الأطباء */
+
+/* =========================================
+   الأطباء
+========================================= */
+
 async function saveDoctor(event) {
   event.preventDefault();
+
   if (!canManage()) return;
 
   try {
-    const file = $("doctorPhoto").files[0];
     const old = editingDoctor
-      ? data.doctors.find(x => x.id === editingDoctor)
+      ? data.doctors.find(item => item.id === editingDoctor)
       : null;
 
-    const photo = file ? await readImage(file) : (old?.photo || "");
+    const file = $("doctorPhoto").files[0];
+
+    const photo = file
+      ? await readImage(file)
+      : old?.photo || "";
 
     const doctor = {
       id: editingDoctor || makeId(),
       name: $("doctorName").value.trim(),
       specialty: $("doctorSpecialty").value.trim(),
+      clinicId: $("doctorClinic").value,
+      clinicName: clinicName($("doctorClinic").value),
       salary: Number($("doctorSalary").value),
       fee: Number($("doctorFee").value),
       joinDate: $("doctorJoinDate").value,
       photo
     };
 
-    if (!doctor.name || !doctor.specialty || !doctor.joinDate) {
-      alert("يرجى إدخال الاسم والاختصاص وتاريخ الانتساب");
+    if (
+      !doctor.name ||
+      !doctor.specialty ||
+      !doctor.joinDate
+    ) {
+      alert("يرجى إدخال اسم الطبيب واختصاصه وتاريخ الانتساب.");
       return;
     }
 
     if (editingDoctor) {
-      const i = data.doctors.findIndex(x => x.id === editingDoctor);
-      if (i >= 0) data.doctors[i] = doctor;
+      const index = data.doctors.findIndex(
+        item => item.id === editingDoctor
+      );
+
+      if (index >= 0) {
+        data.doctors[index] = doctor;
+      }
     } else {
       data.doctors.push(doctor);
     }
@@ -409,29 +628,51 @@ async function saveDoctor(event) {
 
     resetDoctorForm();
     renderAll();
-    showNotice("تم حفظ بيانات الطبيب بنجاح");
-  } catch (e) {
-    alert(e.message);
+
+    showNotice("تم حفظ بيانات الطبيب بنجاح.");
+  } catch (error) {
+    alert(error.message);
   }
 }
 
 function renderDoctors() {
-  $("doctorsTable").innerHTML = data.doctors.map(d => {
-    const count = data.patients.filter(p => p.doctorId === d.id).length;
+  $("doctorsTable").innerHTML = data.doctors.map(doctor => {
+    const count = data.patients.filter(
+      patient => patient.doctorId === doctor.id
+    ).length;
 
     return `
       <tr>
-        <td>${d.photo ? `<img src="${d.photo}" alt="صورة الطبيب">` : "بدون صورة"}</td>
-        <td>${escapeHTML(d.name)}</td>
-        <td>${escapeHTML(d.specialty)}</td>
-        <td>${money(d.salary)} ل.س</td>
-        <td>${money(d.fee)} ل.س</td>
-        <td>${escapeHTML(d.joinDate || "غير محدد")}</td>
+        <td>
+          ${doctor.photo
+            ? `<img class="table-photo" src="${doctor.photo}" alt="صورة الطبيب">`
+            : emptyImage("بدون صورة")}
+        </td>
+
+        <td>
+          <button
+            type="button"
+            class="name-link"
+            data-details="doctor"
+            data-id="${escapeHTML(doctor.id)}"
+          >
+            ${escapeHTML(doctor.name)}
+          </button>
+        </td>
+
+        <td>${escapeHTML(doctor.specialty)}</td>
+        <td>${escapeHTML(doctorClinicName(doctor))}</td>
+        <td>${money(doctor.salary)} ل.س</td>
+        <td>${money(doctor.fee)} ل.س</td>
+        <td>${escapeHTML(doctor.joinDate || "غير محدد")}</td>
         <td>${count}</td>
+
         <td>
           ${canManage()
-            ? `<button class="action edit" data-action="edit-doctor" data-id="${escapeHTML(d.id)}">تعديل</button>
-               <button class="action delete" data-action="delete-doctor" data-id="${escapeHTML(d.id)}">حذف</button>`
+            ? `
+              <button class="action edit" data-action="edit-doctor" data-id="${escapeHTML(doctor.id)}">تعديل</button>
+              <button class="action delete" data-action="delete-doctor" data-id="${escapeHTML(doctor.id)}">حذف</button>
+            `
             : "عرض فقط"}
         </td>
       </tr>
@@ -442,67 +683,83 @@ function renderDoctors() {
 function editDoctor(id) {
   if (!canManage()) return;
 
-  const d = data.doctors.find(x => x.id === id);
-  if (!d) return;
+  const doctor = data.doctors.find(item => item.id === id);
+  if (!doctor) return;
 
   editingDoctor = id;
-  $("doctorName").value = d.name;
-  $("doctorSpecialty").value = d.specialty;
-  $("doctorSalary").value = d.salary;
-  $("doctorFee").value = d.fee;
-  $("doctorJoinDate").value = d.joinDate || "";
+
+  $("doctorName").value = doctor.name;
+  $("doctorSpecialty").value = doctor.specialty;
+  $("doctorClinic").value = doctor.clinicId || "";
+  $("doctorSalary").value = doctor.salary;
+  $("doctorFee").value = doctor.fee;
+  $("doctorJoinDate").value = doctor.joinDate || "";
+
   $("doctorSubmit").textContent = "حفظ التعديل";
   $("doctorCancel").classList.remove("hidden");
 
   openPage("doctors");
+  $("doctorForm").scrollIntoView({ behavior: "smooth" });
 }
 
 function resetDoctorForm() {
   $("doctorForm").reset();
+
   editingDoctor = null;
+
   $("doctorSubmit").textContent = "إضافة طبيب";
   $("doctorCancel").classList.add("hidden");
 }
 
 function deleteDoctor(id) {
-  if (!canManage() || !confirm("هل تريد حذف هذا الطبيب؟")) return;
+  if (!canManage()) return;
 
-  data.doctors = data.doctors.filter(x => x.id !== id);
+  const doctor = data.doctors.find(item => item.id === id);
+  if (!doctor) return;
+
+  if (!confirm(`هل تريد حذف الطبيب ${doctor.name}؟`)) return;
+
+  data.doctors = data.doctors.filter(item => item.id !== id);
+
+  data.patients.forEach(patient => {
+    if (patient.doctorId === id) {
+      patient.doctorId = "";
+    }
+  });
+
+  data.appointments = data.appointments.filter(
+    appointment => appointment.doctorId !== id
+  );
+
   saveData();
   renderAll();
-  showNotice("تم حذف الطبيب");
+
+  showNotice("تم حذف الطبيب.");
 }
 
-function renderDoctorFinanceProfiles() {
-  $("doctorFinanceProfiles").innerHTML = data.doctors.length
-    ? data.doctors.map(d => `
-        <article class="doctor-profile">
-          ${d.photo
-            ? `<img src="${d.photo}" alt="صورة ${escapeHTML(d.name)}">`
-            : `<img src="assets/logo.png" alt="شعار المشفى">`}
-          <div>
-            <strong>${escapeHTML(d.name)}</strong>
-            <small>${escapeHTML(d.specialty)}</small>
-            <small>الراتب: ${money(d.salary)} ل.س</small>
-            <small>الانتساب: ${escapeHTML(d.joinDate || "غير محدد")}</small>
-          </div>
-        </article>
-      `).join("")
-    : '<p class="section-intro">لا توجد بيانات أطباء بعد.</p>';
-}
 
-/* المرضى */
+/* =========================================
+   المرضى
+========================================= */
+
 async function savePatient(event) {
   event.preventDefault();
-  if (currentUser.role === "accountant") return;
+
+  if (
+    currentUser.role === "accountant" ||
+    currentUser.role === "user"
+  ) return;
 
   try {
-    const file = $("patientPhoto").files[0];
     const old = editingPatient
-      ? data.patients.find(x => x.id === editingPatient)
+      ? data.patients.find(item => item.id === editingPatient)
       : null;
 
-    const photo = file ? await readImage(file) : (old?.photo || "");
+    const file = $("patientPhoto").files[0];
+
+    const photo = file
+      ? await readImage(file)
+      : old?.photo || "";
 
     const patient = {
       id: editingPatient || makeId(),
@@ -514,13 +771,18 @@ async function savePatient(event) {
     };
 
     if (!patient.name || !patient.doctorId) {
-      alert("يرجى إدخال اسم المريض واختيار الطبيب");
+      alert("يرجى إدخال اسم المريض واختيار الطبيب.");
       return;
     }
 
     if (editingPatient) {
-      const i = data.patients.findIndex(x => x.id === editingPatient);
-      if (i >= 0) data.patients[i] = patient;
+      const index = data.patients.findIndex(
+        item => item.id === editingPatient
+      );
+
+      if (index >= 0) {
+        data.patients[index] = patient;
+      }
     } else {
       data.patients.push(patient);
     }
@@ -529,24 +791,43 @@ async function savePatient(event) {
 
     resetPatientForm();
     renderAll();
-    showNotice("تم حفظ بيانات المريض");
-  } catch (e) {
-    alert(e.message);
+
+    showNotice("تم حفظ بيانات المريض.");
+  } catch (error) {
+    alert(error.message);
   }
 }
 
 function renderPatients() {
-  $("patientsTable").innerHTML = data.patients.map(p => `
+  $("patientsTable").innerHTML = data.patients.map(patient => `
     <tr>
-      <td>${p.photo ? `<img src="${p.photo}" alt="صورة المريض">` : "بدون صورة"}</td>
-      <td>${escapeHTML(p.name)}</td>
-      <td>${money(p.age)}</td>
-      <td>${escapeHTML(doctorName(p.doctorId))}</td>
-      <td>${escapeHTML(p.condition)}</td>
       <td>
-        ${currentUser.role !== "accountant"
-          ? `<button class="action edit" data-action="edit-patient" data-id="${escapeHTML(p.id)}">تعديل</button>
-             <button class="action delete" data-action="delete-patient" data-id="${escapeHTML(p.id)}">حذف</button>`
+        ${patient.photo
+          ? `<img class="table-photo" src="${patient.photo}" alt="صورة المريض">`
+          : emptyImage("بدون صورة")}
+      </td>
+
+      <td>
+        <button
+          type="button"
+          class="name-link"
+          data-details="patient"
+          data-id="${escapeHTML(patient.id)}"
+        >
+          ${escapeHTML(patient.name)}
+        </button>
+      </td>
+
+      <td>${money(patient.age)}</td>
+      <td>${escapeHTML(doctorName(patient.doctorId))}</td>
+      <td>${escapeHTML(patient.condition || "غير محدد")}</td>
+
+      <td>
+        ${currentUser.role === "admin"
+          ? `
+            <button class="action edit" data-action="edit-patient" data-id="${escapeHTML(patient.id)}">تعديل</button>
+            <button class="action delete" data-action="delete-patient" data-id="${escapeHTML(patient.id)}">حذف</button>
+          `
           : "عرض فقط"}
       </td>
     </tr>
@@ -554,103 +835,188 @@ function renderPatients() {
 }
 
 function editPatient(id) {
-  if (currentUser.role === "accountant") return;
+  if (!canManage()) return;
 
-  const p = data.patients.find(x => x.id === id);
-  if (!p) return;
+  const patient = data.patients.find(item => item.id === id);
+  if (!patient) return;
 
   editingPatient = id;
-  $("patientName").value = p.name;
-  $("patientAge").value = p.age;
-  $("patientDoctor").value = p.doctorId;
-  $("patientCondition").value = p.condition;
+
+  $("patientName").value = patient.name;
+  $("patientAge").value = patient.age;
+  $("patientDoctor").value = patient.doctorId;
+  $("patientCondition").value = patient.condition || "";
+
   $("patientSubmit").textContent = "حفظ التعديل";
   $("patientCancel").classList.remove("hidden");
 
   openPage("patients");
+  $("patientForm").scrollIntoView({ behavior: "smooth" });
 }
 
 function resetPatientForm() {
   $("patientForm").reset();
+
   editingPatient = null;
+
   $("patientSubmit").textContent = "إضافة مريض";
   $("patientCancel").classList.add("hidden");
 }
 
 function deletePatient(id) {
-  if (
-    currentUser.role === "accountant" ||
-    !confirm("هل تريد حذف هذا المريض؟")
-  ) return;
+  if (!canManage()) return;
 
-  data.patients = data.patients.filter(x => x.id !== id);
-  data.appointments = data.appointments.filter(x => x.patientId !== id);
+  if (!confirm("هل تريد حذف هذا المريض ومواعيده؟")) return;
+
+  data.patients = data.patients.filter(item => item.id !== id);
+
+  data.appointments = data.appointments.filter(
+    appointment => appointment.patientId !== id
+  );
 
   saveData();
   renderAll();
-  showNotice("تم حذف المريض ومواعيده");
+
+  showNotice("تم حذف المريض ومواعيده.");
 }
 
-/* المواعيد */
+
+/* =========================================
+   المواعيد
+========================================= */
+
 function saveAppointment(event) {
   event.preventDefault();
-  if (currentUser.role === "accountant") return;
 
-  const item = {
-    id: makeId(),
+  if (!canManage()) return;
+
+  const appointment = {
+    id: editingAppointment || makeId(),
     patientId: $("appointmentPatient").value,
     doctorId: $("appointmentDoctor").value,
     date: $("appointmentDate").value,
     time: $("appointmentTime").value
   };
 
-  if (!item.patientId || !item.doctorId || !item.date || !item.time) return;
+  if (
+    !appointment.patientId ||
+    !appointment.doctorId ||
+    !appointment.date ||
+    !appointment.time
+  ) {
+    alert("يرجى إكمال بيانات الموعد.");
+    return;
+  }
 
-  data.appointments.push(item);
+  if (editingAppointment) {
+    const index = data.appointments.findIndex(
+      item => item.id === editingAppointment
+    );
+
+    if (index >= 0) {
+      data.appointments[index] = appointment;
+    }
+  } else {
+    data.appointments.push(appointment);
+  }
 
   if (!saveData()) return;
 
-  $("appointmentForm").reset();
-  $("appointmentDate").value = today();
+  resetAppointmentForm();
   renderAll();
-  showNotice("تم حجز الموعد بنجاح");
+
+  showNotice(
+    editingAppointment
+      ? "تم تعديل الموعد."
+      : "تم حجز الموعد بنجاح."
+  );
 }
 
 function renderAppointments() {
-  $("appointmentsTable").innerHTML = data.appointments.map(a => `
+  $("appointmentsTable").innerHTML = data.appointments.map(appointment => `
     <tr>
-      <td>${escapeHTML(patientName(a.patientId))}</td>
-      <td>${escapeHTML(doctorName(a.doctorId))}</td>
-      <td>${escapeHTML(a.date)}</td>
-      <td>${escapeHTML(a.time)}</td>
+      <td>${escapeHTML(patientName(appointment.patientId))}</td>
+      <td>${escapeHTML(doctorName(appointment.doctorId))}</td>
+      <td>${escapeHTML(appointment.date)}</td>
+      <td>${escapeHTML(appointment.time)}</td>
+
       <td>
-        ${currentUser.role !== "accountant"
-          ? `<button class="action delete" data-action="delete-appointment" data-id="${escapeHTML(a.id)}">إلغاء</button>`
+        ${canManage()
+          ? `
+            <button class="action edit" data-action="edit-appointment" data-id="${escapeHTML(appointment.id)}">تعديل</button>
+            <button class="action delete" data-action="delete-appointment" data-id="${escapeHTML(appointment.id)}">إلغاء</button>
+          `
           : "عرض فقط"}
       </td>
     </tr>
   `).join("");
 }
 
-function deleteAppointment(id) {
-  if (
-    currentUser.role === "accountant" ||
-    !confirm("هل تريد إلغاء الموعد؟")
-  ) return;
+function editAppointment(id) {
+  if (!canManage()) return;
 
-  data.appointments = data.appointments.filter(x => x.id !== id);
-  saveData();
-  renderAll();
+  const appointment = data.appointments.find(
+    item => item.id === id
+  );
+
+  if (!appointment) return;
+
+  editingAppointment = id;
+
+  $("appointmentPatient").value = appointment.patientId;
+  $("appointmentDoctor").value = appointment.doctorId;
+  $("appointmentDate").value = appointment.date;
+  $("appointmentTime").value = appointment.time;
+
+  $("appointmentSubmit").textContent = "حفظ تعديل الموعد";
+  $("appointmentCancel").classList.remove("hidden");
+
+  openPage("appointments");
+  $("appointmentForm").scrollIntoView({ behavior: "smooth" });
 }
 
-/* العيادات */
+function resetAppointmentForm() {
+  $("appointmentForm").reset();
+
+  editingAppointment = null;
+
+  $("appointmentDate").value = today();
+
+  $("appointmentSubmit").textContent = "حجز الموعد";
+  $("appointmentCancel").classList.add("hidden");
+}
+
+function deleteAppointment(id) {
+  if (!canManage()) return;
+
+  if (!confirm("هل تريد إلغاء هذا الموعد؟")) return;
+
+  data.appointments = data.appointments.filter(
+    item => item.id !== id
+  );
+
+  saveData();
+  renderAll();
+
+  showNotice("تم إلغاء الموعد.");
+}
+
+
+/* =========================================
+   العيادات
+========================================= */
+
 function specialtyImage(name) {
-  const key = Object.keys(SPECIALTY_IMAGES).find(k => name.trim().includes(k));
+  const key = Object.keys(SPECIALTY_IMAGES).find(item =>
+    name.trim().includes(item)
+  );
+
   return key ? SPECIALTY_IMAGES[key] : "";
 }
 
 function updateSpecialtyPreview() {
-  const url = specialtyImage($("clinicName").value);
+  const name = $("clinicName").value;
+  const url = specialtyImage(name);
 
   if (url) {
     $("specialtyImage").src = url;
@@ -663,127 +1029,377 @@ function updateSpecialtyPreview() {
 
 function saveClinic(event) {
   event.preventDefault();
+
   if (!canManage()) return;
 
   const name = $("clinicName").value.trim();
   const description = $("clinicDescription").value.trim();
 
-  if (!name) return;
+  if (!name) {
+    alert("أدخل اسم العيادة.");
+    return;
+  }
 
-  data.clinics.push({
-    id: makeId(),
+  const old = editingClinic
+    ? data.clinics.find(item => item.id === editingClinic)
+    : null;
+
+  const clinic = {
+    id: editingClinic || makeId(),
     name,
     description,
-    image: specialtyImage(name)
-  });
+    image: specialtyImage(name) || old?.image || ""
+  };
+
+  if (editingClinic) {
+    const index = data.clinics.findIndex(
+      item => item.id === editingClinic
+    );
+
+    if (index >= 0) {
+      data.clinics[index] = clinic;
+    }
+  } else {
+    data.clinics.push(clinic);
+  }
 
   if (!saveData()) return;
 
-  $("clinicForm").reset();
-  updateSpecialtyPreview();
+  resetClinicForm();
   renderAll();
-  showNotice("تمت إضافة العيادة");
+
+  showNotice("تم حفظ بيانات العيادة.");
 }
 
 function renderClinics() {
-  $("clinicsTable").innerHTML = data.clinics.map(c => `
-    <tr>
-      <td>
-        ${c.image ? `<img src="${c.image}" alt="صورة العيادة">` : "بدون صورة"}
-        ${escapeHTML(c.name)}
-      </td>
-      <td>${escapeHTML(c.description)}</td>
-      <td>
-        ${canManage()
-          ? `<button class="action delete" data-action="delete-clinic" data-id="${escapeHTML(c.id)}">حذف</button>`
-          : "عرض فقط"}
-      </td>
-    </tr>
-  `).join("");
+  $("clinicsTable").innerHTML = data.clinics.map(clinic => {
+    const doctors = data.doctors.filter(
+      doctor => doctor.clinicId === clinic.id
+    );
+
+    const names = doctors.length
+      ? doctors.map(doctor => escapeHTML(doctor.name)).join("، ")
+      : "لا يوجد أطباء";
+
+    return `
+      <tr>
+        <td>
+          ${clinic.image
+            ? `<img class="table-photo clinic-photo" src="${clinic.image}" alt="صورة العيادة">`
+            : emptyImage()}
+        </td>
+
+        <td>
+          <button
+            type="button"
+            class="name-link"
+            data-details="clinic"
+            data-id="${escapeHTML(clinic.id)}"
+          >
+            ${escapeHTML(clinic.name)}
+          </button>
+        </td>
+
+        <td>${names}</td>
+        <td>${escapeHTML(clinic.description || "لا يوجد وصف")}</td>
+
+        <td>
+          ${canManage()
+            ? `
+              <button class="action edit" data-action="edit-clinic" data-id="${escapeHTML(clinic.id)}">تعديل</button>
+              <button class="action delete" data-action="delete-clinic" data-id="${escapeHTML(clinic.id)}">حذف</button>
+            `
+            : "عرض فقط"}
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function editClinic(id) {
+  if (!canManage()) return;
+
+  const clinic = data.clinics.find(item => item.id === id);
+  if (!clinic) return;
+
+  editingClinic = id;
+
+  $("clinicName").value = clinic.name;
+  $("clinicDescription").value = clinic.description || "";
+
+  updateSpecialtyPreview();
+
+  $("clinicSubmit").textContent = "حفظ التعديل";
+  $("clinicCancel").classList.remove("hidden");
+
+  openPage("clinics");
+  $("clinicForm").scrollIntoView({ behavior: "smooth" });
+}
+
+function resetClinicForm() {
+  $("clinicForm").reset();
+
+  editingClinic = null;
+
+  $("clinicSubmit").textContent = "إضافة عيادة";
+  $("clinicCancel").classList.add("hidden");
+
+  updateSpecialtyPreview();
 }
 
 function deleteClinic(id) {
-  if (!canManage() || !confirm("هل تريد حذف العيادة؟")) return;
+  if (!canManage()) return;
 
-  data.clinics = data.clinics.filter(x => x.id !== id);
+  const clinic = data.clinics.find(item => item.id === id);
+  if (!clinic) return;
+
+  if (!confirm(`هل تريد حذف عيادة ${clinic.name}؟`)) return;
+
+  data.clinics = data.clinics.filter(item => item.id !== id);
+
+  data.doctors.forEach(doctor => {
+    if (doctor.clinicId === id) {
+      doctor.clinicId = "";
+      doctor.clinicName = "";
+    }
+  });
+
   saveData();
   renderAll();
+
+  showNotice("تم حذف العيادة.");
 }
 
-/* دليل المعدات */
+
+/* =========================================
+   المعدات الطبية
+========================================= */
+
+function findEquipmentImage(name) {
+  const normalized = name.trim().toLowerCase();
+
+  const found = EQUIPMENT_CATALOG.find(item =>
+    item.keywords.some(keyword =>
+      normalized.includes(keyword.toLowerCase())
+    ) ||
+    normalized.includes(item.name.toLowerCase())
+  );
+
+  return found?.image || "";
+}
+
 function renderEquipmentCatalog() {
-  $("equipmentCatalog").innerHTML = EQUIPMENT_CATALOG.map(e => `
+  $("equipmentCatalog").innerHTML = EQUIPMENT_CATALOG.map(item => `
     <button
       type="button"
       class="equipment-card"
-      data-equipment="${e.id}"
+      data-equipment="${escapeHTML(item.id)}"
     >
-      <img src="${e.image}" alt="${escapeHTML(e.name)}" loading="lazy">
-      <span>${escapeHTML(e.name)}</span>
+      <img src="${item.image}" alt="${escapeHTML(item.name)}" loading="lazy">
+      <span>${escapeHTML(item.name)}</span>
     </button>
   `).join("");
 }
 
 function showEquipmentDetails(id) {
-  const e = EQUIPMENT_CATALOG.find(x => x.id === id);
-  if (!e) return;
+  const item = EQUIPMENT_CATALOG.find(
+    equipment => equipment.id === id
+  );
 
-  $("equipmentModalImage").src = e.image;
-  $("equipmentModalTitle").textContent = e.name;
-  $("equipmentModalDescription").textContent = e.description;
-  $("equipmentModalUse").textContent = e.use;
+  if (!item) return;
+
+  $("equipmentModalImage").src = item.image;
+  $("equipmentModalTitle").textContent = item.name;
+  $("equipmentModalDescription").textContent = item.description;
+  $("equipmentModalUse").textContent = item.use;
+
   $("equipmentModal").classList.remove("hidden");
 }
 
-function saveEquipment(event) {
+function showInventoryEquipment(id) {
+  const item = data.equipment.find(
+    equipment => equipment.id === id
+  );
+
+  if (!item) return;
+
+  $("equipmentModalImage").src =
+    item.photo || item.image || "assets/logo.png";
+
+  $("equipmentModalTitle").textContent = item.name;
+
+  $("equipmentModalDescription").textContent =
+    item.description || "لا يوجد وصف إضافي.";
+
+  $("equipmentModalUse").textContent =
+    item.use || "لم تتم إضافة معلومات الاستخدام.";
+
+  $("equipmentModal").classList.remove("hidden");
+}
+
+async function saveEquipment(event) {
   event.preventDefault();
+
   if (!canManage()) return;
 
-  const item = {
-    id: makeId(),
-    name: $("equipmentName").value.trim(),
-    quantity: Number($("equipmentQuantity").value),
-    description: $("equipmentDescription").value.trim()
-  };
+  try {
+    const old = editingEquipment
+      ? data.equipment.find(item => item.id === editingEquipment)
+      : null;
 
-  if (!item.name) return;
+    const name = $("equipmentName").value.trim();
+    const file = $("equipmentPhoto").files[0];
 
-  data.equipment.push(item);
+    const uploadedPhoto = file
+      ? await readImage(file)
+      : "";
 
-  if (!saveData()) return;
+    const automaticPhoto = findEquipmentImage(name);
 
-  $("equipmentForm").reset();
-  renderAll();
-  showNotice("تمت إضافة الجهاز للمخزون");
+    const item = {
+      id: editingEquipment || makeId(),
+      name,
+      quantity: Number($("equipmentQuantity").value),
+      description: $("equipmentDescription").value.trim(),
+      use: $("equipmentUse").value.trim(),
+      photo: uploadedPhoto || old?.photo || automaticPhoto || "",
+      image: automaticPhoto || old?.image || ""
+    };
+
+    if (!item.name) {
+      alert("أدخل اسم الجهاز.");
+      return;
+    }
+
+    if (editingEquipment) {
+      const index = data.equipment.findIndex(
+        equipment => equipment.id === editingEquipment
+      );
+
+      if (index >= 0) {
+        data.equipment[index] = item;
+      }
+    } else {
+      data.equipment.push(item);
+    }
+
+    if (!saveData()) return;
+
+    resetEquipmentForm();
+    renderAll();
+
+    showNotice("تم حفظ بيانات الجهاز.");
+  } catch (error) {
+    alert(error.message);
+  }
 }
 
 function renderEquipment() {
-  $("equipmentTable").innerHTML = data.equipment.map(e => `
-    <tr>
-      <td>${escapeHTML(e.name)}</td>
-      <td>${money(e.quantity)}</td>
-      <td>${escapeHTML(e.description)}</td>
-      <td>
-        ${canManage()
-          ? `<button class="action delete" data-action="delete-equipment" data-id="${escapeHTML(e.id)}">حذف</button>`
-          : "عرض فقط"}
-      </td>
-    </tr>
-  `).join("");
+  $("equipmentTable").innerHTML = data.equipment.map(item => {
+    const photo = item.photo || item.image || findEquipmentImage(item.name);
+
+    return `
+      <tr>
+        <td>
+          <button
+            type="button"
+            class="equipment-thumb"
+            data-inventory-equipment="${escapeHTML(item.id)}"
+          >
+            ${photo
+              ? `<img class="table-photo" src="${photo}" alt="${escapeHTML(item.name)}">`
+              : emptyImage()}
+          </button>
+        </td>
+
+        <td>
+          <button
+            type="button"
+            class="name-link"
+            data-inventory-equipment="${escapeHTML(item.id)}"
+          >
+            ${escapeHTML(item.name)}
+          </button>
+        </td>
+
+        <td>${money(item.quantity)}</td>
+        <td>${escapeHTML(item.description || "لا يوجد وصف")}</td>
+
+        <td>
+          ${canManage()
+            ? `
+              <button class="action edit" data-action="edit-equipment" data-id="${escapeHTML(item.id)}">تعديل</button>
+              <button class="action delete" data-action="delete-equipment" data-id="${escapeHTML(item.id)}">حذف</button>
+            `
+            : "عرض فقط"}
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function editEquipment(id) {
+  if (!canManage()) return;
+
+  const item = data.equipment.find(
+    equipment => equipment.id === id
+  );
+
+  if (!item) return;
+
+  editingEquipment = id;
+
+  $("equipmentName").value = item.name;
+  $("equipmentQuantity").value = item.quantity;
+  $("equipmentDescription").value = item.description || "";
+  $("equipmentUse").value = item.use || "";
+
+  $("equipmentSubmit").textContent = "حفظ التعديل";
+  $("equipmentCancel").classList.remove("hidden");
+
+  openPage("equipment");
+  $("equipmentForm").scrollIntoView({ behavior: "smooth" });
+}
+
+function resetEquipmentForm() {
+  $("equipmentForm").reset();
+
+  editingEquipment = null;
+
+  $("equipmentSubmit").textContent = "إضافة جهاز للمخزون";
+  $("equipmentCancel").classList.add("hidden");
 }
 
 function deleteEquipment(id) {
-  if (!canManage() || !confirm("هل تريد حذف الجهاز؟")) return;
+  if (!canManage()) return;
 
-  data.equipment = data.equipment.filter(x => x.id !== id);
+  const item = data.equipment.find(
+    equipment => equipment.id === id
+  );
+
+  if (!item) return;
+
+  if (!confirm(`هل تريد حذف الجهاز ${item.name}؟`)) return;
+
+  data.equipment = data.equipment.filter(
+    equipment => equipment.id !== id
+  );
+
   saveData();
   renderAll();
+
+  showNotice("تم حذف الجهاز.");
 }
 
-/* المحاسبة */
+
+/* =========================================
+   المحاسبة
+========================================= */
+
 function saveFinance(event) {
   event.preventDefault();
-  if (!canUseFinance()) return;
+
+  if (!canManage()) return;
 
   const item = {
     id: makeId(),
@@ -794,7 +1410,7 @@ function saveFinance(event) {
   };
 
   if (!item.name || item.amount <= 0 || !item.date) {
-    alert("يرجى التأكد من البيانات والمبلغ");
+    alert("يرجى التأكد من البيانات والمبلغ والتاريخ.");
     return;
   }
 
@@ -804,20 +1420,23 @@ function saveFinance(event) {
 
   $("financeForm").reset();
   $("financeDate").value = today();
+
   renderAll();
-  showNotice("تم تسجيل الحركة المالية");
+
+  showNotice("تم تسجيل الحركة المالية.");
 }
 
 function renderFinance() {
-  $("financeTable").innerHTML = data.finance.map(f => `
+  $("financeTable").innerHTML = data.finance.map(item => `
     <tr>
-      <td>${f.type === "revenue" ? "إيراد" : "مصروف"}</td>
-      <td>${escapeHTML(f.name)}</td>
-      <td>${money(f.amount)} ل.س</td>
-      <td>${escapeHTML(f.date)}</td>
+      <td>${item.type === "revenue" ? "إيراد" : "مصروف"}</td>
+      <td>${escapeHTML(item.name)}</td>
+      <td>${money(item.amount)} ل.س</td>
+      <td>${escapeHTML(item.date)}</td>
+
       <td>
         ${canManage()
-          ? `<button class="action delete" data-action="delete-finance" data-id="${escapeHTML(f.id)}">حذف</button>`
+          ? `<button class="action delete" data-action="delete-finance" data-id="${escapeHTML(item.id)}">حذف</button>`
           : "عرض فقط"}
       </td>
     </tr>
@@ -825,22 +1444,194 @@ function renderFinance() {
 }
 
 function deleteFinance(id) {
-  if (!canManage() || !confirm("هل تريد حذف الحركة المالية؟")) return;
+  if (!canManage()) return;
 
-  data.finance = data.finance.filter(x => x.id !== id);
+  if (!confirm("هل تريد حذف هذه الحركة المالية؟")) return;
+
+  data.finance = data.finance.filter(item => item.id !== id);
+
   saveData();
   renderAll();
+
+  showNotice("تم حذف الحركة المالية.");
 }
 
-/* المساعد الذكي */
-function addAIMessage(text, role) {
+function renderDoctorFinanceProfiles() {
+  $("doctorFinanceProfiles").innerHTML = data.doctors.length
+    ? data.doctors.map(doctor => `
+      <article class="doctor-profile">
+
+        ${doctor.photo
+          ? `<img class="doctor-profile-photo" src="${doctor.photo}" alt="صورة الطبيب">`
+          : `<img class="doctor-profile-photo" src="assets/logo.png" alt="شعار المشفى">`}
+
+        <div class="doctor-profile-info">
+
+          <button
+            type="button"
+            class="name-link"
+            data-details="doctor"
+            data-id="${escapeHTML(doctor.id)}"
+          >
+            ${escapeHTML(doctor.name)}
+          </button>
+
+          <small>${escapeHTML(doctor.specialty)}</small>
+          <small>العيادة: ${escapeHTML(doctorClinicName(doctor))}</small>
+          <small>الراتب: ${money(doctor.salary)} ل.س</small>
+          <small>المعاينة: ${money(doctor.fee)} ل.س</small>
+          <small>الانتساب: ${escapeHTML(doctor.joinDate || "غير محدد")}</small>
+
+          ${canManage()
+            ? `
+              <div class="profile-actions">
+                <button class="action edit" data-action="edit-doctor" data-id="${escapeHTML(doctor.id)}">تعديل</button>
+                <button class="action delete" data-action="delete-doctor" data-id="${escapeHTML(doctor.id)}">حذف</button>
+              </div>
+            `
+            : ""}
+        </div>
+      </article>
+    `).join("")
+    : '<p class="section-intro">لا توجد بيانات أطباء بعد.</p>';
+}
+
+
+/* =========================================
+   نافذة التفاصيل العامة
+========================================= */
+
+function openDetails(title, content) {
+  $("detailsModalTitle")?.remove();
+
+  $("detailsModalBody").innerHTML = `
+    <h2 class="details-title">${escapeHTML(title)}</h2>
+    ${content}
+  `;
+
+  $("detailsModal").classList.remove("hidden");
+}
+
+function showDoctorDetails(id) {
+  const doctor = data.doctors.find(item => item.id === id);
+  if (!doctor) return;
+
+  const patients = data.patients.filter(
+    patient => patient.doctorId === doctor.id
+  );
+
+  const appointments = data.appointments.filter(
+    appointment => appointment.doctorId === doctor.id
+  );
+
+  const image = doctor.photo
+    ? `<img class="details-photo" src="${doctor.photo}" alt="صورة الطبيب">`
+    : "";
+
+  openDetails("ملف الطبيب", `
+    ${image}
+
+    <div class="details-grid">
+      <p><strong>الاسم:</strong> ${escapeHTML(doctor.name)}</p>
+      <p><strong>الاختصاص:</strong> ${escapeHTML(doctor.specialty)}</p>
+      <p><strong>العيادة:</strong> ${escapeHTML(doctorClinicName(doctor))}</p>
+      <p><strong>الراتب:</strong> ${money(doctor.salary)} ل.س</p>
+      <p><strong>أجرة المعاينة:</strong> ${money(doctor.fee)} ل.س</p>
+      <p><strong>تاريخ الانتساب:</strong> ${escapeHTML(doctor.joinDate || "غير محدد")}</p>
+      <p><strong>عدد المرضى:</strong> ${patients.length}</p>
+      <p><strong>عدد المواعيد:</strong> ${appointments.length}</p>
+    </div>
+
+    <h3>المرضى المسجلون لدى الطبيب</h3>
+
+    ${patients.length
+      ? `<ul>${patients.map(patient => `
+          <li>${escapeHTML(patient.name)} - العمر: ${money(patient.age)}</li>
+        `).join("")}</ul>`
+      : "<p>لا يوجد مرضى مسجلون حالياً.</p>"}
+  `);
+}
+
+function showPatientDetails(id) {
+  const patient = data.patients.find(item => item.id === id);
+  if (!patient) return;
+
+  const appointments = data.appointments.filter(
+    appointment => appointment.patientId === patient.id
+  );
+
+  const image = patient.photo
+    ? `<img class="details-photo" src="${patient.photo}" alt="صورة المريض">`
+    : "";
+
+  openDetails("ملف المريض", `
+    ${image}
+
+    <div class="details-grid">
+      <p><strong>الاسم:</strong> ${escapeHTML(patient.name)}</p>
+      <p><strong>العمر:</strong> ${money(patient.age)}</p>
+      <p><strong>الطبيب المعالج:</strong> ${escapeHTML(doctorName(patient.doctorId))}</p>
+      <p><strong>الحالة:</strong> ${escapeHTML(patient.condition || "غير محددة")}</p>
+      <p><strong>عدد المواعيد:</strong> ${appointments.length}</p>
+    </div>
+
+    <h3>سجل المواعيد</h3>
+
+    ${appointments.length
+      ? `<ul>${appointments.map(appointment => `
+          <li>
+            ${escapeHTML(appointment.date)}
+            - ${escapeHTML(appointment.time)}
+          </li>
+        `).join("")}</ul>`
+      : "<p>لا توجد مواعيد مسجلة.</p>"}
+  `);
+}
+
+function showClinicDetails(id) {
+  const clinic = data.clinics.find(item => item.id === id);
+  if (!clinic) return;
+
+  const doctors = data.doctors.filter(
+    doctor => doctor.clinicId === clinic.id
+  );
+
+  const image = clinic.image
+    ? `<img class="details-photo" src="${clinic.image}" alt="صورة العيادة">`
+    : "";
+
+  openDetails("ملف العيادة", `
+    ${image}
+
+    <div class="details-grid">
+      <p><strong>اسم العيادة:</strong> ${escapeHTML(clinic.name)}</p>
+      <p><strong>الوصف:</strong> ${escapeHTML(clinic.description || "لا يوجد وصف")}</p>
+      <p><strong>عدد الأطباء:</strong> ${doctors.length}</p>
+    </div>
+
+    <h3>الأطباء في هذه العيادة</h3>
+
+    ${doctors.length
+      ? `<ul>${doctors.map(doctor => `
+          <li>${escapeHTML(doctor.name)} - ${escapeHTML(doctor.specialty)}</li>
+        `).join("")}</ul>`
+      : "<p>لا يوجد أطباء مرتبطون بهذه العيادة حالياً.</p>"}
+  `);
+}
+
+
+/* =========================================
+   المساعد الذكي
+========================================= */
+
+function addAIMessage(message, role) {
   const box = $("aiMessages");
-  const msg = document.createElement("div");
+  const element = document.createElement("div");
 
-  msg.className = `ai-message ${role}`;
-  msg.textContent = text;
+  element.className = `ai-message ${role}`;
+  element.textContent = message;
 
-  box.appendChild(msg);
+  box.appendChild(element);
   box.scrollTop = box.scrollHeight;
 }
 
@@ -851,62 +1642,37 @@ async function sendAIMessage(event) {
   if (!prompt) return;
 
   addAIMessage(prompt, "user");
+
   $("aiPrompt").value = "";
   $("aiSend").disabled = true;
-  $("aiStatus").textContent = "جارٍ الاتصال بالمساعد...";
 
-  try {
-    if (!AI_API_URL) {
-      throw new Error(
-        "المساعد غير مربوط بعد. بعد نشر Worker ضع رابطه في المتغير AI_API_URL داخل app.js."
-      );
-    }
+  $("aiStatus").textContent =
+    "المساعد غير مربوط بخادم حالياً.";
 
-    const response = await fetch(AI_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: prompt })
-    });
+  addAIMessage(
+    "المساعد الذكي يحتاج إلى ربط خادم آمن قبل استقبال الإجابات. لا ترسل أسماء المرضى أو بياناتهم الطبية أو كلمات المرور.",
+    "assistant"
+  );
 
-    if (!response.ok) {
-      throw new Error(
-        response.status === 404
-          ? "الخادم غير مربوط بعد. يلزم نشر Worker وضبط مسار /api/assistant."
-          : "تعذر إكمال الطلب إلى المساعد."
-      );
-    }
-
-    const result = await response.json();
-
-    addAIMessage(result.reply || "لم يصل رد نصي.", "assistant");
-    $("aiStatus").textContent = "تم استلام الرد.";
-  } catch (error) {
-    addAIMessage(error.message, "assistant");
-    $("aiStatus").textContent = "المساعد غير متصل حالياً.";
-  } finally {
-    $("aiSend").disabled = false;
-  }
+  $("aiSend").disabled = false;
 }
 
-/* إعدادات الشعار والخلفيات */
-const DEFAULT_BRANDING = {
-  logo: "assets/logo.png",
-  loginBg: "assets/login-bg.jpg",
-  homeBg: "assets/home-bg.jpg"
-};
 
-let pendingBranding = {};
+/* =========================================
+   الشعار والخلفيات
+========================================= */
 
 function readBranding() {
   try {
-    const saved = JSON.parse(localStorage.getItem(BRANDING_KEY) || "{}");
+    const saved = JSON.parse(
+      localStorage.getItem(BRANDING_KEY) || "{}"
+    );
 
     return {
       ...DEFAULT_BRANDING,
       ...(saved && typeof saved === "object" ? saved : {})
     };
   } catch (error) {
-    console.warn("تعذر قراءة إعدادات المظهر", error);
     return { ...DEFAULT_BRANDING };
   }
 }
@@ -915,9 +1681,9 @@ function applyBranding() {
   const branding = readBranding();
 
   document.querySelectorAll(
-    ".login-emblem,.brand-logo,.hero-logo"
-  ).forEach(img => {
-    img.src = branding.logo;
+    ".login-emblem,.brand-logo"
+  ).forEach(image => {
+    image.src = branding.logo;
   });
 
   const login = $("loginScreen");
@@ -925,35 +1691,42 @@ function applyBranding() {
   const hero = document.querySelector(".hero");
 
   if (login) {
-    login.style.backgroundImage = `url("${branding.loginBg}")`;
+    login.style.backgroundImage =
+      `url("${branding.loginBg}")`;
   }
 
   if (layout) {
-    layout.style.backgroundImage = `url("${branding.homeBg}")`;
+    layout.style.backgroundImage =
+      `url("${branding.homeBg}")`;
   }
 
   if (hero) {
-    hero.style.backgroundImage = `url("${branding.homeBg}")`;
+    hero.style.backgroundImage =
+      `url("${branding.homeBg}")`;
   }
 
-  const logoPreview = $("logoPreview");
-  const loginPreview = $("loginBgPreview");
-  const homePreview = $("homeBgPreview");
+  if ($("logoPreview")) {
+    $("logoPreview").src = branding.logo;
+  }
 
-  if (logoPreview) logoPreview.src = branding.logo;
-  if (loginPreview) loginPreview.src = branding.loginBg;
-  if (homePreview) homePreview.src = branding.homeBg;
+  if ($("loginBgPreview")) {
+    $("loginBgPreview").src = branding.loginBg;
+  }
+
+  if ($("homeBgPreview")) {
+    $("homeBgPreview").src = branding.homeBg;
+  }
 }
 
 function compressBrandingImage(file, kind) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith("image/")) {
-      reject(new Error("يرجى اختيار ملف صورة صالح."));
+      reject(new Error("يرجى اختيار صورة صالحة."));
       return;
     }
 
     if (file.size > 8 * 1024 * 1024) {
-      reject(new Error("حجم الصورة الأصلية كبير. اختر صورة لا تتجاوز 8 ميغابايت."));
+      reject(new Error("اختر صورة لا يتجاوز حجمها 8 ميغابايت."));
       return;
     }
 
@@ -962,50 +1735,52 @@ function compressBrandingImage(file, kind) {
     reader.onerror = () => reject(new Error("تعذرت قراءة الصورة."));
 
     reader.onload = () => {
-      const img = new Image();
+      const image = new Image();
 
-      img.onerror = () => reject(new Error("تعذر فتح الصورة المختارة."));
+      image.onerror = () => reject(new Error("تعذر فتح الصورة."));
 
-      img.onload = () => {
-        const maxSide = kind === "logo" ? 650 : 1600;
+      image.onload = () => {
+        const maxSide = kind === "logo" ? 650 : 1500;
+
         const scale = Math.min(
           1,
-          maxSide / Math.max(img.width, img.height)
+          maxSide / Math.max(image.width, image.height)
         );
 
         const canvas = document.createElement("canvas");
 
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.width = Math.max(1, Math.round(image.width * scale));
+        canvas.height = Math.max(1, Math.round(image.height * scale));
 
-        const ctx = canvas.getContext("2d");
+        const context = canvas.getContext("2d");
 
-        if (!ctx) {
-          reject(new Error("المتصفح لم يتمكن من معالجة الصورة."));
+        if (!context) {
+          reject(new Error("تعذرت معالجة الصورة."));
           return;
         }
 
-        if (kind === "logo") {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        const result = canvas.toDataURL(
-          "image/jpeg",
-          kind === "logo" ? 0.86 : 0.78
+        context.drawImage(
+          image,
+          0,
+          0,
+          canvas.width,
+          canvas.height
         );
 
+        const result = canvas.toDataURL("image/jpeg", 0.78);
+
         if (result.length > 900000) {
-          reject(new Error("الصورة ما زالت كبيرة بعد ضغطها. جرّب صورة أصغر."));
+          reject(new Error("الصورة كبيرة. اختر صورة أصغر."));
           return;
         }
 
         resolve(result);
       };
 
-      img.src = reader.result;
+      image.src = reader.result;
     };
 
     reader.readAsDataURL(file);
@@ -1024,7 +1799,7 @@ async function previewBrandingFile(kind, inputId, previewId) {
     pendingBranding[kind] = image;
     $(previewId).src = image;
 
-    showNotice("تم تجهيز الصورة للمعاينة. اضغط حفظ التغييرات لتطبيقها.");
+    showNotice("تم تجهيز الصورة. اضغط حفظ التغييرات لتطبيقها.");
   } catch (error) {
     input.value = "";
     alert(error.message);
@@ -1034,53 +1809,129 @@ async function previewBrandingFile(kind, inputId, previewId) {
 function saveBrandingSettings() {
   if (!canManage()) return;
 
-  const current = readBranding();
   const updated = {
-    ...current,
+    ...readBranding(),
     ...pendingBranding
   };
 
   try {
-    localStorage.setItem(BRANDING_KEY, JSON.stringify(updated));
+    localStorage.setItem(
+      BRANDING_KEY,
+      JSON.stringify(updated)
+    );
 
     pendingBranding = {};
 
-    ["logoUpload", "loginBgUpload", "homeBgUpload"].forEach(id => {
+    [
+      "logoUpload",
+      "loginBgUpload",
+      "homeBgUpload"
+    ].forEach(id => {
       if ($(id)) $(id).value = "";
     });
 
     applyBranding();
+
     showNotice("تم حفظ مظهر المشفى على هذا الجهاز.");
   } catch (error) {
-    alert(
-      "تعذر حفظ الصور بسبب امتلاء مساحة التخزين في المتصفح. اختر صوراً أصغر ثم حاول مجدداً."
-    );
+    alert("تعذر حفظ الصور. جرّب صوراً أصغر.");
   }
 }
 
 function resetBrandingSettings() {
-  if (
-    !canManage() ||
-    !confirm("هل تريد استعادة الشعار والخلفيات الافتراضية؟")
-  ) return;
+  if (!canManage()) return;
 
-  try {
-    localStorage.removeItem(BRANDING_KEY);
-    pendingBranding = {};
-
-    ["logoUpload", "loginBgUpload", "homeBgUpload"].forEach(id => {
-      if ($(id)) $(id).value = "";
-    });
-
-    applyBranding();
-    showNotice("تمت استعادة الصور الافتراضية.");
-  } catch (error) {
-    alert("تعذرت استعادة الإعدادات.");
+  if (!confirm("هل تريد استعادة الشعار والخلفيات الافتراضية؟")) {
+    return;
   }
+
+  localStorage.removeItem(BRANDING_KEY);
+  pendingBranding = {};
+
+  [
+    "logoUpload",
+    "loginBgUpload",
+    "homeBgUpload"
+  ].forEach(id => {
+    if ($(id)) $(id).value = "";
+  });
+
+  applyBranding();
+
+  showNotice("تمت استعادة الصور الافتراضية.");
 }
 
-/* ربط الأحداث */
+
+/* =========================================
+   إغلاق النوافذ
+========================================= */
+
+function closeModal(id) {
+  $(id)?.classList.add("hidden");
+}
+
+function bindModalEvents() {
+  $("equipmentModalClose").addEventListener("click", () => {
+    closeModal("equipmentModal");
+  });
+
+  $("detailsModalClose").addEventListener("click", () => {
+    closeModal("detailsModal");
+  });
+
+  $("photoModalClose").addEventListener("click", () => {
+    closeModal("photoModal");
+  });
+
+  ["equipmentModal", "detailsModal", "photoModal"].forEach(id => {
+    $(id).addEventListener("click", event => {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    });
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeModal("equipmentModal");
+      closeModal("detailsModal");
+      closeModal("photoModal");
+    }
+  });
+}
+
+
+/* =========================================
+   ربط الأحداث
+========================================= */
+
 function bindEvents() {
+  $("loginForm").addEventListener("submit", login);
+  $("logoutButton").addEventListener("click", logout);
+
+  document.querySelectorAll(".nav").forEach(button => {
+    button.addEventListener("click", () => {
+      openPage(button.dataset.page);
+    });
+  });
+
+  $("doctorForm").addEventListener("submit", saveDoctor);
+  $("patientForm").addEventListener("submit", savePatient);
+  $("appointmentForm").addEventListener("submit", saveAppointment);
+  $("clinicForm").addEventListener("submit", saveClinic);
+  $("equipmentForm").addEventListener("submit", saveEquipment);
+  $("financeForm").addEventListener("submit", saveFinance);
+
+  $("doctorCancel").addEventListener("click", resetDoctorForm);
+  $("patientCancel").addEventListener("click", resetPatientForm);
+  $("appointmentCancel").addEventListener("click", resetAppointmentForm);
+  $("clinicCancel").addEventListener("click", resetClinicForm);
+  $("equipmentCancel").addEventListener("click", resetEquipmentForm);
+
+  $("clinicName").addEventListener("input", updateSpecialtyPreview);
+
+  $("aiForm").addEventListener("submit", sendAIMessage);
+
   $("logoUpload").addEventListener("change", () => {
     previewBrandingFile("logo", "logoUpload", "logoPreview");
   });
@@ -1093,81 +1944,98 @@ function bindEvents() {
     previewBrandingFile("homeBg", "homeBgUpload", "homeBgPreview");
   });
 
-  $("saveBrandingButton").addEventListener("click", saveBrandingSettings);
-  $("resetBrandingButton").addEventListener("click", resetBrandingSettings);
+  $("saveBrandingButton").addEventListener(
+    "click",
+    saveBrandingSettings
+  );
 
-  $("loginForm").addEventListener("submit", login);
-  $("logoutButton").addEventListener("click", logout);
+  $("resetBrandingButton").addEventListener(
+    "click",
+    resetBrandingSettings
+  );
 
-  document.querySelectorAll(".nav").forEach(b => {
-    b.addEventListener("click", () => openPage(b.dataset.page));
-  });
+  bindModalEvents();
 
-  $("doctorForm").addEventListener("submit", saveDoctor);
-  $("patientForm").addEventListener("submit", savePatient);
-  $("appointmentForm").addEventListener("submit", saveAppointment);
-  $("clinicForm").addEventListener("submit", saveClinic);
-  $("equipmentForm").addEventListener("submit", saveEquipment);
-  $("financeForm").addEventListener("submit", saveFinance);
-
-  $("doctorCancel").addEventListener("click", resetDoctorForm);
-  $("patientCancel").addEventListener("click", resetPatientForm);
-
-  $("clinicName").addEventListener("input", updateSpecialtyPreview);
-  $("aiForm").addEventListener("submit", sendAIMessage);
-
-  $("equipmentModalClose").addEventListener("click", () => {
-    $("equipmentModal").classList.add("hidden");
-  });
-
-  $("equipmentModal").addEventListener("click", e => {
-    if (e.target.id === "equipmentModal") {
-      $("equipmentModal").classList.add("hidden");
-    }
-  });
-
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") {
-      $("equipmentModal").classList.add("hidden");
-    }
-  });
-
+  /* التعامل مع الأزرار والصور */
   document.addEventListener("click", event => {
-    const eq = event.target.closest("[data-equipment]");
+    const equipmentCard = event.target.closest("[data-equipment]");
 
-    if (eq) {
-      showEquipmentDetails(eq.dataset.equipment);
+    if (equipmentCard) {
+      showEquipmentDetails(equipmentCard.dataset.equipment);
       return;
     }
 
-    const btn = event.target.closest("[data-action]");
-    if (!btn) return;
+    const inventoryEquipment = event.target.closest(
+      "[data-inventory-equipment]"
+    );
 
-    const id = btn.dataset.id;
+    if (inventoryEquipment) {
+      showInventoryEquipment(
+        inventoryEquipment.dataset.inventoryEquipment
+      );
+      return;
+    }
+
+    const detailButton = event.target.closest("[data-details]");
+
+    if (detailButton) {
+      const id = detailButton.dataset.id;
+      const type = detailButton.dataset.details;
+
+      if (type === "doctor") showDoctorDetails(id);
+      if (type === "patient") showPatientDetails(id);
+      if (type === "clinic") showClinicDetails(id);
+
+      return;
+    }
+
+    const actionButton = event.target.closest("[data-action]");
+
+    if (!actionButton) return;
+
+    const id = actionButton.dataset.id;
+    const action = actionButton.dataset.action;
 
     const actions = {
       "edit-doctor": editDoctor,
       "delete-doctor": deleteDoctor,
+
       "edit-patient": editPatient,
       "delete-patient": deletePatient,
+
+      "edit-appointment": editAppointment,
       "delete-appointment": deleteAppointment,
+
+      "edit-clinic": editClinic,
       "delete-clinic": deleteClinic,
+
+      "edit-equipment": editEquipment,
       "delete-equipment": deleteEquipment,
+
       "delete-finance": deleteFinance
     };
 
-    actions[btn.dataset.action]?.(id);
+    if (actions[action]) {
+      actions[action](id);
+    }
   });
 }
 
-/* تشغيل النظام */
+
+/* =========================================
+   تشغيل النظام
+========================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
   bindEvents();
+
   applyBranding();
   renderEquipmentCatalog();
 
   $("financeDate").value = today();
   $("appointmentDate").value = today();
+
+  updateSpecialtyPreview();
 
   restoreSession();
 });
