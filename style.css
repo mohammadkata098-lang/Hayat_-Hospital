@@ -2040,3 +2040,52 @@ footer {
     min-height: 45px;
   }
 }
+/* AI Quick Actions */
+.ai-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+
+.ai-quick-actions button,
+.ai-clear-actions button {
+  border: 1px solid #e5eaf2;
+  background: #ffffff;
+  color: #101d3a;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ai-quick-actions button:hover {
+  background: #101d3a;
+  color: #ffffff;
+  border-color: #101d3a;
+}
+
+.ai-clear-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin: 10px 0;
+}
+
+.ai-clear-actions button {
+  background: #fff8e5;
+  color: #806000;
+  border-color: #f2c230;
+}
+
+.ai-clear-actions button:hover {
+  background: #f2c230;
+  color: #101d3a;
+}
+
+@media (max-width: 600px) {
+  .ai-quick-actions button {
+    flex: 1 1 45%;
+  }
+}
