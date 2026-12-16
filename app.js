@@ -43,23 +43,29 @@ const firebaseReady = firebaseAuth
   });
 const ACCOUNTS = {
   admin: {
-    username: "admin",
-    password: "admin123",
-    role: "admin",
+    username: "محمد",
+    password: "0000",
+    role: "محمد",
     title: "مدير النظام"
   },
   accountant: {
-    username: "accountant",
-    password: "account123",
-    role: "accountant",
+    username: "المحاسب",
+    password: "1111",
+    role: "المحاسب",
     title: "المحاسب"
   },
   user: {
-    username: "user",
-    password: "user123",
-    role: "user",
+    username: "المستخدم",
+    password: "2222",
+    role: "المستخدم",
     title: "مستخدم"
-  }
+  },
+   doctor: {
+  username: "الدكتور",
+  password: "3333",
+  role: "الدكتور",
+  title: "الدكتور"
+},
 };
 
 /* صور العيادات - صور تشريحية طبية */
