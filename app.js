@@ -485,7 +485,7 @@ function applyPermissions() {
 
   document.querySelectorAll(".finance-nav,.finance-only")
     .forEach(element => {
-      element.classList.toggle("hidden", role === "user");
+      element;.classList.toggle("hidden", !canUseFinance());
     });
 
   document.querySelectorAll(".admin-only")
@@ -501,6 +501,12 @@ function applyPermissions() {
         "hidden",
         !["home", "accounting", "ai"].includes(page)
       );
+      if (role === "doctor") {
+  button.classList.toggle(
+    "hidden",
+    !["home", "patients", "appointments"].includes(page)
+  );
+} 
     }
   });
 
@@ -515,19 +521,16 @@ function applyPermissions() {
     $(id)?.classList.toggle("hidden", role !== "admin");
   });
 
-  if (role === "user") {
-    $("patientForm")?.classList.add("hidden");
-    $("appointmentForm")?.classList.add("hidden");
-  } else {
-    $("patientForm")?.classList.remove("hidden");
-    $("appointmentForm")?.classList.remove("hidden");
-  }
-
-  if (role === "accountant") {
-    $("patientForm")?.classList.add("hidden");
-    $("appointmentForm")?.classList.add("hidden");
+if (["المستخدم", "المحاسب"].includes(role)) {
+  $("patientForm")?.classList.add("hidden");
+  $("appointmentForm")?.classList.add("hidden");
+} else {
+  $("patientForm")?.classList.remove("hidden");
+  $("appointmentForm")?.classList.remove("hidden");
+}
   }
 }
+
 
 function openPage(pageId) {
   if (!currentUser) return;
@@ -544,6 +547,11 @@ function openPage(pageId) {
     pageId === "accounting"
   ) return;
 
+  if (
+    currentUser.role === "doctor" &&
+    !["home", "patients", "appointments"].includes(pageId)
+  ) return;
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.toggle("hidden", page.id !== pageId);
   });
@@ -555,7 +563,6 @@ function openPage(pageId) {
     );
   });
 }
-
 
 /* =========================================
    تحديث وعرض جميع الأقسام
