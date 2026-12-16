@@ -8,7 +8,39 @@
 const STORAGE_KEY = "alhayat_hospital_data_v1";
 const SESSION_KEY = "alhayat_hospital_session";
 const BRANDING_KEY = "alhayat_hospital_branding_v1";
+/* =========================================
+   الاتصال بفايربيس - مشفى الحياة
+========================================= */
 
+const firebaseConfig = {
+  apiKey: "AIzaSyAi7sNl1QeH6DH4HsoXrVwzvQ14yBucvkg",
+  authDomain: "al-hayat-hospital-aa88f.firebaseapp.com",
+  projectId: "al-hayat-hospital-aa88f",
+  storageBucket: "al-hayat-hospital-aa88f.firebasestorage.app",
+  messagingSenderId: "695548752489",
+  appId: "1:695548752489:web:125e942bd66df23389a8f8"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const firebaseAuth = firebase.auth();
+const firestore = firebase.firestore();
+
+let firebaseUser = null;
+
+const firebaseReady = firebaseAuth
+  .signInAnonymously()
+  .then(result => {
+    firebaseUser = result.user;
+    console.log("تم الاتصال بفايربيس بنجاح");
+    return firebaseUser;
+  })
+  .catch(error => {
+    console.error("خطأ الاتصال بفايربيس:", error);
+    throw error;
+  });
 const ACCOUNTS = {
   admin: {
     username: "admin",
