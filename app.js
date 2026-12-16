@@ -43,7 +43,7 @@ const firebaseReady = firebaseAuth
   });
 const ACCOUNTS = {
   admin: {
-    username: "اadmin",
+    username: "admin",
     password: "admin123",
     role: "admin",
     title: "مدير النظام"
@@ -56,7 +56,7 @@ const ACCOUNTS = {
   },
   user: {
     username: "user",
-    password: "usew123",
+    password: "user123",
     role: "user",
     title: "مستخدم"
   },
