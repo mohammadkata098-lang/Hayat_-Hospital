@@ -231,7 +231,61 @@ function exportBackup() {
     alert("تعذر تصدير النسخة الاحتياطية.");
   }
 }
+function importBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
 
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const backup = JSON.parse(reader.result);
+
+      const requiredLists = [
+        "doctors",
+        "patients",
+        "appointments",
+        "clinics",
+        "equipment",
+        "finance"
+      ];
+
+      if (
+        !backup ||
+        !backup.data ||
+        !requiredLists.every(key => Array.isArray(backup.data[key]))
+      ) {
+        throw new Error("ملف النسخة الاحتياطية غير صالح.");
+      }
+
+      if (!confirm("سيتم استبدال بيانات هذا الجهاز بالنسخة الاحتياطية. هل تريد المتابعة؟")) {
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(backup.data));
+
+      if (typeof backup.branding === "string") {
+        localStorage.setItem(BRANDING_KEY, backup.branding);
+      }
+
+      alert("تم استيراد النسخة الاحتياطية بنجاح.");
+      location.reload();
+
+    } catch (error) {
+      console.error(error);
+      alert(error.message || "تعذر استيراد النسخة الاحتياطية.");
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  reader.onerror = () => {
+    alert("تعذرت قراءة الملف.");
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
 
 function readImage(file) {
   return new Promise((resolve, reject) => {
