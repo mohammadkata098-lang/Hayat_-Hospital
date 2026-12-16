@@ -30,20 +30,31 @@ const ACCOUNTS = {
   }
 };
 
-/* صور العيادات */
+/* صور العيادات - صور تشريحية طبية */
 const SPECIALTY_IMAGES = {
-  "قلبية": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000",
-  "قلب": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000",
-  "عصبية": "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000",
-  "أعصاب": "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000",
-  "عظمية": "https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=1000",
-  "عيون": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1000",
-  "أطفال": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=1000",
-  "جلدية": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1000",
-  "أسنان": "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1000",
-  "نسائية": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1000",
-  "داخلية": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000",
-  "بولية": "https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000"
+  "قلبية": "https://commons.wikimedia.org/wiki/Special:FilePath/Human%20Heart%20and%20Circulatory%20System.png",
+  "قلب": "https://commons.wikimedia.org/wiki/Special:FilePath/Human%20Heart%20and%20Circulatory%20System.png",
+
+  "عصبية": "https://commons.wikimedia.org/wiki/Special:FilePath/Brain%20anatomy.svg",
+  "أعصاب": "https://commons.wikimedia.org/wiki/Special:FilePath/Brain%20anatomy.svg",
+
+  "عظمية": "https://commons.wikimedia.org/wiki/Special:FilePath/3D%20Male%20Skeleton%20Anatomy.png",
+
+  "عيون": "https://commons.wikimedia.org/wiki/Special:FilePath/Eye%20model.png",
+
+  "أطفال": "https://commons.wikimedia.org/wiki/Special:FilePath/Human%20Anatomy%20%28NIH%20BioArt%20519%20-%20657946%29.png",
+
+  "جلدية": "https://commons.wikimedia.org/wiki/Special:FilePath/3D%20medical%20animation%20skin%20layers.jpg",
+
+  "أسنان": "https://commons.wikimedia.org/wiki/Special:FilePath/3D%20Medical%20Animation%20Still%20Showing%20Types%20of%20Teeth.jpg",
+
+  "نسائية": "https://commons.wikimedia.org/wiki/Special:FilePath/3D%20Medical%20Animation%20Uterus.jpg",
+
+  "داخلية": "https://commons.wikimedia.org/wiki/Special:FilePath/202403%20human%20anatomy%20organs.svg",
+
+  "بولية": "https://commons.wikimedia.org/wiki/Special:FilePath/Urinary%20system.jpg",
+
+  "صدرية": "https://commons.wikimedia.org/wiki/Special:FilePath/3d%20model%20of%20lungs%20airways%20ribs.jpg"
 };
 
 const DEFAULT_DATA = {
