@@ -839,3 +839,15 @@ footer {
   margin: 0 auto 15px;
   border-radius: 50%;
 }
+.layout {
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed;
+}
+
+.hero {
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
