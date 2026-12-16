@@ -2005,6 +2005,12 @@ $("exportBackupButton").addEventListener(
   "click",
   exportBackup
 );
+$("importBackupButton").addEventListener("click", () => {
+  $("importBackupFile").click();
+});
+
+$("importBackupFile").addEventListener("change", importBackup);
+   
   bindModalEvents();
 
   /* التعامل مع الأزرار والصور */
