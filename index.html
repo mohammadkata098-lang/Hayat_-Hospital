@@ -286,24 +286,54 @@
       </section>
 
       <!-- المعدات -->
-     
-
+     <!-- المعدات -->
+      <section id="equipment" class="page hidden">
         <div class="panel">
           <h2>إدارة مخزون المشفى</h2>
 
           <form id="equipmentForm" class="form-grid">
             <input id="equipmentName" placeholder="اسم الجهاز" required>
-            <input id="equipmentQuantity" type="number" min="0" placeholder="الكمية" required>
-            <input id="equipmentDescription" placeholder="الوصف أو الحالة">
 
-            <label class="field-label" for="equipmentPhoto">صورة الجهاز من الجهاز</label>
-            <input id="equipmentPhoto" type="file" accept="image/*">
+            <input
+              id="equipmentQuantity"
+              type="number"
+              min="0"
+              placeholder="الكمية"
+              required
+            >
 
-            <textarea id="equipmentUse" placeholder="شرح استخدام الجهاز ووظيفته"></textarea>
+            <input
+              id="equipmentDescription"
+              placeholder="الوصف أو الحالة"
+            >
+
+            <label class="field-label" for="equipmentPhoto">
+              صورة الجهاز من الجهاز
+            </label>
+
+            <input
+              id="equipmentPhoto"
+              type="file"
+              accept="image/*"
+            >
+
+            <textarea
+              id="equipmentUse"
+              placeholder="شرح استخدام الجهاز ووظيفته"
+            ></textarea>
 
             <div class="form-actions">
-              <button type="submit" id="equipmentSubmit">إضافة جهاز للمخزون</button>
-              <button type="button" class="btn-muted hidden" id="equipmentCancel">إلغاء التعديل</button>
+              <button type="submit" id="equipmentSubmit">
+                إضافة جهاز للمخزون
+              </button>
+
+              <button
+                type="button"
+                class="btn-muted hidden"
+                id="equipmentCancel"
+              >
+                إلغاء التعديل
+              </button>
             </div>
           </form>
 
@@ -318,11 +348,14 @@
                   <th>الإجراءات</th>
                 </tr>
               </thead>
+
               <tbody id="equipmentTable"></tbody>
             </table>
           </div>
         </div>
       </section>
+
+       
 
       <!-- المحاسبة -->
       <section id="accounting" class="page hidden">
