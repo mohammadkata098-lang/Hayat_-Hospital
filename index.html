@@ -80,58 +80,44 @@
     <main class="main">
 
       <!-- الرئيسية -->
-      <section id="home" class="page">
-        <div class="hero">
-          <div>
-            <span class="hero-label">مرحباً بكم في</span>
-            <h2>مشفى الحياة</h2>
-            <p>رعاية طبية متكاملة وإدارة أكثر تنظيماً</p>
-          </div>
-        </div>
+    <section id="home" class="page">
+  <div class="stats">
+    <article class="stat">
+      <span>الأطباء</span>
+      <strong id="statDoctors">0</strong>
+    </article>
+    <article class="stat">
+      <span>المرضى</span>
+      <strong id="statPatients">0</strong>
+    </article>
+    <article class="stat">
+      <span>المواعيد</span>
+      <strong id="statAppointments">0</strong>
+    </article>
+    <article class="stat">
+      <span>العيادات</span>
+      <strong id="statClinics">0</strong>
+    </article>
+  </div>
 
-        <div class="stats">
-          <article class="stat">
-            <span>الأطباء</span>
-            <strong id="statDoctors">0</strong>
-          </article>
-          <article class="stat">
-            <span>المرضى</span>
-            <strong id="statPatients">0</strong>
-          </article>
-          <article class="stat">
-            <span>المواعيد</span>
-            <strong id="statAppointments">0</strong>
-          </article>
-          <article class="stat">
-            <span>العيادات</span>
-            <strong id="statClinics">0</strong>
-          </article>
-        </div>
-
-        <div class="stats finance-only">
-          <article class="stat">
-            <span>الإيرادات</span>
-            <strong id="statRevenue">0</strong>
-            <small>ل.س</small>
-          </article>
-          <article class="stat">
-            <span>المصروفات</span>
-            <strong id="statExpenses">0</strong>
-            <small>ل.س</small>
-          </article>
-          <article class="stat">
-            <span>الصافي</span>
-            <strong id="statProfit">0</strong>
-            <small>ل.س</small>
-          </article>
-        </div>
-
-        <div class="panel welcome">
-          <h3>أهلاً بك في نظام مشفى الحياة</h3>
-          <p>اختر القسم الذي تريد إدارته من القائمة الجانبية.</p>
-        </div>
-      </section>
-
+  <div class="stats finance-only">
+    <article class="stat">
+      <span>الإيرادات</span>
+      <strong id="statRevenue">0</strong>
+      <small>ل.س</small>
+    </article>
+    <article class="stat">
+      <span>المصروفات</span>
+      <strong id="statExpenses">0</strong>
+      <small>ل.س</small>
+    </article>
+    <article class="stat">
+      <span>الصافي</span>
+      <strong id="statProfit">0</strong>
+      <small>ل.س</small>
+    </article>
+  </div>
+</section>
       <!-- الأطباء -->
       <section id="doctors" class="page hidden">
         <div class="panel">
@@ -300,12 +286,7 @@
       </section>
 
       <!-- المعدات -->
-      <section id="equipment" class="page hidden">
-        <div class="panel">
-          <h2>دليل الأجهزة والمعدات الطبية</h2>
-          <p class="section-intro">اضغط على صورة الجهاز لعرض صورته وتفاصيله.</p>
-          <div id="equipmentCatalog" class="equipment-grid"></div>
-        </div>
+     
 
         <div class="panel">
           <h2>إدارة مخزون المشفى</h2>
