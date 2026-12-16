@@ -43,27 +43,27 @@ const firebaseReady = firebaseAuth
   });
 const ACCOUNTS = {
   admin: {
-    username: "محمد",
-    password: "0000",
-    role: "محمد",
+    username: "اadmin",
+    password: "admin123",
+    role: "admin",
     title: "مدير النظام"
   },
   accountant: {
-    username: "المحاسب",
-    password: "1111",
-    role: "المحاسب",
+    username: "accountant",
+    password: "accountant123",
+    role: "accountant",
     title: "المحاسب"
   },
   user: {
-    username: "المستخدم",
-    password: "2222",
-    role: "المستخدم",
+    username: "user",
+    password: "usew123",
+    role: "user",
     title: "مستخدم"
   },
    doctor: {
-  username: "الدكتور",
-  password: "3333",
-  role: "الدكتور",
+  username: "doctor",
+  password: "doctor123",
+  role: "doctor",
   title: "الدكتور"
 },
 };
