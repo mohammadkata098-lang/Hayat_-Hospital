@@ -46,74 +46,6 @@ const SPECIALTY_IMAGES = {
   "بولية": "https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000"
 };
 
-/* دليل المعدات الطبية */
-const EQUIPMENT_CATALOG = [
-  {
-    id: "ecg",
-    name: "جهاز تخطيط القلب",
-    keywords: ["تخطيط", "قلب", "ecg"],
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000",
-    description: "جهاز يسجل النشاط الكهربائي للقلب على شكل مخطط.",
-    use: "يستخدم أثناء الفحص لتسجيل الإشارات الكهربائية للقلب، ويقوم الطبيب المختص بتقييم النتائج."
-  },
-  {
-    id: "ultrasound",
-    name: "جهاز الأمواج فوق الصوتية",
-    keywords: ["ايكو", "أمواج", "سونار", "ultrasound"],
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000",
-    description: "جهاز تصوير طبي يستخدم الموجات الصوتية لإظهار صور الأعضاء والأنسجة.",
-    use: "يساعد الطبيب في فحص الأعضاء والأنسجة ومتابعة بعض الحالات."
-  },
-  {
-    id: "xray",
-    name: "جهاز الأشعة السينية",
-    keywords: ["أشعة", "اشعة", "xray", "x-ray"],
-    image: "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=1000",
-    description: "جهاز تصوير طبي يستخدم الأشعة السينية لإظهار صور داخلية للجسم.",
-    use: "يساعد الفريق الطبي في تقييم العظام والصدر وبعض الحالات الأخرى."
-  },
-  {
-    id: "monitor",
-    name: "جهاز مراقبة العلامات الحيوية",
-    keywords: ["مراقبة", "مراقب", "علامات", "monitor"],
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1000",
-    description: "شاشة تعرض مؤشرات حيوية مثل النبض وتشبع الأكسجين وضغط الدم بحسب المجسات المتصلة.",
-    use: "يستخدم لمتابعة حالة المريض من قبل الكادر الصحي."
-  },
-  {
-    id: "ventilator",
-    name: "جهاز دعم التنفس",
-    keywords: ["تنفس", "منفسة", "ventilator"],
-    image: "https://images.unsplash.com/photo-1583912267550-d1f3d3c8e7c2?w=1000",
-    description: "جهاز طبي مخصص لمساندة تنفس المرضى عند الحاجة.",
-    use: "يستخدم تحت إشراف طبي مباشر ومن قبل أشخاص مدربين فقط."
-  },
-  {
-    id: "defib",
-    name: "جهاز مزيل الرجفان",
-    keywords: ["رجفان", "صدمات", "defibrillator"],
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1000",
-    description: "جهاز إسعافي متخصص يستخدمه الفريق المدرّب في حالات محددة.",
-    use: "جزء من تجهيزات الاستجابة الإسعافية ويستخدم وفق بروتوكول الطوارئ."
-  },
-  {
-    id: "infusion",
-    name: "مضخة المحاليل",
-    keywords: ["مضخة", "محاليل", "تسريب", "infusion"],
-    image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=1000",
-    description: "مضخة إلكترونية تنظم إعطاء السوائل أو الأدوية الوريدية.",
-    use: "تستخدم لتنظيم معدل التسريب وفق الوصفة وتحت إشراف الكادر الصحي."
-  },
-  {
-    id: "sterilizer",
-    name: "جهاز التعقيم بالبخار",
-    keywords: ["تعقيم", "معقم", "sterilizer"],
-    image: "https://images.unsplash.com/photo-1581093458791-9d42e3c6f3f1?w=1000",
-    description: "جهاز يستخدم البخار لتعقيم الأدوات الطبية المتوافقة معه.",
-    use: "يستخدم وفق تعليمات الشركة المصنعة وسياسة مكافحة العدوى."
-  }
-];
-
 const DEFAULT_DATA = {
   doctors: [],
   patients: [],
@@ -922,11 +854,13 @@ function saveAppointment(event) {
 
   if (!saveData()) return;
 
+  const wasEditing = Boolean(editingAppointment);
+
   resetAppointmentForm();
   renderAll();
 
   showNotice(
-    editingAppointment
+    wasEditing
       ? "تم تعديل الموعد."
       : "تم حجز الموعد بنجاح."
   );
@@ -1172,49 +1106,8 @@ function deleteClinic(id) {
 
 
 /* =========================================
-   المعدات الطبية
+   المعدات الطبية - بيانات يضيفها المستخدم
 ========================================= */
-
-function findEquipmentImage(name) {
-  const normalized = name.trim().toLowerCase();
-
-  const found = EQUIPMENT_CATALOG.find(item =>
-    item.keywords.some(keyword =>
-      normalized.includes(keyword.toLowerCase())
-    ) ||
-    normalized.includes(item.name.toLowerCase())
-  );
-
-  return found?.image || "";
-}
-
-function renderEquipmentCatalog() {
-  $("equipmentCatalog").innerHTML = EQUIPMENT_CATALOG.map(item => `
-    <button
-      type="button"
-      class="equipment-card"
-      data-equipment="${escapeHTML(item.id)}"
-    >
-      <img src="${item.image}" alt="${escapeHTML(item.name)}" loading="lazy">
-      <span>${escapeHTML(item.name)}</span>
-    </button>
-  `).join("");
-}
-
-function showEquipmentDetails(id) {
-  const item = EQUIPMENT_CATALOG.find(
-    equipment => equipment.id === id
-  );
-
-  if (!item) return;
-
-  $("equipmentModalImage").src = item.image;
-  $("equipmentModalTitle").textContent = item.name;
-  $("equipmentModalDescription").textContent = item.description;
-  $("equipmentModalUse").textContent = item.use;
-
-  $("equipmentModal").classList.remove("hidden");
-}
 
 function showInventoryEquipment(id) {
   const item = data.equipment.find(
@@ -1223,16 +1116,23 @@ function showInventoryEquipment(id) {
 
   if (!item) return;
 
-  $("equipmentModalImage").src =
-    item.photo || item.image || "assets/logo.png";
+  const image = item.photo || "";
+
+  $("equipmentModalImage").classList.toggle("hidden", !image);
+
+  if (image) {
+    $("equipmentModalImage").src = image;
+  } else {
+    $("equipmentModalImage").removeAttribute("src");
+  }
 
   $("equipmentModalTitle").textContent = item.name;
 
   $("equipmentModalDescription").textContent =
-    item.description || "لا يوجد وصف إضافي.";
+    item.description || "لم تتم إضافة وصف.";
 
   $("equipmentModalUse").textContent =
-    item.use || "لم تتم إضافة معلومات الاستخدام.";
+    item.use || "لم تتم إضافة شرح الاستخدام.";
 
   $("equipmentModal").classList.remove("hidden");
 }
@@ -1254,16 +1154,13 @@ async function saveEquipment(event) {
       ? await readImage(file)
       : "";
 
-    const automaticPhoto = findEquipmentImage(name);
-
     const item = {
       id: editingEquipment || makeId(),
       name,
       quantity: Number($("equipmentQuantity").value),
       description: $("equipmentDescription").value.trim(),
       use: $("equipmentUse").value.trim(),
-      photo: uploadedPhoto || old?.photo || automaticPhoto || "",
-      image: automaticPhoto || old?.image || ""
+      photo: uploadedPhoto || old?.photo || ""
     };
 
     if (!item.name) {
@@ -1288,7 +1185,7 @@ async function saveEquipment(event) {
     resetEquipmentForm();
     renderAll();
 
-    showNotice("تم حفظ بيانات الجهاز.");
+    showNotice("تم حفظ بيانات الجهاز بنجاح.");
   } catch (error) {
     alert(error.message);
   }
@@ -1296,8 +1193,6 @@ async function saveEquipment(event) {
 
 function renderEquipment() {
   $("equipmentTable").innerHTML = data.equipment.map(item => {
-    const photo = item.photo || item.image || findEquipmentImage(item.name);
-
     return `
       <tr>
         <td>
@@ -1306,9 +1201,9 @@ function renderEquipment() {
             class="equipment-thumb"
             data-inventory-equipment="${escapeHTML(item.id)}"
           >
-            ${photo
-              ? `<img class="table-photo" src="${photo}" alt="${escapeHTML(item.name)}">`
-              : emptyImage()}
+            ${item.photo
+              ? `<img class="table-photo" src="${item.photo}" alt="${escapeHTML(item.name)}">`
+              : emptyImage("لم تضف صورة")}
           </button>
         </td>
 
@@ -1323,7 +1218,7 @@ function renderEquipment() {
         </td>
 
         <td>${money(item.quantity)}</td>
-        <td>${escapeHTML(item.description || "لا يوجد وصف")}</td>
+        <td>${escapeHTML(item.description || "لم تتم إضافة وصف")}</td>
 
         <td>
           ${canManage()
@@ -1502,7 +1397,7 @@ function renderDoctorFinanceProfiles() {
 ========================================= */
 
 function openDetails(title, content) {
-  $("detailsModalTitle")?.remove();
+  $("detailsModal")?.querySelector(".details-title")?.remove();
 
   $("detailsModalBody").innerHTML = `
     <h2 class="details-title">${escapeHTML(title)}</h2>
@@ -1958,13 +1853,6 @@ function bindEvents() {
 
   /* التعامل مع الأزرار والصور */
   document.addEventListener("click", event => {
-    const equipmentCard = event.target.closest("[data-equipment]");
-
-    if (equipmentCard) {
-      showEquipmentDetails(equipmentCard.dataset.equipment);
-      return;
-    }
-
     const inventoryEquipment = event.target.closest(
       "[data-inventory-equipment]"
     );
@@ -2030,7 +1918,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bindEvents();
 
   applyBranding();
-  renderEquipmentCatalog();
 
   $("financeDate").value = today();
   $("appointmentDate").value = today();
