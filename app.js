@@ -1453,7 +1453,9 @@ function sendAIMessage(event) {
 function bindEvents() {
   $("loginForm")?.addEventListener("submit", login);
   $("logoutButton")?.addEventListener("click", logout);
-
+$("hospitalLogo")?.addEventListener("click", () => {
+  openPhoto($("hospitalLogo").src, "مشفى الحياة");
+});
   document.querySelectorAll(".nav").forEach(button => {
     button.addEventListener("click", () => openPage(button.dataset.page));
   });
