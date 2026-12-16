@@ -2089,3 +2089,23 @@ footer {
     flex: 1 1 45%;
   }
 }
+/* تحسين وضوح الكتابة في تفاصيل المعدات */
+#equipmentModal .modal-content {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+#equipmentModal .modal-content h2,
+#equipmentModal .modal-content h3,
+#equipmentModal .modal-content p,
+#equipmentModal .modal-content li {
+  color: #ffffff !important;
+}
+
+#equipmentModal .modal-content strong {
+  color: var(--yellow) !important;
+}
+
+#equipmentModal .modal-content ul li {
+  border-bottom-color: rgba(255,255,255,.2);
+}
