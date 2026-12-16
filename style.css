@@ -2109,3 +2109,26 @@ footer {
 #equipmentModal .modal-content ul li {
   border-bottom-color: rgba(255,255,255,.2);
 }
+/* تحسين ألوان نافذة تفاصيل المعدات */
+#equipmentModal .modal-card {
+  background: #101d3a !important;
+  color: #ffffff !important;
+  border: 2px solid #f2c230;
+  border-radius: 18px;
+}
+
+#equipmentModal .modal-card h2,
+#equipmentModal .modal-card p,
+#equipmentModal .modal-card span,
+#equipmentModal .modal-card li {
+  color: #ffffff !important;
+  line-height: 1.9;
+}
+
+#equipmentModal .modal-card strong {
+  color: #f2c230 !important;
+}
+
+#equipmentModal .medical-note {
+  color: #dce5f5 !important;
+}
