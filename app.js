@@ -462,7 +462,6 @@ function canManage() {
 function canUseFinance() {
   return ["admin", "accountant"].includes(currentUser?.role);
 }
-
 function applyPermissions() {
   if (!currentUser) return;
 
@@ -471,6 +470,36 @@ function applyPermissions() {
   document.querySelectorAll(".finance-nav, .finance-only").forEach(element => {
     element.classList.toggle("hidden", role === "user");
   });
+
+  document.querySelectorAll(".nav").forEach(button => {
+    const page = button.dataset.page;
+
+    if (role === "accountant") {
+      button.classList.toggle(
+        "hidden",
+        !["home", "accounting"].includes(page)
+      );
+    }
+
+    if (role === "user" && page === "accounting") {
+      button.classList.add("hidden");
+    }
+
+    if (page === "settings") {
+      button.classList.toggle("hidden", role !== "admin");
+    }
+  });
+
+  ["doctorForm", "clinicForm", "equipmentForm"].forEach(id => {
+    $(id)?.classList.toggle("hidden", role !== "admin");
+  });
+
+  $("financeForm")?.classList.toggle("hidden", !canUseFinance());
+  $("doctorProfileForm")?.classList.toggle("hidden", role !== "admin");
+
+  $("settings")?.classList.toggle("hidden", role !== "admin");
+}
+
 
   document.querySelectorAll(".nav").forEach(button => {
     const page = button.dataset.page;
@@ -491,19 +520,38 @@ function applyPermissions() {
   $("financeForm")?.classList.toggle("hidden", !canUseFinance());
   $("doctorProfileForm")?.classList.toggle("hidden", role !== "admin");
 }
-
 function openPage(pageId) {
   if (!currentUser) return;
 
-  if (currentUser.role === "accountant" &&
-      !["home", "accounting"].includes(pageId)) return;
+  if (
+    pageId === "settings" &&
+    currentUser.role !== "admin"
+  ) {
+    return;
+  }
 
-  if (currentUser.role === "user" && pageId === "accounting") return;
+  if (
+    currentUser.role === "accountant" &&
+    !["home", "accounting"].includes(pageId)
+  ) {
+    return;
+  }
+
+  if (
+    currentUser.role === "user" &&
+    pageId === "accounting"
+  ) {
+    return;
+  }
 
   document.querySelectorAll(".page").forEach(page => {
     page.classList.toggle("hidden", page.id !== pageId);
   });
 
+  document.querySelectorAll(".nav").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+}
   document.querySelectorAll(".nav").forEach(button => {
     button.classList.toggle("active", button.dataset.page === pageId);
   });
