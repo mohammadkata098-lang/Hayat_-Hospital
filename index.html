@@ -557,7 +557,29 @@
         <div class="panel ai-panel">
           <h2>المساعد الذكي - Gemini</h2>
           <p>مساعد عام لشرح المعلومات وتنظيم العمل. لا تُدخل أسماء المرضى أو بياناتهم الطبية أو كلمات المرور هنا.</p>
+<div class="ai-quick-actions">
+  <button type="button" onclick="document.getElementById('aiPrompt').value='كيف أضيف طبيب؟'; document.getElementById('aiPrompt').focus();">
+    👨‍⚕️ إضافة طبيب
+  </button>
 
+  <button type="button" onclick="document.getElementById('aiPrompt').value='كيف أحجز موعد؟'; document.getElementById('aiPrompt').focus();">
+    📅 حجز موعد
+  </button>
+
+  <button type="button" onclick="document.getElementById('aiPrompt').value='كيف أضيف مريض؟'; document.getElementById('aiPrompt').focus();">
+    🧑‍🤝‍🧑 إضافة مريض
+  </button>
+
+  <button type="button" onclick="document.getElementById('aiPrompt').value='من يستطيع رؤية قسم المحاسبة؟'; document.getElementById('aiPrompt').focus();">
+    💰 الصلاحيات
+  </button>
+</div>
+
+<div class="ai-clear-actions">
+  <button type="button" onclick="document.getElementById('aiMessages').innerHTML='<div class=&quot;ai-message assistant&quot;>أهلاً بك في مساعد مشفى الحياة 💙 كيف يمكنني مساعدتك؟</div>';">
+    🗑️ مسح المحادثة
+  </button>
+</div>
           <div id="aiMessages" class="ai-messages">
             <div class="ai-message assistant">أهلاً بك. يمكنني مساعدتك في شرح وظائف النظام أو صياغة نصوص إدارية عامة.</div>
           </div>
