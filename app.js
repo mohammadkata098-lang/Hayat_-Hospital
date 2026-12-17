@@ -939,6 +939,7 @@ function resetPatientForm() {
   $("patientCancel").classList.add("hidden");
 }
 
+
 function deletePatient(id) {
   if (!canManage()) return;
 
@@ -954,6 +955,9 @@ function deletePatient(id) {
   renderAll();
 
   showNotice("تم حذف المريض ومواعيده.");
+}
+
+
    function saveBookingRequest(event) {
   event.preventDefault();
 
