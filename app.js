@@ -1033,7 +1033,30 @@ function renderMyBookingRequests() {
     `;
   }).join("");
 }
+function renderDoctorBookingRequests() {
+  const container = $("doctorBookingRequests");
+  if (!container) return;
 
+  const requests = (data.bookingRequests || []).filter(
+    request => request.status === "pending"
+  );
+
+  if (!requests.length) {
+    container.innerHTML = "لا توجد طلبات حجز بانتظار الموافقة.";
+    return;
+  }
+
+  container.innerHTML = requests.map(request => `
+    <div class="panel">
+      <p>اسم المريض: ${escapeHTML(request.patientName)}</p>
+      <p>الهاتف: ${escapeHTML(request.phone)}</p>
+      <p>الطبيب: ${escapeHTML(doctorName(request.doctorId))}</p>
+      <p>التاريخ: ${escapeHTML(request.date)}</p>
+      <p>الساعة: ${escapeHTML(request.time)}</p>
+      <p>سبب الزيارة: ${escapeHTML(request.reason || "غير محدد")}</p>
+    </div>
+  `).join("");
+}
 /* =========================================
    المواعيد
 ========================================= */
