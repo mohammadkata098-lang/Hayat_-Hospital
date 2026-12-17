@@ -614,6 +614,8 @@ function updateSelects() {
 
   const patientDoctor = $("patientDoctor");
   const appointmentDoctor = $("appointmentDoctor");
+   const bookingDoctor = $("bookingDoctor");
+const oldBookingDoctor = bookingDoctor.value;
   const appointmentPatient = $("appointmentPatient");
   const doctorClinic = $("doctorClinic");
 
@@ -627,6 +629,10 @@ function updateSelects() {
 
   appointmentDoctor.innerHTML =
     '<option value="">اختر الطبيب</option>' + doctorOptions;
+   bookingDoctor.innerHTML =
+  '<option value="">اختر الطبيب</option>' + doctorOptions;
+
+bookingDoctor.value = oldBookingDoctor;
 
   appointmentPatient.innerHTML =
     '<option value="">اختر المريض</option>' + patientOptions;
