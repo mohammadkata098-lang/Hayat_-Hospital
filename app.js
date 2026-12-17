@@ -1395,7 +1395,7 @@ function deleteClinic(id) {
     }
   });
 
-  saveData();
+  if (!saveData()) return;
   renderAll();
 
   showNotice("تم حذف العيادة.");
