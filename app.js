@@ -816,7 +816,7 @@ if (!canManage()) return;
     appointment => appointment.doctorId !== id
   );
 
-  saveData();
+  if (!saveData()) return;
   renderAll();
 
   showNotice("تم حذف الطبيب.");
