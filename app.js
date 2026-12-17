@@ -1627,7 +1627,7 @@ function renderFinance() {
       <td>${escapeHTML(item.date)}</td>
 
       <td>
-        ${canManage()
+       ${canUseFinance()
           ? `<button class="action delete" data-action="delete-finance" data-id="${escapeHTML(item.id)}">حذف</button>`
           : "عرض فقط"}
       </td>
