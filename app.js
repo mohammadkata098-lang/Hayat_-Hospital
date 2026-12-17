@@ -906,7 +906,7 @@ function renderPatients() {
 
       <td>
         ${canManagePatients() ?
-          ? `
+           `
             <button class="action edit" data-action="edit-patient" data-id="${escapeHTML(patient.id)}">تعديل</button>
             <button class="action delete" data-action="delete-patient" data-id="${escapeHTML(patient.id)}">حذف</button>
           `
