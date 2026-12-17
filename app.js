@@ -829,7 +829,7 @@ if (!canManage()) return;
 
 async function savePatient(event) {
   event.preventDefault();
-if (!canManage()) return;
+if (!canManagePatients()) return;
 
 
   try {
