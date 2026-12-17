@@ -1577,7 +1577,7 @@ function deleteEquipment(id) {
     equipment => equipment.id !== id
   );
 
-  saveData();
+  if (!saveData()) return;
   renderAll();
 
   showNotice("تم حذف الجهاز.");
