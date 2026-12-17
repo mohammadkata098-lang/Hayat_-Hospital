@@ -927,6 +927,7 @@ function editPatient(id) {
 
   $("patientName").value = patient.name;
   $("patientAge").value = patient.age;
+   $("patientPhone").value = patient.phone || "";
   $("patientDoctor").value = patient.doctorId;
   $("patientCondition").value = patient.condition || "";
 
