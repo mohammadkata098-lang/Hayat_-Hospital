@@ -344,7 +344,36 @@
           </div>
         </div>
       </section>
+<!-- حجز موعد للمستخدم -->
+<section id="booking" class="page hidden">
+  <div class="panel">
+    <h2>📅 احجز موعدك في مشفى الحياة</h2>
+    <p>املأ البيانات التالية، وسيصل طلبك إلى الدكتور للموافقة عليه.</p>
 
+    <form id="bookingForm" class="form-grid">
+      <input id="bookingPatientName" placeholder="اسم المريض" required>
+      <input id="bookingPhone" type="tel" placeholder="رقم الهاتف" required>
+
+      <select id="bookingDoctor" required>
+        <option value="">اختر الطبيب</option>
+      </select>
+
+      <input id="bookingDate" type="date" required>
+      <input id="bookingTime" type="time" required>
+
+      <textarea id="bookingReason" placeholder="سبب الزيارة"></textarea>
+
+      <div class="form-actions">
+        <button type="submit">إرسال طلب الموعد</button>
+      </div>
+    </form>
+
+    <h3>طلباتي وحالة الحجز</h3>
+    <div id="myBookingRequests">
+      ستظهر طلباتك وحالتها هنا.
+    </div>
+  </div>
+</section>
       <!-- العيادات -->
       <section id="clinics" class="page hidden">
         <div class="panel">
