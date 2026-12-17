@@ -967,7 +967,7 @@ function deletePatient(id) {
    function saveBookingRequest(event) {
   event.preventDefault();
 
-  if (currentUser?.role !== "user") return;
+if (!["user", "admin"].includes(currentUser?.role)) return;
 
   const request = {
     id: makeId(),
