@@ -2077,6 +2077,7 @@ function bindEvents() {
   $("doctorForm").addEventListener("submit", saveDoctor);
   $("patientForm").addEventListener("submit", savePatient);
   $("appointmentForm").addEventListener("submit", saveAppointment);
+   $("bookingForm").addEventListener("submit", saveBookingRequest);
   $("clinicForm").addEventListener("submit", saveClinic);
   $("equipmentForm").addEventListener("submit", saveEquipment);
   $("financeForm").addEventListener("submit", saveFinance);
