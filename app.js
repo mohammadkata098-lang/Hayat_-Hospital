@@ -954,6 +954,49 @@ function deletePatient(id) {
   renderAll();
 
   showNotice("تم حذف المريض ومواعيده.");
+   function saveBookingRequest(event) {
+  event.preventDefault();
+
+  if (currentUser?.role !== "user") return;
+
+  const request = {
+    id: makeId(),
+    patientName: $("bookingPatientName").value.trim(),
+    phone: $("bookingPhone").value.trim(),
+    doctorId: $("bookingDoctor").value,
+    date: $("bookingDate").value,
+    time: $("bookingTime").value,
+    reason: $("bookingReason").value.trim(),
+    status: "pending",
+    createdAt: new Date().toISOString()
+  };
+
+  if (
+    !request.patientName ||
+    !request.phone ||
+    !request.doctorId ||
+    !request.date ||
+    !request.time
+  ) {
+    alert("يرجى إكمال جميع البيانات المطلوبة.");
+    return;
+  }
+
+  if (request.date < today()) {
+    alert("لا يمكن اختيار تاريخ سابق.");
+    return;
+  }
+
+  data.bookingRequests = data.bookingRequests || [];
+  data.bookingRequests.push(request);
+
+  if (!saveData()) return;
+
+  $("bookingForm").reset();
+  renderMyBookingRequests();
+
+  showNotice("تم إرسال طلبك، بانتظار موافقة الدكتور.");
+}
 }
 
 
