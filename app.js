@@ -797,8 +797,8 @@ function resetDoctorForm() {
 }
 
 function deleteDoctor(id) {
-  if (!canManage()) return;
-
+ 
+if (!canManagePatients()) return;
   const doctor = data.doctors.find(item => item.id === id);
   if (!doctor) return;
 
