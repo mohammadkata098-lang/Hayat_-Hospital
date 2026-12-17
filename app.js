@@ -487,9 +487,27 @@ function canUseFinance() {
   return ["admin", "accountant"].includes(currentUser?.role);
 }
 
-
 function applyPermissions() {
   const role = currentUser.role;
+
+  const allowedPages = {
+    admin: [
+      "home", "doctors", "booking", "patients",
+      "appointments", "clinics", "equipment",
+      "accounting", "ai", "settings"
+    ],
+    doctor: ["home", "patients", "appointments"],
+    accountant: ["home", "accounting", "ai"],
+    user: ["home", "doctors", "booking", "clinics", "ai"]
+  };
+
+  document.querySelectorAll(".nav").forEach(button => {
+    const page = button.dataset.page;
+    button.classList.toggle(
+      "hidden",
+      !allowedPages[role]?.includes(page)
+    );
+  });
 
   document.querySelectorAll(".finance-nav,.finance-only")
     .forEach(element => {
@@ -501,43 +519,27 @@ function applyPermissions() {
       element.classList.toggle("hidden", role !== "admin");
     });
 
-  document.querySelectorAll(".nav").forEach(button => {
-    const page = button.dataset.page;
-
-    if (role === "accountant") {
-      button.classList.toggle(
-        "hidden",
-        !["home", "accounting", "ai"].includes(page)
-      );
-    }
-     
-
-    if (role === "doctor") {
-      button.classList.toggle(
-        "hidden",
-        !["home", "patients", "appointments"].includes(page)
-      );
-    }
-     if (role === "user" && page === "patients") {
-  button.classList.add("hidden");
-}
-  });
-
   const managerForms = [
     "doctorForm",
     "clinicForm",
-    "equipmentForm",
-    "financeForm"
+    "equipmentForm"
   ];
 
   managerForms.forEach(id => {
     $(id)?.classList.toggle("hidden", role !== "admin");
   });
 
-$("patientForm")?.classList.toggle("hidden", role !== "doctor");
-$("appointmentForm")?.classList.toggle("hidden", role !== "doctor");
-   
+  $("financeForm")?.classList.toggle("hidden", !canUseFinance());
+  $("patientForm")?.classList.toggle("hidden", role !== "doctor");
+  $("appointmentForm")?.classList.toggle("hidden", role !== "doctor");
+  $("bookingForm")?.classList.toggle(
+    "hidden",
+    !["admin", "user"].includes(role)
+  );
 }
+
+
+
 
 
 
