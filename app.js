@@ -1034,6 +1034,8 @@ function renderMyBookingRequests() {
     `;
   }).join("");
 }
+
+
 function renderDoctorBookingRequests() {
   const container = $("doctorBookingRequests");
   if (!container) return;
@@ -1055,9 +1057,14 @@ function renderDoctorBookingRequests() {
       <p>التاريخ: ${escapeHTML(request.date)}</p>
       <p>الساعة: ${escapeHTML(request.time)}</p>
       <p>سبب الزيارة: ${escapeHTML(request.reason || "غير محدد")}</p>
+      <button type="button" data-approve-booking="${escapeHTML(request.id)}">قبول الطلب</button>
+      <button type="button" data-reject-booking="${escapeHTML(request.id)}">رفض الطلب</button>
     </div>
   `).join("");
 }
+
+
+
 /* =========================================
    المواعيد
 ========================================= */
