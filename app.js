@@ -1002,7 +1002,36 @@ function deletePatient(id) {
 
   showNotice("تم إرسال طلبك، بانتظار موافقة الدكتور.");
 }
+function renderMyBookingRequests() {
+  const container = $("myBookingRequests");
+  if (!container) return;
 
+  const requests = (data.bookingRequests || []).filter(
+    request => request.username === currentUser.username
+  );
+
+  if (!requests.length) {
+    container.innerHTML = "ما عندك طلبات حجز حالياً.";
+    return;
+  }
+
+  container.innerHTML = requests.map(request => {
+    const statusText = {
+      pending: "بانتظار موافقة الدكتور",
+      accepted: "تم قبول الموعد",
+      rejected: "تم رفض الموعد"
+    };
+
+    return `
+      <div class="panel">
+        <p>الطبيب: ${escapeHTML(doctorName(request.doctorId))}</p>
+        <p>التاريخ: ${escapeHTML(request.date)}</p>
+        <p>الساعة: ${escapeHTML(request.time)}</p>
+        <p>الحالة: ${escapeHTML(statusText[request.status] || "غير معروفة")}</p>
+      </div>
+    `;
+  }).join("");
+}
 
 /* =========================================
    المواعيد
