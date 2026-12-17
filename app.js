@@ -566,6 +566,7 @@ function renderAll() {
   renderDoctors();
   renderPatients();
   renderAppointments();
+   renderDoctorBookingRequests();
    renderMyBookingRequests();
   renderClinics();
   renderEquipment();
