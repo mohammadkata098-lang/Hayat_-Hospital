@@ -2242,6 +2242,60 @@ $("importBackupFile").addEventListener("change", importBackup);
     if (actions[action]) {
       actions[action](id);
     }
+const approveBooking = event.target.closest("[data-approve-booking]");
+if (approveBooking) {
+  const id = approveBooking.dataset.approveBooking;
+  const request = (data.bookingRequests || []).find(item => item.id === id);
+
+  if (!request || currentUser?.role !== "doctor") return;
+
+  request.status = "approved";
+  data.patients = data.patients || [];
+  data.appointments = data.appointments || [];
+
+  let patient = data.patients.find(item =>
+    item.name === request.patientName
+  );
+
+  if (!patient) {
+    patient = {
+      id: createId(),
+      name: request.patientName,
+      phone: request.phone,
+      age: "",
+      doctorId: request.doctorId,
+      condition: request.reason || ""
+    };
+    data.patients.push(patient);
+  }
+
+  data.appointments.push({
+    id: createId(),
+    patientId: patient.id,
+    doctorId: request.doctorId,
+    date: request.date,
+    time: request.time
+  });
+
+  saveData();
+  renderAll();
+  return;
+}
+
+const rejectBooking = event.target.closest("[data-reject-booking]");
+if (rejectBooking) {
+  const id = rejectBooking.dataset.rejectBooking;
+  const request = (data.bookingRequests || []).find(item => item.id === id);
+
+  if (!request || currentUser?.role !== "doctor") return;
+
+  request.status = "rejected";
+  saveData();
+  renderAll();
+  return;
+}
+
+     
   });
 }
 
