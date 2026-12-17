@@ -974,6 +974,7 @@ if (!["user", "admin"].includes(currentUser?.role)) return;
 
   const request = {
     id: makeId(),
+     username: currentUser.username,
      source: currentUser.role === "admin" ? "admin" : "user",
     patientName: $("bookingPatientName").value.trim(),
     phone: $("bookingPhone").value.trim(),
