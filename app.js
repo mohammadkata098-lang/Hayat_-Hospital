@@ -847,6 +847,7 @@ if (!canManagePatients()) return;
       id: editingPatient || makeId(),
       name: $("patientName").value.trim(),
       age: Number($("patientAge").value),
+       phone: $("patientPhone").value.trim(),
       doctorId: $("patientDoctor").value,
       condition: $("patientCondition").value.trim(),
       photo
