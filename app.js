@@ -766,7 +766,7 @@ function renderDoctors() {
 }
 
 function editDoctor(id) {
- if (!canManagePatients()) return;
+if (!canManage()) return;
 
   const doctor = data.doctors.find(item => item.id === id);
   if (!doctor) return;
