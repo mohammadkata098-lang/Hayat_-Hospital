@@ -960,7 +960,7 @@ function deletePatient(id) {
     appointment => appointment.patientId !== id
   );
 
-  saveData();
+  if (!saveData()) return;
   renderAll();
 
   showNotice("تم حذف المريض ومواعيده.");
