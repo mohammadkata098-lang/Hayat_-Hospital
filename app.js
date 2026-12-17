@@ -1080,7 +1080,7 @@ function renderDoctorBookingRequests() {
 function saveAppointment(event) {
   event.preventDefault();
 
-  if (!canManage()) return;
+ if (!canManageAppointments()) return;
 
   const appointment = {
     id: editingAppointment || makeId(),
@@ -1135,7 +1135,7 @@ function renderAppointments() {
       <td>${escapeHTML(appointment.time)}</td>
 
       <td>
-        ${canManage()
+      ${canManageAppointments()
           ? `
             <button class="action edit" data-action="edit-appointment" data-id="${escapeHTML(appointment.id)}">تعديل</button>
             <button class="action delete" data-action="delete-appointment" data-id="${escapeHTML(appointment.id)}">إلغاء</button>
