@@ -1642,7 +1642,7 @@ function deleteFinance(id) {
 
   data.finance = data.finance.filter(item => item.id !== id);
 
-  saveData();
+  if (!saveData()) return;
   renderAll();
 
   showNotice("تم حذف الحركة المالية.");
