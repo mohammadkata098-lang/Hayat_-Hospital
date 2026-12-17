@@ -476,6 +476,13 @@ function canManage() {
   return currentUser?.role === "admin";
 }
 
+function canManagePatients() {
+  return currentUser?.role === "doctor";
+}
+
+function canManageAppointments() {
+  return currentUser?.role === "doctor";
+}
 function canUseFinance() {
   return ["admin", "accountant"].includes(currentUser?.role);
 }
