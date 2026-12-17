@@ -503,6 +503,7 @@ function applyPermissions() {
         !["home", "accounting", "ai"].includes(page)
       );
     }
+     
 
     if (role === "doctor") {
       button.classList.toggle(
@@ -510,6 +511,9 @@ function applyPermissions() {
         !["home", "patients", "appointments"].includes(page)
       );
     }
+     if (role === "user" && page === "patients") {
+  button.classList.add("hidden");
+}
   });
 
   const managerForms = [
