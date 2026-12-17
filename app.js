@@ -834,10 +834,7 @@ function deleteDoctor(id) {
 async function savePatient(event) {
   event.preventDefault();
 
-  if (
-    currentUser.role === "accountant" ||
-    currentUser.role === "user"
-  ) return;
+if (!canManagePatients()) return;
 
   try {
     const old = editingPatient
