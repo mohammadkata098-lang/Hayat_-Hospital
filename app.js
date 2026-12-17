@@ -902,6 +902,7 @@ function renderPatients() {
       </td>
 
       <td>${money(patient.age)}</td>
+      <td>${escapeHTML(patient.phone || "غير مسجل")}</td>
       <td>${escapeHTML(doctorName(patient.doctorId))}</td>
       <td>${escapeHTML(patient.condition || "غير محدد")}</td>
 
