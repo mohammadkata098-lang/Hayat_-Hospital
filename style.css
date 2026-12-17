@@ -2132,3 +2132,72 @@ footer {
 #equipmentModal .medical-note {
   color: #dce5f5 !important;
 }
+
+/* =====================================
+   AL HAYAT - PREMIUM VISUAL POLISH
+===================================== */
+
+/* تحسين البطاقات واللوحات */
+.panel,
+.stat,
+.dashboard-card,
+.dashboard-panel,
+.settings-card,
+.doctor-profile {
+  transition: box-shadow .25s ease, border-color .25s ease,
+              transform .25s ease;
+}
+
+/* حركة ناعمة عند المرور */
+.panel:hover,
+.dashboard-panel:hover,
+.settings-card:hover,
+.doctor-profile:hover {
+  box-shadow: 0 12px 30px rgba(16,29,58,.14);
+  border-color: rgba(213,168,23,.55);
+}
+
+/* تحسين زوايا البطاقات */
+.stat,
+.dashboard-card,
+.dashboard-panel,
+.panel {
+  border-radius: 17px;
+}
+
+/* تحسين العناوين */
+.panel h2,
+.dashboard-panel-heading h3 {
+  letter-spacing: .2px;
+}
+
+/* تحسين حقول الإدخال */
+input,
+select,
+textarea {
+  border-radius: 11px;
+  transition: border-color .2s ease, box-shadow .2s ease,
+              background .2s ease;
+}
+
+/* تحسين الأزرار */
+button {
+  border-radius: 11px;
+  transition: all .22s ease;
+}
+
+/* تحسين الجداول */
+.table-wrap {
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(16,29,58,.05);
+}
+
+/* احترام إعدادات تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
