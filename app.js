@@ -829,8 +829,8 @@ if (!canManagePatients()) return;
 
 async function savePatient(event) {
   event.preventDefault();
+if (!canManage()) return;
 
-if (!canManagePatients()) return;
 
   try {
     const old = editingPatient
