@@ -2255,7 +2255,26 @@ if (approveBooking) {
 }
 
 
+const rejectBooking = event.target.closest("[data-reject-booking]");
 
+if (rejectBooking) {
+  if (currentUser?.role !== "doctor") return;
+
+  const id = rejectBooking.dataset.rejectBooking;
+  const request = (data.bookingRequests || []).find(
+    item => item.id === id
+  );
+
+  if (!request || request.status !== "pending") return;
+
+  request.status = "rejected";
+
+  if (!saveData()) return;
+
+  renderAll();
+  showNotice("تم رفض طلب الموعد.");
+  return;
+}
 
      
      
