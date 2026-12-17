@@ -2254,26 +2254,10 @@ if (approveBooking) {
   return;
 }
 
-const rejectBooking = event.target.closest("[data-reject-booking]");
 
-if (rejectBooking) {
-  if (currentUser?.role !== "doctor") return;
 
-  const id = rejectBooking.dataset.rejectBooking;
-  const request = (data.bookingRequests || []).find(
-    item => item.id === id
-  );
 
-  if (!request || request.status !== "pending") return;
-
-  request.status = "rejected";
-
-  if (!saveData()) return;
-
-  renderAll();
-  showNotice("تم رفض طلب الموعد.");
-  return;
-}
+     
      
     const actionButton = event.target.closest("[data-action]");
 
@@ -2305,24 +2289,6 @@ if (rejectBooking) {
       actions[action](id);
     }
 
-
-
-     
-
-const rejectBooking = event.target.closest("[data-reject-booking]");
-if (rejectBooking) {
-  const id = rejectBooking.dataset.rejectBooking;
-  const request = (data.bookingRequests || []).find(item => item.id === id);
-
-  if (!request || currentUser?.role !== "doctor") return;
-
-  request.status = "rejected";
-  saveData();
-  renderAll();
-  return;
-}
-
-     
   });
 }
 
