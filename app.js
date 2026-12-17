@@ -663,7 +663,7 @@ bookingDoctor.value = oldBookingDoctor;
 async function saveDoctor(event) {
   event.preventDefault();
 
-  if (!canManagePatients()) return;
+  if (!canManage()) return;
 
   try {
     const old = editingDoctor
