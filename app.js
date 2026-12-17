@@ -1591,7 +1591,7 @@ function deleteEquipment(id) {
 function saveFinance(event) {
   event.preventDefault();
 
-  if (!canManage()) return;
+  if (!canUseFinance()) return;
 
   const item = {
     id: makeId(),
