@@ -965,6 +965,7 @@ function deletePatient(id) {
 
   const request = {
     id: makeId(),
+     username: currentUser.username,
     patientName: $("bookingPatientName").value.trim(),
     phone: $("bookingPhone").value.trim(),
     doctorId: $("bookingDoctor").value,
