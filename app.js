@@ -2260,7 +2260,8 @@ if (approveBooking) {
      
      
     const actionButton = event.target.closest("[data-action]");
-
+     
+if (!actionButton) return;
     
 
     const id = actionButton.dataset.id;
