@@ -537,7 +537,29 @@ function applyPermissions() {
 /* =========================================
    تحديث وعرض جميع الأقسام
 ========================================= */
+function openPage(pageId) {
+  if (!currentUser) return;
 
+  const role = currentUser.role;
+
+  if (role === "doctor" &&
+      !["home", "patients", "appointments"].includes(pageId)) return;
+
+  if (role === "accountant" &&
+      !["home", "accounting", "ai"].includes(pageId)) return;
+
+  if (role === "user" && pageId === "accounting") return;
+
+  if (role !== "admin" && pageId === "settings") return;
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("hidden", page.id !== pageId);
+  });
+
+  document.querySelectorAll(".nav").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+}
 function renderAll() {
   updateSelects();
 
