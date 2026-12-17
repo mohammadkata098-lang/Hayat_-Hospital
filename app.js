@@ -1062,6 +1062,7 @@ function renderDoctorBookingRequests() {
       ${request.source === "admin" ? `
   <p style="color:#d4a017;font-weight:bold;">⭐ هذا المريض من طرف المدير</p>
 ` : ""}
+      <p>اسم المريض: ${escapeHTML(request.patientName)}</p>
       <p>الهاتف: ${escapeHTML(request.phone)}</p>
       <p>الطبيب: ${escapeHTML(doctorName(request.doctorId))}</p>
       <p>التاريخ: ${escapeHTML(request.date)}</p>
