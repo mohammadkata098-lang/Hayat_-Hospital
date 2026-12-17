@@ -546,20 +546,25 @@ function applyPermissions() {
 /* =========================================
    تحديث وعرض جميع الأقسام
 ========================================= */
+
+
 function openPage(pageId) {
   if (!currentUser) return;
 
   const role = currentUser.role;
 
-  if (role === "doctor" &&
-      !["home", "patients", "appointments"].includes(pageId)) return;
+  const allowedPages = {
+    admin: [
+      "home", "doctors", "booking", "patients",
+      "appointments", "clinics", "equipment",
+      "accounting", "ai", "settings"
+    ],
+    doctor: ["home", "patients", "appointments"],
+    accountant: ["home", "accounting", "ai"],
+    user: ["home", "doctors", "booking", "clinics", "ai"]
+  };
 
-  if (role === "accountant" &&
-      !["home", "accounting", "ai"].includes(pageId)) return;
-
-  if (role === "user" && pageId === "accounting") return;
-
-  if (role !== "admin" && pageId === "settings") return;
+  if (!allowedPages[role]?.includes(pageId)) return;
 
   document.querySelectorAll(".page").forEach(page => {
     page.classList.toggle("hidden", page.id !== pageId);
@@ -569,6 +574,11 @@ function openPage(pageId) {
     button.classList.toggle("active", button.dataset.page === pageId);
   });
 }
+
+
+
+
+
 function renderAll() {
   updateSelects();
 
