@@ -1127,7 +1127,19 @@ function saveAppointment(event) {
 function renderAppointments() {
   $("appointmentsTable").innerHTML = data.appointments.map(appointment => `
     <tr>
-      <td>${escapeHTML(patientName(appointment.patientId))}</td>
+     <td>
+  <button
+    type="button"
+    class="name-link"
+    data-details="patient"
+    data-id="${escapeHTML(appointment.patientId)}"
+  >
+    ${escapeHTML(patientName(appointment.patientId))}
+  </button>
+</td>
+<td>${escapeHTML(
+  data.patients.find(p => p.id === appointment.patientId)?.phone || "غير مسجل"
+)}</td>
       <td>${escapeHTML(doctorName(appointment.doctorId))}</td>
       <td>${escapeHTML(appointment.date)}</td>
       <td>${escapeHTML(appointment.time)}</td>
