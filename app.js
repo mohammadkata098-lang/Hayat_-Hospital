@@ -1174,6 +1174,10 @@ function editAppointment(id) {
   editingAppointment = id;
 
   $("appointmentPatient").value = appointment.patientId;
+   const patient = data.patients.find(
+  p => p.id === appointment.patientId
+);
+$("appointmentPhone").value = patient?.phone || "";
   $("appointmentDoctor").value = appointment.doctorId;
   $("appointmentDate").value = appointment.date;
   $("appointmentTime").value = appointment.time;
