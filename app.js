@@ -971,7 +971,7 @@ if (!["user", "admin"].includes(currentUser?.role)) return;
 
   const request = {
     id: makeId(),
-     username: currentUser.username,
+     source: currentUser.role === "admin" ? "admin" : "user",
     patientName: $("bookingPatientName").value.trim(),
     phone: $("bookingPhone").value.trim(),
     doctorId: $("bookingDoctor").value,
@@ -1055,7 +1055,9 @@ function renderDoctorBookingRequests() {
 
   container.innerHTML = requests.map(request => `
     <div class="panel">
-      <p>اسم المريض: ${escapeHTML(request.patientName)}</p>
+      ${request.source === "admin" ? `
+  <p style="color:#d4a017;font-weight:bold;">⭐ هذا المريض من طرف المدير</p>
+` : ""}
       <p>الهاتف: ${escapeHTML(request.phone)}</p>
       <p>الطبيب: ${escapeHTML(doctorName(request.doctorId))}</p>
       <p>التاريخ: ${escapeHTML(request.date)}</p>
