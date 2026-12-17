@@ -534,13 +534,9 @@ function applyPermissions() {
     $(id)?.classList.toggle("hidden", role !== "admin");
   });
 
-  if (["user", "accountant"].includes(role)) {
-    $("patientForm")?.classList.add("hidden");
-    $("appointmentForm")?.classList.add("hidden");
-  } else {
-    $("patientForm")?.classList.remove("hidden");
-    $("appointmentForm")?.classList.remove("hidden");
-  }
+$("patientForm")?.classList.toggle("hidden", role !== "doctor");
+$("appointmentForm")?.classList.toggle("hidden", role !== "doctor");
+   
 }
 
 
@@ -1147,7 +1143,7 @@ function renderAppointments() {
 }
 
 function editAppointment(id) {
-  if (!canManage()) return;
+ if (!canManageAppointments()) return;
 
   const appointment = data.appointments.find(
     item => item.id === id
@@ -1181,7 +1177,7 @@ function resetAppointmentForm() {
 }
 
 function deleteAppointment(id) {
-  if (!canManage()) return;
+ if (!canManageAppointments()) return;
 
   if (!confirm("هل تريد إلغاء هذا الموعد؟")) return;
 
