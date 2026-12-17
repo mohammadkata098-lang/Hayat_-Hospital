@@ -1636,7 +1636,7 @@ function renderFinance() {
 }
 
 function deleteFinance(id) {
-  if (!canManage()) return;
+  if (!canUseFinance()) return;
 
   if (!confirm("هل تريد حذف هذه الحركة المالية؟")) return;
 
