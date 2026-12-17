@@ -1097,7 +1097,13 @@ function saveAppointment(event) {
     alert("يرجى إكمال بيانات الموعد.");
     return;
   }
+const patient = data.patients.find(
+  p => p.id === appointment.patientId
+);
 
+if (patient) {
+  patient.phone = $("appointmentPhone").value.trim();
+}
   if (editingAppointment) {
     const index = data.appointments.findIndex(
       item => item.id === editingAppointment
@@ -2157,6 +2163,13 @@ function bindEvents() {
   $("doctorForm").addEventListener("submit", saveDoctor);
   $("patientForm").addEventListener("submit", savePatient);
   $("appointmentForm").addEventListener("submit", saveAppointment);
+   $("appointmentPatient").addEventListener("change", () => {
+  const patient = data.patients.find(
+    p => p.id === $("appointmentPatient").value
+  );
+
+  $("appointmentPhone").value = patient?.phone || "";
+});
    $("bookingForm").addEventListener("submit", saveBookingRequest);
   $("clinicForm").addEventListener("submit", saveClinic);
   $("equipmentForm").addEventListener("submit", saveEquipment);
