@@ -1214,7 +1214,7 @@ function deleteAppointment(id) {
     item => item.id !== id
   );
 
-  saveData();
+  if (!saveData()) return;
   renderAll();
 
   showNotice("تم إلغاء الموعد.");
