@@ -950,7 +950,7 @@ function resetPatientForm() {
 
 
 function deletePatient(id) {
-  if (!canManage()) return;
+ if (!canManagePatients()) return;
 
   if (!confirm("هل تريد حذف هذا المريض ومواعيده؟")) return;
 
