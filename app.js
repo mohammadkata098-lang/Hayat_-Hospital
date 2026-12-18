@@ -31,6 +31,13 @@ function getSystemSettings() {
   } catch {
     return { ...DEFAULT_SYSTEM_SETTINGS };
   }
+   function confirmSystemAction(message) {
+  const settings = getSystemSettings();
+
+  if (!settings.confirmActions) return true;
+
+  return confirm(message);
+}
 }
 
 function applySystemSettings() {
