@@ -399,7 +399,7 @@ function importBackup(event) {
         throw new Error("ملف النسخة الاحتياطية غير صالح.");
       }
 
-      if (!confirm("سيتم استبدال بيانات هذا الجهاز بالنسخة الاحتياطية. هل تريد المتابعة؟")) {
+      if (!confirmSystemAction("سيتم استبدال بيانات هذا الجهاز بالنسخة الاحتياطية. هل تريد المتابعة؟")) {
         return;
       }
 
@@ -952,7 +952,7 @@ if (!canManage()) return;
   const doctor = data.doctors.find(item => item.id === id);
   if (!doctor) return;
 
-  if (!confirm(`هل تريد حذف الطبيب ${doctor.name}؟`)) return;
+  if (!confirmSystemAction(`هل تريد حذف الطبيب ${doctor.name}؟`)) return;
 
   data.doctors = data.doctors.filter(item => item.id !== id);
 
@@ -1102,7 +1102,7 @@ function resetPatientForm() {
 function deletePatient(id) {
  if (!canManagePatients()) return;
 
-  if (!confirm("هل تريد حذف هذا المريض ومواعيده؟")) return;
+  if (!confirmSystemAction("هل تريد حذف هذا المريض ومواعيده؟")) return;
 
   data.patients = data.patients.filter(item => item.id !== id);
 
@@ -1358,7 +1358,7 @@ function resetAppointmentForm() {
 function deleteAppointment(id) {
  if (!canManageAppointments()) return;
 
-  if (!confirm("هل تريد إلغاء هذا الموعد؟")) return;
+  if (!confirmSystemAction("هل تريد إلغاء هذا الموعد؟")) return;
 
   data.appointments = data.appointments.filter(
     item => item.id !== id
@@ -1522,7 +1522,7 @@ function deleteClinic(id) {
   const clinic = data.clinics.find(item => item.id === id);
   if (!clinic) return;
 
-  if (!confirm(`هل تريد حذف عيادة ${clinic.name}؟`)) return;
+  if (!confirmSystemAction(`هل تريد حذف عيادة ${clinic.name}؟`)) return;
 
   data.clinics = data.clinics.filter(item => item.id !== id);
 
@@ -1709,7 +1709,7 @@ function deleteEquipment(id) {
 
   if (!item) return;
 
-  if (!confirm(`هل تريد حذف الجهاز ${item.name}؟`)) return;
+  if (!confirmSystemAction(`هل تريد حذف الجهاز ${item.name}؟`)) return;
 
   data.equipment = data.equipment.filter(
     equipment => equipment.id !== id
@@ -1776,7 +1776,7 @@ function renderFinance() {
 function deleteFinance(id) {
   if (!canUseFinance()) return;
 
-  if (!confirm("هل تريد حذف هذه الحركة المالية؟")) return;
+  if (!confirmSystemAction("هل تريد حذف هذه الحركة المالية؟")) return;
 
   data.finance = data.finance.filter(item => item.id !== id);
 
@@ -2245,7 +2245,7 @@ function saveBrandingSettings() {
 function resetBrandingSettings() {
   if (!canManage()) return;
 
-  if (!confirm("هل تريد استعادة الشعار والخلفيات الافتراضية؟")) {
+  if (!confirmSystemAction("هل تريد استعادة الشعار والخلفيات الافتراضية؟")) {
     return;
   }
 
