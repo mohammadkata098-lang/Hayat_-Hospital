@@ -8,6 +8,97 @@
 const STORAGE_KEY = "alhayat_hospital_data_v1";
 const SESSION_KEY = "alhayat_hospital_session";
 const BRANDING_KEY = "alhayat_hospital_branding_v1";
+const SYSTEM_SETTINGS_KEY = "alhayat_hospital_system_settings_v1";
+
+const DEFAULT_SYSTEM_SETTINGS = {
+  theme: "navy-yellow",
+  cardShape: "rounded",
+  fontSize: "normal",
+  darkMode: false,
+  compactTables: false,
+  animations: true,
+  confirmActions: true
+};
+
+function getSystemSettings() {
+  try {
+    return {
+      ...DEFAULT_SYSTEM_SETTINGS,
+      ...JSON.parse(
+        localStorage.getItem(SYSTEM_SETTINGS_KEY) || "{}"
+      )
+    };
+  } catch {
+    return { ...DEFAULT_SYSTEM_SETTINGS };
+  }
+}
+
+function applySystemSettings() {
+  const settings = getSystemSettings();
+  const root = document.documentElement;
+
+  root.dataset.theme = settings.theme;
+  root.dataset.cardShape = settings.cardShape;
+  root.dataset.fontSize = settings.fontSize;
+
+  root.classList.toggle("dark-mode", settings.darkMode);
+  root.classList.toggle("compact-tables", settings.compactTables);
+  root.classList.toggle("no-animations", !settings.animations);
+
+  const theme = $("systemTheme");
+  const shape = $("systemCardShape");
+  const font = $("systemFontSize");
+
+  if (theme) theme.value = settings.theme;
+  if (shape) shape.value = settings.cardShape;
+  if (font) font.value = settings.fontSize;
+
+  const options = {
+    settingDarkMode: settings.darkMode,
+    settingCompactTables: settings.compactTables,
+    settingAnimations: settings.animations,
+    settingConfirmActions: settings.confirmActions
+  };
+
+  Object.entries(options).forEach(([id, value]) => {
+    const element = $(id);
+    if (element) element.checked = value;
+  });
+}
+
+function saveSystemSettings() {
+  if (!canManage()) return;
+
+  const settings = {
+    theme: $("systemTheme").value,
+    cardShape: $("systemCardShape").value,
+    fontSize: $("systemFontSize").value,
+    darkMode: $("settingDarkMode").checked,
+    compactTables: $("settingCompactTables").checked,
+    animations: $("settingAnimations").checked,
+    confirmActions: $("settingConfirmActions").checked
+  };
+
+  localStorage.setItem(
+    SYSTEM_SETTINGS_KEY,
+    JSON.stringify(settings)
+  );
+
+  applySystemSettings();
+  showNotice("تم حفظ إعدادات النظام بنجاح.");
+}
+
+function resetSystemSettings() {
+  if (!canManage()) return;
+
+  localStorage.setItem(
+    SYSTEM_SETTINGS_KEY,
+    JSON.stringify(DEFAULT_SYSTEM_SETTINGS)
+  );
+
+  applySystemSettings();
+  showNotice("تمت استعادة إعدادات النظام الافتراضية.");
+}
 /* =========================================
    الاتصال بفايربيس - مشفى الحياة
 ========================================= */
