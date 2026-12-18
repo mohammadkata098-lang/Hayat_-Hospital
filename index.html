@@ -573,6 +573,70 @@
 
           <p class="section-intro">الصور التي تختارها هنا تُحفظ على هذا الجهاز فقط، ولا تنتقل تلقائياً إلى الأجهزة الأخرى.</p>
         </div>
+        <!-- التحكم المتقدم بالنظام -->
+<div class="panel system-settings-panel admin-only">
+  <h2>⚙️ التحكم المتقدم بالنظام</h2>
+  <p class="section-intro">يتحكم المدير بهذه الخيارات لتُطبق على جميع المستخدمين.</p>
+
+  <div class="settings-grid">
+
+    <article class="settings-card">
+      <h3>🎨 مظهر النظام</h3>
+      <label for="systemTheme">اختر المظهر</label>
+      <select id="systemTheme">
+        <option value="navy-yellow">الكحلي والأصفر</option>
+        <option value="white-blue">الأبيض والأزرق</option>
+        <option value="dark-luxury">الداكن الفاخر</option>
+        <option value="medical-gray">الرمادي الطبي</option>
+      </select>
+    </article>
+
+    <article class="settings-card">
+      <h3>🖼️ شكل البطاقات</h3>
+      <label for="systemCardShape">اختر الشكل</label>
+      <select id="systemCardShape">
+        <option value="rounded">مستديرة</option>
+        <option value="square">مربعة</option>
+      </select>
+    </article>
+
+    <article class="settings-card">
+      <h3>🔤 حجم الخط</h3>
+      <label for="systemFontSize">اختر الحجم</label>
+      <select id="systemFontSize">
+        <option value="small">صغير</option>
+        <option value="normal" selected>متوسط</option>
+        <option value="large">كبير</option>
+      </select>
+    </article>
+
+    <article class="settings-card">
+      <h3>🌙 الوضع الليلي</h3>
+      <label><input type="checkbox" id="settingDarkMode"> تفعيل الوضع الليلي</label>
+    </article>
+
+    <article class="settings-card">
+      <h3>📋 عرض الجداول</h3>
+      <label><input type="checkbox" id="settingCompactTables"> تفعيل العرض المضغوط</label>
+    </article>
+
+    <article class="settings-card">
+      <h3>✨ المؤثرات والحركة</h3>
+      <label><input type="checkbox" id="settingAnimations" checked> تفعيل المؤثرات</label>
+    </article>
+
+    <article class="settings-card">
+      <h3>🛡️ تأكيد العمليات</h3>
+      <label><input type="checkbox" id="settingConfirmActions" checked> تفعيل التأكيد</label>
+    </article>
+
+  </div>
+
+  <div class="form-actions">
+    <button type="button" id="saveSystemSettings">💾 حفظ إعدادات النظام</button>
+    <button type="button" class="btn-muted" id="resetSystemSettings">استعادة الافتراضي</button>
+  </div>
+</div>
       </section>
       
 <input
