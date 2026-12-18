@@ -527,10 +527,13 @@ function showApplication() {
 
   $("currentRole").textContent = currentUser.title;
 
+  applySystemSettings();
   applyPermissions();
   renderAll();
   openPage("home");
 }
+
+
 
 function logout() {
   sessionStorage.removeItem(SESSION_KEY);
