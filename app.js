@@ -2313,7 +2313,17 @@ function bindEvents() {
     "click",
     saveBrandingSettings
   );
+$("saveSystemSettings").addEventListener(
+  "click",
+  saveSystemSettings
+);
 
+$("resetSystemSettings").addEventListener(
+  "click",
+  resetSystemSettings
+);
+
+   
   $("resetBrandingButton").addEventListener(
     "click",
     resetBrandingSettings
