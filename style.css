@@ -2201,3 +2201,107 @@ button {
     animation-duration: .01ms !important;
   }
 }
+
+/* =====================================
+   لمسات فخامة إضافية - مشفى الحياة
+===================================== */
+
+/* البطاقات */
+.panel,
+.stat,
+.equipment-card,
+.doctor-profile {
+  border-radius: 17px;
+  box-shadow: 0 8px 25px rgba(16, 29, 58, 0.10);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.panel:hover,
+.stat:hover,
+.equipment-card:hover,
+.doctor-profile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 30px rgba(16, 29, 58, 0.16);
+}
+
+/* القائمة الجانبية */
+.nav {
+  transition: all .25s ease;
+  border-right: 3px solid transparent;
+}
+
+.nav.active {
+  border-right-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+}
+
+/* الأزرار */
+button {
+  transition: all .22s ease;
+  letter-spacing: .1px;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+/* الجداول */
+.table-wrap {
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(16, 29, 58, .06);
+}
+
+tbody tr {
+  transition: background .2s ease;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8f9fc;
+}
+
+tbody tr:hover {
+  background: #fff8df;
+}
+
+/* النوافذ المنبثقة */
+.modal-content {
+  border: 1px solid rgba(242, 194, 48, .45);
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .32);
+}
+
+/* الصور */
+.table-photo,
+.doctor-profile-photo,
+.specialty-preview img {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.table-photo:hover,
+.doctor-profile-photo:hover,
+.specialty-preview img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 5px 15px rgba(16, 29, 58, .18);
+}
+
+/* تحسين المسافات والعناوين */
+.panel h2,
+.dashboard-section-heading h2 {
+  letter-spacing: .2px;
+}
+
+/* تحسين التركيز على الحقول */
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(242, 194, 48, .20);
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
