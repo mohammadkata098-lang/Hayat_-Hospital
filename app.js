@@ -176,7 +176,8 @@ const firebaseReady = firebaseAuth
     console.error("خطأ الاتصال بفايربيس:", error);
     throw error;
   });
-const ACCOUNTS = {
+
+const DEFAULT_ACCOUNTS = {
   admin: {
     username: "admin",
     password: "admin123",
@@ -195,13 +196,36 @@ const ACCOUNTS = {
     role: "user",
     title: "مستخدم"
   },
-   doctor: {
-  username: "doctor",
-  password: "doctor123",
-  role: "doctor",
-  title: "الدكتور"
-},
+  doctor: {
+    username: "doctor",
+    password: "doctor123",
+    role: "doctor",
+    title: "الدكتور"
+  }
 };
+
+const ACCOUNTS_KEY = "alhayat_hospital_accounts_v1";
+
+function getAccounts() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(ACCOUNTS_KEY) || "{}"
+    );
+
+    return Object.fromEntries(
+      Object.entries(DEFAULT_ACCOUNTS).map(([role, account]) => [
+        role,
+        { ...account, ...(saved[role] || {}), role, title: account.title }
+      ])
+    );
+  } catch {
+    return structuredClone(DEFAULT_ACCOUNTS);
+  }
+}
+
+let ACCOUNTS = getAccounts();
+
+
 
 /* صور العيادات - صور تشريحية طبية */
 const SPECIALTY_IMAGES = {
