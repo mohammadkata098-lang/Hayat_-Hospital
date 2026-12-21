@@ -573,6 +573,34 @@
 
           <p class="section-intro">الصور التي تختارها هنا تُحفظ على هذا الجهاز فقط، ولا تنتقل تلقائياً إلى الأجهزة الأخرى.</p>
         </div>
+<!-- إدارة حسابات الدخول -->
+<div class="panel admin-only">
+  <h2>🔐 إدارة حسابات الدخول</h2>
+  <p class="section-intro">
+    يستطيع المدير تعديل أسماء المستخدمين وكلمات المرور للحسابات.
+  </p>
+
+  <label for="accountRole">اختر الحساب</label>
+  <select id="accountRole">
+    <option value="admin">المدير</option>
+    <option value="doctor">الطبيب</option>
+    <option value="accountant">المحاسب</option>
+    <option value="user">المستخدم</option>
+  </select>
+
+  <label for="newAccountUsername">اسم المستخدم الجديد</label>
+  <input id="newAccountUsername" type="text"
+         placeholder="أدخل اسم المستخدم">
+
+  <label for="newAccountPassword">كلمة المرور الجديدة</label>
+  <input id="newAccountPassword" type="password"
+         placeholder="أدخل كلمة المرور">
+
+  <button type="button" id="saveAccountCredentials">
+    💾 حفظ بيانات الدخول
+  </button>
+</div>
+        
         <!-- التحكم المتقدم بالنظام -->
 <div class="panel system-settings-panel admin-only">
   <h2>⚙️ التحكم المتقدم بالنظام</h2>
