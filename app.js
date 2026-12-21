@@ -553,7 +553,43 @@ function emptyImage(text = "لا توجد صورة") {
 /* =========================================
    تسجيل الدخول والصلاحيات
 ========================================= */
+function loadAccountCredentials() {
+  const role = $("accountRole").value;
+  const account = ACCOUNTS[role];
 
+  if (!account) return;
+
+  $("newAccountUsername").value = account.username;
+  $("newAccountPassword").value = account.password;
+}
+
+function saveAccountCredentials() {
+  if (!canManage()) return;
+
+  const role = $("accountRole").value;
+  const username = $("newAccountUsername").value.trim();
+  const password = $("newAccountPassword").value;
+
+  if (!username || !password) {
+    showNotice("يرجى إدخال اسم المستخدم وكلمة المرور.");
+    return;
+  }
+
+  if (username.length < 3 || password.length < 6) {
+    showNotice("اسم المستخدم 3 أحرف على الأقل وكلمة المرور 6 أحرف على الأقل.");
+    return;
+  }
+
+  ACCOUNTS[role].username = username;
+  ACCOUNTS[role].password = password;
+
+  localStorage.setItem(
+    ACCOUNTS_KEY,
+    JSON.stringify(ACCOUNTS)
+  );
+
+  showNotice("تم تحديث بيانات الحساب بنجاح.");
+}
 function login(event) {
   event.preventDefault();
 
