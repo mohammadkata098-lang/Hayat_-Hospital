@@ -580,6 +580,17 @@ function saveAccountCredentials() {
     return;
   }
 
+  const duplicate = Object.entries(ACCOUNTS).some(
+    ([key, account]) =>
+      key !== role &&
+      account.username.toLowerCase() === username.toLowerCase()
+  );
+
+  if (duplicate) {
+    showNotice("اسم المستخدم مستخدم في حساب آخر.");
+    return;
+  }
+
   ACCOUNTS[role].username = username;
   ACCOUNTS[role].password = password;
 
@@ -588,42 +599,18 @@ function saveAccountCredentials() {
     JSON.stringify(ACCOUNTS)
   );
 
-  showNotice("تم تحديث بيانات الحساب بنجاح.");
-}
-function login(event) {
-  event.preventDefault();
+  if (currentUser.role === role) {
+    currentUser.username = username;
 
-  const username = $("loginUsername").value.trim();
-  const password = $("loginPassword").value;
-  const role = $("loginRole").value;
-
-  const account = ACCOUNTS[role];
-
-  if (
-    !account ||
-    account.username !== username ||
-    account.password !== password
-  ) {
-    $("loginError").textContent =
-      "اسم المستخدم أو كلمة المرور غير صحيحة";
-    return;
+    sessionStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify(currentUser)
+    );
   }
 
-  currentUser = {
-    username: account.username,
-    role: account.role,
-    title: account.title
-  };
-
-  sessionStorage.setItem(
-    SESSION_KEY,
-    JSON.stringify(currentUser)
-  );
-
-  $("loginError").textContent = "";
-
-  showApplication();
+  showNotice("تم تحديث بيانات الحساب بنجاح.");
 }
+
 
 function showApplication() {
   $("loginScreen").classList.add("hidden");
