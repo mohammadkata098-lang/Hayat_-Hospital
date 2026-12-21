@@ -612,6 +612,42 @@ function saveAccountCredentials() {
 }
 
 
+function login(event) {
+  event.preventDefault();
+
+  const username = $("loginUsername").value.trim();
+  const password = $("loginPassword").value;
+  const role = $("loginRole").value;
+
+  const account = ACCOUNTS[role];
+
+  if (
+    !account ||
+    account.username !== username ||
+    account.password !== password
+  ) {
+    $("loginError").textContent =
+      "اسم المستخدم أو كلمة المرور غير صحيحة";
+    return;
+  }
+
+  currentUser = {
+    username: account.username,
+    role: account.role,
+    title: account.title
+  };
+
+  sessionStorage.setItem(
+    SESSION_KEY,
+    JSON.stringify(currentUser)
+  );
+
+  $("loginError").textContent = "";
+
+  showApplication();
+}
+
+
 function showApplication() {
   $("loginScreen").classList.add("hidden");
   $("appShell").classList.remove("hidden");
