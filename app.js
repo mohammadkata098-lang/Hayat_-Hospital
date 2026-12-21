@@ -2447,6 +2447,19 @@ $("importBackupFile").addEventListener("change", importBackup);
    
   bindModalEvents();
 
+  $("accountRole").addEventListener(
+    "change",
+    loadAccountCredentials
+  );
+
+  $("saveAccountCredentials").addEventListener(
+    "click",
+    saveAccountCredentials
+  );
+
+  loadAccountCredentials();
+
+   
   /* التعامل مع الأزرار والصور */
   document.addEventListener("click", event => {
     const inventoryEquipment = event.target.closest(
