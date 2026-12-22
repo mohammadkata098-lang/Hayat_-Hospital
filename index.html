@@ -681,53 +681,130 @@
 <button type="button" id="importBackupButton">
   📤 استيراد نسخة احتياطية
 </button>
-      <!-- المساعد الذكي -->
-      <section id="ai" class="page hidden">
-        <div class="panel ai-panel">
-          <h2>المساعد الذكي - Gemini</h2>
-          <p>مساعد عام لشرح المعلومات وتنظيم العمل. لا تُدخل أسماء المرضى أو بياناتهم الطبية أو كلمات المرور هنا.</p>
-<div class="ai-quick-actions">
-  <button type="button" onclick="document.getElementById('aiPrompt').value='كيف أضيف طبيب؟'; document.getElementById('aiPrompt').focus();">
-    👨‍⚕️ إضافة طبيب
-  </button>
 
-  <button type="button" onclick="document.getElementById('aiPrompt').value='كيف أحجز موعد؟'; document.getElementById('aiPrompt').focus();">
-    📅 حجز موعد
-  </button>
+<!-- المساعد الذكي -->
+<section id="ai" class="page hidden">
+  <div class="panel ai-panel">
 
-  <button type="button" onclick="document.getElementById('aiPrompt').value='كيف أضيف مريض؟'; document.getElementById('aiPrompt').focus();">
-    🧑‍🤝‍🧑 إضافة مريض
-  </button>
+    <div class="ai-header">
+      <div class="ai-header-icon">✦</div>
+      <div>
+        <h2>مساعد مشفى الحياة الذكي</h2>
+        <p>مساعدك العام للمعرفة والشرح وتنظيم العمل والإبداع.</p>
+      </div>
+    </div>
 
-  <button type="button" onclick="document.getElementById('aiPrompt').value='من يستطيع رؤية قسم المحاسبة؟'; document.getElementById('aiPrompt').focus();">
-    💰 الصلاحيات
-  </button>
-</div>
+    <div class="ai-welcome">
+      <h2>أهلاً بك! كيف يمكنني مساعدتك اليوم؟</h2>
+      <p>
+        اسأل عن أي موضوع، وسأساعدك في فهمه وشرحه
+        وتنظيم أفكارك، مع صور توضيحية عند الحاجة.
+      </p>
+    </div>
 
-<div class="ai-clear-actions">
-  <button type="button" onclick="document.getElementById('aiMessages').innerHTML='<div class=&quot;ai-message assistant&quot;>أهلاً بك في مساعد مشفى الحياة 💙 كيف يمكنني مساعدتك؟</div>';">
-    🗑️ مسح المحادثة
-  </button>
-</div>
-          <div id="aiMessages" class="ai-messages">
-            <div class="ai-message assistant">أهلاً بك. يمكنني مساعدتك في شرح وظائف النظام أو صياغة نصوص إدارية عامة.</div>
-          </div>
+    <h3 class="ai-section-title">اكتشف مجالات المساعدة</h3>
 
-          <form id="aiForm" class="ai-form">
-            <textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="اكتب سؤالك العام هنا..." required></textarea>
-            <button type="submit" id="aiSend">إرسال</button>
-          </form>
+    <div class="ai-topic-grid">
 
-          <p id="aiStatus" class="ai-status">يتطلب تشغيل المساعد إعداد خادم آمن وربط مفتاح Gemini كمتغير سري.</p>
-        </div>
-      </section>
+      <button type="button" class="ai-topic" data-prompt="اشرح لي موضوعاً علمياً بطريقة مبسطة مع أمثلة.">
+        <span>📚</span>
+        <strong>المعرفة والشرح</strong>
+        <small>علوم ودراسة ومعلومات عامة</small>
+      </button>
 
-      <p id="notice" class="notice" role="status"></p>
-      <footer>© مشفى الحياة - نظام الإدارة</footer>
-    </main>
+      <button type="button" class="ai-topic" data-prompt="ساعدني في تنظيم العمل ووضع خطة إدارية.">
+        <span>📋</span>
+        <strong>الإدارة والتنظيم</strong>
+        <small>خطط وجداول وتنظيم الأعمال</small>
+      </button>
+
+      <button type="button" class="ai-topic" data-prompt="اشرح لي موضوعاً طبياً تعليمياً مع صورة توضيحية.">
+        <span>🩺</span>
+        <strong>المعلومات الطبية</strong>
+        <small>شرح تعليمي ومعلومات صحية</small>
+      </button>
+
+      <button type="button" class="ai-topic" data-prompt="اقترح لي أفكاراً إبداعية لتطوير مشفى الحياة.">
+        <span>💡</span>
+        <strong>الأفكار والإبداع</strong>
+        <small>اقتراحات وحلول وأفكار جديدة</small>
+      </button>
+
+      <button type="button" class="ai-topic" data-prompt="ساعدني في إجراء عملية حسابية واشرح خطواتها.">
+        <span>🧮</span>
+        <strong>الحسابات والتحليل</strong>
+        <small>حسابات وجداول ومقارنات</small>
+      </button>
+
+      <button type="button" class="ai-topic" data-prompt="أريد معرفة معلومات عامة عن التكنولوجيا والعلوم.">
+        <span>🌍</span>
+        <strong>أسئلة عامة</strong>
+        <small>اسأل عن أي موضوع</small>
+      </button>
+
+    </div>
+
+    <div class="ai-chat-heading">
+      <h3>المحادثة الذكية</h3>
+      <button type="button" id="aiClearButton" class="btn-muted">
+        🗑️ محادثة جديدة
+      </button>
+    </div>
+
+    <div id="aiMessages" class="ai-messages">
+      <div class="ai-message assistant">
+        أهلاً بك في مساعد مشفى الحياة الذكي 💙
+        اكتب سؤالك وسأساعدك فيه.
+      </div>
+    </div>
+
+    <form id="aiForm" class="ai-form">
+
+      <textarea
+        id="aiPrompt"
+        rows="3"
+        maxlength="4000"
+        placeholder="اكتب أي سؤال تريد معرفته..."
+        required
+      ></textarea>
+
+      <div class="ai-input-actions">
+
+        <label for="aiImageInput" class="ai-attach-button">
+          📎 إرفاق صورة
+        </label>
+
+        <input
+          type="file"
+          id="aiImageInput"
+          accept="image/*"
+          hidden
+        >
+
+        <span id="aiImageName"></span>
+
+        <button type="submit" id="aiSend">
+          إرسال السؤال ✦
+        </button>
+
+      </div>
+
+    </form>
+
+    <p id="aiStatus" class="ai-status">
+      مساعد عام للمعرفة والشرح وتنظيم العمل.
+    </p>
+
+    <p class="ai-privacy-note">
+      حفاظاً على الخصوصية، لا ترفع بيانات المرضى أو المعلومات الشخصية الحساسة.
+    </p>
+
   </div>
-</div>
+</section>
 
+
+
+      
 <!-- نافذة تفاصيل المعدات -->
 <div id="equipmentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="equipmentModalTitle">
   <div class="modal-card">
