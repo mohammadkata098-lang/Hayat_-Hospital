@@ -2426,6 +2426,29 @@ function bindEvents() {
   $("clinicName").addEventListener("input", updateSpecialtyPreview);
 
   $("aiForm").addEventListener("submit", sendAIMessage);
+   
+  // تشغيل اقتراحات الأسئلة
+  document.querySelectorAll(".ai-topic").forEach(button => {
+    button.addEventListener("click", () => {
+      $("aiPrompt").value = button.dataset.prompt;
+      $("aiPrompt").focus();
+    });
+  });
+
+  // بدء محادثة جديدة
+  $("aiClearButton").addEventListener("click", () => {
+    $("aiMessages").innerHTML = `
+      <div class="ai-message assistant">
+        أهلاً بك في مساعد مشفى الحياة الذكي 💙
+        اكتب سؤالك وسأساعدك فيه.
+      </div>
+    `;
+    $("aiPrompt").value = "";
+    $("aiImageInput").value = "";
+    $("aiImageName").textContent = "";
+    $("aiPrompt").focus();
+  });
+
 
   $("logoUpload").addEventListener("change", () => {
     previewBrandingFile("logo", "logoUpload", "logoPreview");
