@@ -2426,6 +2426,38 @@ function bindEvents() {
   $("clinicName").addEventListener("input", updateSpecialtyPreview);
 
   $("aiForm").addEventListener("submit", sendAIMessage);
+   // معاينة الصورة المرفقة
+$("aiImageInput").addEventListener("change", event => {
+  const file = event.target.files[0];
+  const preview = $("aiImagePreview");
+
+  if (!file) {
+    preview.innerHTML = "";
+    preview.classList.add("hidden");
+    $("aiImageName").textContent = "";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    showNotice("يرجى اختيار صورة صحيحة.");
+    event.target.value = "";
+    return;
+  }
+
+  const oldUrl = preview.dataset.imageUrl;
+  if (oldUrl) URL.revokeObjectURL(oldUrl);
+
+  const imageUrl = URL.createObjectURL(file);
+  preview.dataset.imageUrl = imageUrl;
+
+  preview.innerHTML = `
+    <img src="${imageUrl}" alt="معاينة الصورة"
+      style="max-width:220px;max-height:180px;border-radius:12px;">
+  `;
+
+  preview.classList.remove("hidden");
+  $("aiImageName").textContent = file.name;
+});
    
   // تشغيل اقتراحات الأسئلة
   document.querySelectorAll(".ai-topic").forEach(button => {
