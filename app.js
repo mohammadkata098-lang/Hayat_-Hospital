@@ -2477,6 +2477,13 @@ $("aiImageInput").addEventListener("change", event => {
     `;
     $("aiPrompt").value = "";
     $("aiImageInput").value = "";
+     const preview = $("aiImagePreview");
+if (preview.dataset.imageUrl) {
+  URL.revokeObjectURL(preview.dataset.imageUrl);
+}
+preview.dataset.imageUrl = "";
+preview.innerHTML = "";
+preview.classList.add("hidden");
     $("aiImageName").textContent = "";
     $("aiPrompt").focus();
   });
