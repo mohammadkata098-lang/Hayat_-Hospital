@@ -2488,3 +2488,25 @@ html.no-animations *::after {
   animation: none !important;
   transition: none !important;
 }
+/* معاينة الصورة في المساعد الذكي */
+.ai-image-preview {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f3f6fc;
+  border: 1px solid #dce5f3;
+  border-radius: 14px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.ai-image-preview img {
+  display: block;
+  max-width: 220px;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.ai-image-preview.hidden {
+  display: none;
+}
