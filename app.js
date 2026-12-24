@@ -2541,7 +2541,160 @@ function bindModalEvents() {
 /* =========================================
    ربط الأحداث
 ========================================= */
+/* =====================================
+   المحاسبة - التبديل والآلة الحاسبة
+===================================== */
 
+function initializeAccountingTools() {
+  const tabs = document.querySelectorAll(".accounting-tab-btn");
+  const financeView = $("accountingFinancialView");
+  const calculatorView = $("accountingCalculatorView");
+  const display = $("calculatorDisplay");
+  const buttons = $("calculatorButtons");
+
+  if (!tabs.length || !financeView || !calculatorView || !display || !buttons) {
+    return;
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const calculatorSelected =
+        tab.dataset.accountingView === "calculator";
+
+      financeView.classList.toggle("hidden", calculatorSelected);
+      calculatorView.classList.toggle("hidden", !calculatorSelected);
+
+      tabs.forEach(item => {
+        item.classList.toggle("active", item === tab);
+      });
+    });
+  });
+
+  let currentNumber = "0";
+  let previousNumber = null;
+  let currentOperator = null;
+  let waitingForNumber = false;
+
+  function updateDisplay() {
+    display.value = currentNumber;
+  }
+
+  function clearCalculator() {
+    currentNumber = "0";
+    previousNumber = null;
+    currentOperator = null;
+    waitingForNumber = false;
+    updateDisplay();
+  }
+
+  function inputNumber(number) {
+    if (waitingForNumber) {
+      currentNumber = number;
+      waitingForNumber = false;
+    } else if (currentNumber === "0") {
+      currentNumber = number;
+    } else {
+      currentNumber += number;
+    }
+
+    updateDisplay();
+  }
+
+  function inputDecimal() {
+    if (waitingForNumber) {
+      currentNumber = "0";
+      waitingForNumber = false;
+    }
+
+    if (!currentNumber.includes(".")) {
+      currentNumber += ".";
+    }
+
+    updateDisplay();
+  }
+
+  function calculate() {
+    const first = Number(previousNumber);
+    const second = Number(currentNumber);
+    let result;
+
+    if (!Number.isFinite(first) || !Number.isFinite(second)) {
+      clearCalculator();
+      return;
+    }
+
+    switch (currentOperator) {
+      case "+":
+        result = first + second;
+        break;
+      case "-":
+        result = first - second;
+        break;
+      case "*":
+        result = first * second;
+        break;
+      case "/":
+        if (second === 0) {
+          currentNumber = "خطأ";
+          previousNumber = null;
+          currentOperator = null;
+          waitingForNumber = true;
+          updateDisplay();
+          return;
+        }
+        result = first / second;
+        break;
+      default:
+        return;
+    }
+
+    currentNumber = String(Number(result.toPrecision(12)));
+    previousNumber = null;
+    currentOperator = null;
+    waitingForNumber = true;
+    updateDisplay();
+  }
+
+  function chooseOperator(operator) {
+    if (currentNumber === "خطأ") clearCalculator();
+
+    if (currentOperator && !waitingForNumber) {
+      calculate();
+    }
+
+    previousNumber = currentNumber;
+    currentOperator = operator;
+    waitingForNumber = true;
+  }
+
+  function deleteLast() {
+    if (waitingForNumber || currentNumber === "خطأ") {
+      currentNumber = "0";
+      waitingForNumber = false;
+    } else {
+      currentNumber = currentNumber.length > 1
+        ? currentNumber.slice(0, -1)
+        : "0";
+    }
+
+    updateDisplay();
+  }
+
+  buttons.addEventListener("click", event => {
+    const button = event.target.closest("[data-calc]");
+    if (!button) return;
+
+    const action = button.dataset.calc;
+    const value = button.dataset.value;
+
+    if (action === "clear") clearCalculator();
+    if (action === "delete") deleteLast();
+    if (action === "number") inputNumber(value);
+    if (action === "decimal") inputDecimal();
+    if (action === "operator") chooseOperator(value);
+    if (action === "equal") calculate();
+  });
+}
 function bindEvents() {
   $("loginForm").addEventListener("submit", login);
   $("logoutButton").addEventListener("click", logout);
