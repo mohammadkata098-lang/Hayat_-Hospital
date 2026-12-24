@@ -2980,7 +2980,7 @@ if (!actionButton) return;
 
 document.addEventListener("DOMContentLoaded", () => {
   bindEvents();
-
+  initializeAccountingTools();
   applyBranding();
 
   $("financeDate").value = today();
