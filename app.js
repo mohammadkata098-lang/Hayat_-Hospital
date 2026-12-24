@@ -2694,6 +2694,27 @@ function initializeAccountingTools() {
     if (action === "operator") chooseOperator(value);
     if (action === "equal") calculate();
   });
+   document.addEventListener("keydown", event => {
+  if (calculatorView.classList.contains("hidden")) return;
+
+  const key = event.key;
+
+  if (/^[0-9]$/.test(key)) {
+    inputNumber(key);
+  } else if (["+", "-", "*", "/"].includes(key)) {
+    chooseOperator(key);
+  } else if (key === "Enter" || key === "=") {
+    event.preventDefault();
+    calculate();
+  } else if (key === "Backspace") {
+    event.preventDefault();
+    deleteLast();
+  } else if (key === "Escape") {
+    clearCalculator();
+  } else if (key === ".") {
+    inputDecimal();
+  }
+});
 }
 function bindEvents() {
   $("loginForm").addEventListener("submit", login);
