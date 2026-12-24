@@ -491,6 +491,54 @@
 
       <!-- المحاسبة -->
       <section id="accounting" class="page hidden">
+        <div class="accounting-switcher">
+  <button type="button" class="accounting-tab-btn active"
+          data-accounting-view="finance">
+    💰 المحاسبة المالية
+  </button>
+
+  <button type="button" class="accounting-tab-btn"
+          data-accounting-view="calculator">
+    🧮 الآلة الحاسبة
+  </button>
+</div>
+
+<div id="accountingCalculatorView" class="hidden">
+  <div class="panel">
+    <h2>🧮 الآلة الحاسبة</h2>
+    <p>إجراء العمليات الحسابية الأساسية.</p>
+
+    <input id="calculatorDisplay" type="text"
+           value="0" readonly>
+
+    <div id="calculatorButtons" class="calculator-grid">
+      <button type="button" data-calc="clear">C</button>
+      <button type="button" data-calc="delete">⌫</button>
+      <button type="button" data-calc="operator" data-value="/">÷</button>
+      <button type="button" data-calc="operator" data-value="*">×</button>
+
+      <button type="button" data-calc="number" data-value="7">7</button>
+      <button type="button" data-calc="number" data-value="8">8</button>
+      <button type="button" data-calc="number" data-value="9">9</button>
+      <button type="button" data-calc="operator" data-value="-">−</button>
+
+      <button type="button" data-calc="number" data-value="4">4</button>
+      <button type="button" data-calc="number" data-value="5">5</button>
+      <button type="button" data-calc="number" data-value="6">6</button>
+      <button type="button" data-calc="operator" data-value="+">+</button>
+
+      <button type="button" data-calc="number" data-value="1">1</button>
+      <button type="button" data-calc="number" data-value="2">2</button>
+      <button type="button" data-calc="number" data-value="3">3</button>
+      <button type="button" data-calc="equal">=</button>
+
+      <button type="button" data-calc="number" data-value="0">0</button>
+      <button type="button" data-calc="decimal">.</button>
+    </div>
+  </div>
+</div>
+
+<div id="accountingFinancialView">
         <div class="panel">
           <h2>المحاسبة المالية</h2>
 
