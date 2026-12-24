@@ -2510,3 +2510,98 @@ html.no-animations *::after {
 .ai-image-preview.hidden {
   display: none;
 }
+/* =====================================
+   المحاسبة المالية والآلة الحاسبة
+===================================== */
+
+.accounting-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.accounting-tab-btn {
+  min-height: 65px;
+  padding: 16px;
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+  background: rgba(16,29,58,.96);
+  color: white;
+  font-size: 16px;
+  box-shadow: 0 5px 15px rgba(16,29,58,.12);
+}
+
+.accounting-tab-btn:hover,
+.accounting-tab-btn.active {
+  background: var(--yellow);
+  color: var(--navy);
+  border-color: var(--yellow-dark);
+}
+
+#accountingCalculatorView .panel {
+  max-width: 430px;
+  margin: 20px auto;
+}
+
+#calculatorDisplay {
+  direction: ltr;
+  text-align: left;
+  height: 75px;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--navy);
+  background: #f3f5f9;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0 16px;
+}
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  direction: ltr;
+}
+
+.calculator-grid button {
+  min-height: 58px;
+  font-size: 19px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: white;
+}
+
+.calculator-grid button[data-calc="operator"],
+.calculator-grid button[data-calc="equal"] {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.calculator-grid button[data-calc="clear"],
+.calculator-grid button[data-calc="delete"] {
+  background: #e9edf4;
+  color: var(--navy);
+}
+
+.calculator-grid button:hover {
+  filter: brightness(.94);
+}
+
+@media (max-width: 600px) {
+  .accounting-switcher {
+    grid-template-columns: 1fr;
+  }
+
+  #accountingCalculatorView .panel {
+    padding: 16px;
+  }
+
+  .calculator-grid {
+    gap: 8px;
+  }
+
+  .calculator-grid button {
+    min-height: 53px;
+  }
+}
