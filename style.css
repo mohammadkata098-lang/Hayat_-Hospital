@@ -2925,3 +2925,18 @@ html.no-animations *::after {
     padding: 24px 20px !important;
   }
 }
+html[data-font-family="Cairo"] body {
+  font-family: "Cairo", sans-serif;
+}
+
+html[data-font-family="Tajawal"] body {
+  font-family: "Tajawal", sans-serif;
+}
+
+html[data-font-family="Almarai"] body {
+  font-family: "Almarai", sans-serif;
+}
+
+html[data-font-family="Noto Sans Arabic"] body {
+  font-family: "Noto Sans Arabic", sans-serif;
+}
