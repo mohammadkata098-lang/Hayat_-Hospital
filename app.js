@@ -192,6 +192,31 @@ firebaseReady.then(async () => {
 });
 const hospitalDataRef = firestore.collection("hospitalData");
 const hospitalImagesRef = firestore.collection("hospitalImages");
+
+async function upsertHospitalRecord(type, record) {
+  if (!record || !record.id) {
+    throw new Error("السجل لا يحتوي على معرّف.");
+  }
+
+  const documentId =
+    `${type}_${encodeURIComponent(String(record.id))}`;
+
+  const payload = {
+    type,
+    record,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  const sizeInBytes = new TextEncoder().encode(
+    JSON.stringify(payload)
+  ).length;
+
+  if (sizeInBytes > 900 * 1024) {
+    throw new Error("حجم السجل كبير جداً للمزامنة.");
+  }
+
+  await hospitalDataRef.doc(documentId).set(payload);
+}
 const DEFAULT_ACCOUNTS = {
   admin: {
     username: "admin",
