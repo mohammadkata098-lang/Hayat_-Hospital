@@ -259,11 +259,6 @@ function getAccounts() {
 async function loadHospitalDataFromCloud() {
   const snapshot = await hospitalDataRef.get();
 
-  if (snapshot.empty) {
-    console.log("لا توجد بيانات سحابية بعد.");
-    return false;
-  }
-
   const allowedTypes = [
     "doctors",
     "patients",
@@ -293,6 +288,13 @@ async function loadHospitalDataFromCloud() {
     }
   });
 
+  const hasCloudRecords = Object.keys(cloudData).length > 0;
+
+  if (!hasCloudRecords) {
+    console.log("لا توجد سجلات فعلية في Firebase بعد.");
+    return false;
+  }
+
   Object.entries(cloudData).forEach(([type, records]) => {
     data[type] = records;
   });
@@ -301,6 +303,11 @@ async function loadHospitalDataFromCloud() {
   console.log("تم تحميل البيانات من Firebase.");
   return true;
 }
+
+
+
+
+
 async function uploadInitialDataToCloudIfEmpty() {
   const snapshot = await hospitalDataRef.get();
 
