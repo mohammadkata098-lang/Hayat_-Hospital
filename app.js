@@ -243,7 +243,14 @@ const DEFAULT_ACCOUNTS = {
     title: "الدكتور"
   }
 };
+async function deleteHospitalRecord(type, id) {
+  if (!id) return;
 
+  const documentId =
+    `${type}_${encodeURIComponent(String(id))}`;
+
+  await hospitalDataRef.doc(documentId).delete();
+}
 const ACCOUNTS_KEY = "alhayat_hospital_accounts_v1";
 
 function getAccounts() {
