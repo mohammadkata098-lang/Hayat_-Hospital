@@ -3010,6 +3010,20 @@ function bindEvents() {
   $("backToLoginButton").addEventListener("click", showLoginForm);
   $("registerForm").addEventListener("submit", registerAccount);
   $("loginForm").addEventListener("submit", login);
+   $("toggleLoginPassword").addEventListener("click", () => {
+  const password = $("loginPassword");
+  const button = $("toggleLoginPassword");
+
+  if (password.type === "password") {
+    password.type = "text";
+    button.textContent = "🙈";
+    button.setAttribute("aria-label", "إخفاء كلمة المرور");
+  } else {
+    password.type = "password";
+    button.textContent = "👁️";
+    button.setAttribute("aria-label", "إظهار كلمة المرور");
+  }
+});
   $("logoutButton").addEventListener("click", logout);
 
   document.querySelectorAll(".nav").forEach(button => {
