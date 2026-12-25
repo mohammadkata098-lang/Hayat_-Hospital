@@ -2851,3 +2851,71 @@ html.no-animations *::after {
   width: 82px !important;
   height: 82px !important;
 }
+/* الشكل النهائي لشاشة تسجيل الدخول */
+#loginScreen.login-screen {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 100vh !important;
+  padding: 25px !important;
+  box-sizing: border-box !important;
+  background:
+    linear-gradient(rgba(8,19,43,.10), rgba(8,19,43,.10)),
+    url("assets/login-bg.jpg") center / cover no-repeat !important;
+}
+
+#loginScreen .login-card {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 480px !important;
+  max-width: 95% !important;
+  min-height: 0 !important;
+  margin: auto !important;
+  padding: 32px 38px !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(255,255,255,.75) !important;
+  border-radius: 24px !important;
+  background: rgba(255,255,255,.25) !important;
+  backdrop-filter: blur(13px) !important;
+  -webkit-backdrop-filter: blur(13px) !important;
+  box-shadow: 0 15px 45px rgba(0,0,0,.20) !important;
+}
+
+#loginScreen .login-emblem {
+  width: 82px !important;
+  height: 82px !important;
+  margin: 0 auto 15px !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+#loginScreen .login-card h1 {
+  font-size: 28px !important;
+  text-align: center !important;
+}
+
+#loginScreen .login-card input,
+#loginScreen .login-card select {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 13px !important;
+}
+
+#loginScreen .password-field {
+  width: 100% !important;
+}
+
+#loginScreen .password-field input {
+  padding-left: 48px !important;
+}
+
+@media (max-width: 600px) {
+  #loginScreen.login-screen {
+    padding: 15px !important;
+  }
+
+  #loginScreen .login-card {
+    width: 100% !important;
+    padding: 24px 20px !important;
+  }
+}
