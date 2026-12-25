@@ -269,7 +269,51 @@ function getAccounts() {
     return structuredClone(DEFAULT_ACCOUNTS);
   }
 }
+async function loadHospitalDataFromCloud() {
+  const snapshot = await hospitalDataRef.get();
 
+  if (snapshot.empty) {
+    console.log("لا توجد بيانات سحابية بعد.");
+    return false;
+  }
+
+  const allowedTypes = [
+    "doctors",
+    "patients",
+    "appointments",
+    "clinics",
+    "equipment",
+    "finance",
+    "activity",
+    "bookingRequests"
+  ];
+
+  const cloudData = {};
+
+  snapshot.forEach(doc => {
+    const item = doc.data();
+
+    if (
+      allowedTypes.includes(item.type) &&
+      item.record &&
+      item.record.id
+    ) {
+      if (!cloudData[item.type]) {
+        cloudData[item.type] = [];
+      }
+
+      cloudData[item.type].push(item.record);
+    }
+  });
+
+  Object.entries(cloudData).forEach(([type, records]) => {
+    data[type] = records;
+  });
+
+  saveData();
+  console.log("تم تحميل البيانات من Firebase.");
+  return true;
+}
 let ACCOUNTS = getAccounts();
 
 
@@ -3172,7 +3216,7 @@ if (!actionButton) return;
    تشغيل النظام
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   bindEvents();
   initializeAccountingTools();
   applyBranding();
@@ -3182,8 +3226,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateSpecialtyPreview();
 
+  try {
+    await firebaseReady;
+    await loadHospitalDataFromCloud();
+  } catch (error) {
+    console.error("تعذر تحميل بيانات Firebase:", error);
+  }
+
   restoreSession();
 });
+
+
+
 /* =========================================
    لوحة التحكم الرئيسية - مشفى الحياة
    تحديث الأقسام الموجودة في index.html
