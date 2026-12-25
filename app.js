@@ -2833,7 +2833,38 @@ function bindModalEvents() {
 /* =====================================
    المحاسبة - التبديل والآلة الحاسبة
 ===================================== */
+function initializeHomeTabs() {
+  const tabs = document.querySelectorAll(".home-tab-btn");
+  const sections = document.querySelectorAll("[data-home-section]");
 
+  if (!tabs.length || !sections.length) {
+    return;
+  }
+
+  function showHomeView(view) {
+    sections.forEach(section => {
+      section.classList.toggle(
+        "hidden",
+        section.dataset.homeSection !== view
+      );
+    });
+
+    tabs.forEach(tab => {
+      tab.classList.toggle(
+        "active",
+        tab.dataset.homeView === view
+      );
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      showHomeView(tab.dataset.homeView);
+    });
+  });
+
+  showHomeView("overview");
+}
 function initializeAccountingTools() {
   const tabs = document.querySelectorAll(".accounting-tab-btn");
   const financeView = $("accountingFinancialView");
