@@ -308,14 +308,9 @@ async function loadHospitalDataFromCloud() {
 
 
 
+
+
 async function uploadInitialDataToCloudIfEmpty() {
-  const snapshot = await hospitalDataRef.get();
-
-  if (!snapshot.empty) {
-    console.log("السحابة تحتوي على بيانات، لن نستبدلها.");
-    return;
-  }
-
   const types = [
     "doctors",
     "patients",
@@ -326,6 +321,23 @@ async function uploadInitialDataToCloudIfEmpty() {
     "activity",
     "bookingRequests"
   ];
+
+  const snapshot = await hospitalDataRef.get();
+
+  const hasExistingRecords = snapshot.docs.some(doc => {
+    const item = doc.data();
+
+    return (
+      types.includes(item.type) &&
+      item.record &&
+      item.record.id
+    );
+  });
+
+  if (hasExistingRecords) {
+    console.log("السحابة تحتوي على سجلات، لن نستبدلها.");
+    return;
+  }
 
   let batch = firestore.batch();
   let count = 0;
@@ -375,6 +387,8 @@ async function uploadInitialDataToCloudIfEmpty() {
   console.log("تم رفع السجلات:", count);
   console.log("السجلات التي تم تجاوزها:", skipped);
 }
+
+
 let ACCOUNTS = getAccounts();
 
 
