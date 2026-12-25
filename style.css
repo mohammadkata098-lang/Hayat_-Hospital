@@ -185,9 +185,9 @@ a {
 
 .login-card h1 {
   text-align: center;
-  color: var(--navy);
-  font-size: 29px;
-  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 23px;
+  margin: 0 0 5px;
 }
 
 .login-subtitle {
