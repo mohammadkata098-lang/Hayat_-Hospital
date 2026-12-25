@@ -24,7 +24,11 @@
       <input id="loginUsername" type="text" autocomplete="username" placeholder="أدخل اسم المستخدم" required>
 
       <label for="loginPassword">كلمة المرور</label>
-      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+
+      <div class="password-field">
+  <input id="loginPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+  <button type="button" id="toggleLoginPassword" class="password-eye" aria-label="إظهار كلمة المرور">👁️</button>
+</div>
 
       <label for="loginRole">اختر الدور</label>
       <select id="loginRole">
