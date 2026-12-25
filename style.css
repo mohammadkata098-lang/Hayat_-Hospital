@@ -2683,3 +2683,53 @@ html.no-animations *::after {
 .login-footer {
   border-top-color: rgba(16,29,58,.2);
 }
+/* اللمسة النهائية لشاشة الدخول */
+
+.login-card {
+  width: 390px;
+  padding: 18px 24px;
+  font-family: "Cairo", sans-serif;
+}
+
+.login-card * {
+  font-family: "Cairo", sans-serif;
+}
+
+.login-emblem {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 8px;
+}
+
+.login-card h1 {
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+.login-subtitle {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.login-card label {
+  font-size: 13px;
+  margin: 8px 0 4px;
+}
+
+.login-card input,
+.login-card select {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
+.login-button {
+  padding: 9px 12px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.login-footer {
+  margin-top: 12px;
+  padding-top: 9px;
+  font-size: 12px;
+}
