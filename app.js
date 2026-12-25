@@ -712,13 +712,25 @@ function login(event) {
   const password = $("loginPassword").value;
   const role = $("loginRole").value;
 
-  const account = ACCOUNTS[role];
+  const defaultAccount = ACCOUNTS[role];
 
-  if (
-    !account ||
-    account.username !== username ||
-    account.password !== password
-  ) {
+  const registeredAccount = getRegisteredAccounts().find(
+    account =>
+      account.role === role &&
+      account.username.toLowerCase() === username.toLowerCase() &&
+      account.password === password
+  );
+
+  const matchedDefault =
+    defaultAccount &&
+    defaultAccount.username.toLowerCase() === username.toLowerCase() &&
+    defaultAccount.password === password;
+
+  const account = matchedDefault
+    ? defaultAccount
+    : registeredAccount;
+
+  if (!account) {
     $("loginError").textContent =
       "اسم المستخدم أو كلمة المرور غير صحيحة";
     return;
@@ -739,6 +751,8 @@ function login(event) {
 
   showApplication();
 }
+
+
 
 
 function showApplication() {
