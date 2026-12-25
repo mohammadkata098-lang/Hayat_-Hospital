@@ -2616,11 +2616,12 @@ html.no-animations *::after {
   transition: .2s ease;
 }
 
-.home-tab-btn:hover,
-.home-tab-btn.active {
-  background: var(--yellow);
-  color: var(--navy);
-  border-color: var(--yellow-dark);
+.home-tabs .home-tab-btn:hover,
+.home-tabs .home-tab-btn:focus,
+.home-tabs .home-tab-btn.active {
+  background: #f2c230 !important;
+  color: #101d3a !important;
+  border-color: #d5a817 !important;
 }
 
 @media (max-width: 700px) {
