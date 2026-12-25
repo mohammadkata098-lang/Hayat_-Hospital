@@ -2736,10 +2736,9 @@ html.no-animations *::after {
 }
 /* اللمسة النهائية لشاشة الدخول */
 
-.login-card {
-  width: 390px;
-  padding: 18px 24px;
-  font-family: "Cairo", sans-serif;
+.login-footer {
+  margin-top: 9px;
+  padding-top: 7px;
 }
 
 .login-card * {
