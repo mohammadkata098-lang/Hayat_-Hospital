@@ -190,6 +190,8 @@ firebaseReady.then(async () => {
     console.error("فشل اختبار Firestore:", error);
   }
 });
+const hospitalDataRef = firestore.collection("hospitalData");
+const hospitalImagesRef = firestore.collection("hospitalImages");
 const DEFAULT_ACCOUNTS = {
   admin: {
     username: "admin",
@@ -377,6 +379,8 @@ function saveData() {
     return false;
   }
 }
+
+
 function exportBackup() {
   try {
     const backup = {
