@@ -37,9 +37,39 @@
       <button type="submit" class="login-button">تسجيل الدخول</button>
       <p id="loginError" class="login-error" role="alert"></p>
     </form>
-<button type="button" id="showRegisterButton" class="login-button">
-  إنشاء حساب جديد
-</button>
+    <form id="registerForm" class="hidden">
+  <h2>إنشاء حساب جديد</h2>
+
+  <label for="registerFullName">الاسم الكامل</label>
+  <input id="registerFullName" type="text"
+         placeholder="أدخل اسمك الكامل" required>
+
+  <label for="registerUsername">اسم المستخدم</label>
+  <input id="registerUsername" type="text"
+         placeholder="اختر اسم مستخدم" required>
+
+  <label for="registerPassword">كلمة المرور</label>
+  <input id="registerPassword" type="password"
+         placeholder="6 أحرف على الأقل" required>
+
+  <label for="registerRole">نوع الحساب</label>
+  <select id="registerRole" required>
+    <option value="user">مستخدم</option>
+    <option value="doctor">دكتور</option>
+    <option value="accountant">محاسب</option>
+    <option value="admin">مدير</option>
+  </select>
+
+  <button type="submit" class="login-button">
+    إنشاء الحساب
+  </button>
+
+  <button type="button" id="backToLoginButton" class="login-button">
+    العودة لتسجيل الدخول
+  </button>
+
+  <p id="registerError" class="login-error" role="alert"></p>
+</form>
     <div class="login-footer">معاً .. لصحة أفضل</div>
   </div>
 
