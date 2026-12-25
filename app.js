@@ -3295,7 +3295,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     await firebaseReady;
-    await loadHospitalDataFromCloud();
+const cloudHasData = await loadHospitalDataFromCloud();
+
+if (!cloudHasData) {
+  await uploadInitialDataToCloudIfEmpty();
+}
+
+     
   } catch (error) {
     console.error("تعذر تحميل بيانات Firebase:", error);
   }
