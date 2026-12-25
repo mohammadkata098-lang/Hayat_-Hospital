@@ -123,10 +123,10 @@ a {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding: 35px 6%;
+  justify-content: center;
+  padding: 20px;
   background:
-    linear-gradient(90deg, rgba(8,19,43,.22), rgba(8,19,43,.75)),
+    linear-gradient(90deg, rgba(8,19,43,.22), rgba(8,19,43,.45)),
     url("assets/login-bg.jpg") center / cover no-repeat;
   overflow: hidden;
 }
