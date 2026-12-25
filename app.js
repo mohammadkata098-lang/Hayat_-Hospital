@@ -3337,9 +3337,10 @@ if (!actionButton) return;
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", async () => {
-  bindEvents();
-  initializeAccountingTools();
-  applyBranding();
+bindEvents();
+initializeAccountingTools();
+initializeHomeTabs();
+applyBranding();  
 
   $("financeDate").value = today();
   $("appointmentDate").value = today();
