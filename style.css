@@ -2786,3 +2786,26 @@ html.no-animations *::after {
   margin-top: 9px;
   padding-top: 7px;
 }
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+  padding-left: 48px;
+}
+
+.password-eye {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 19px;
+  padding: 5px;
+  margin: 0;
+  color: #101d3a;
+}
