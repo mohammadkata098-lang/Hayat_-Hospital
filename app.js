@@ -610,7 +610,100 @@ function saveAccountCredentials() {
 
   showNotice("تم تحديث بيانات الحساب بنجاح.");
 }
+const REGISTERED_ACCOUNTS_KEY =
+  "alhayat_hospital_registered_accounts_v1";
 
+function getRegisteredAccounts() {
+  try {
+    const accounts = JSON.parse(
+      localStorage.getItem(REGISTERED_ACCOUNTS_KEY) || "[]"
+    );
+
+    return Array.isArray(accounts) ? accounts : [];
+  } catch {
+    return [];
+  }
+}
+
+function showRegisterForm() {
+  $("loginForm").classList.add("hidden");
+  $("showRegisterButton").classList.add("hidden");
+  $("registerForm").classList.remove("hidden");
+}
+
+function showLoginForm() {
+  $("registerForm").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+  $("showRegisterButton").classList.remove("hidden");
+  $("registerError").textContent = "";
+}
+
+function registerAccount(event) {
+  event.preventDefault();
+
+  const fullName = $("registerFullName").value.trim();
+  const username = $("registerUsername").value.trim();
+  const password = $("registerPassword").value;
+  const role = $("registerRole").value;
+
+  const titles = {
+    admin: "مدير النظام",
+    accountant: "المحاسب",
+    doctor: "الدكتور",
+    user: "مستخدم"
+  };
+
+  if (!fullName || !username || !password) {
+    $("registerError").textContent = "يرجى تعبئة جميع الحقول.";
+    return;
+  }
+
+  if (username.length < 3 || password.length < 6) {
+    $("registerError").textContent =
+      "اسم المستخدم 3 أحرف على الأقل وكلمة المرور 6 أحرف على الأقل.";
+    return;
+  }
+
+  const allUsernames = [
+    ...Object.values(ACCOUNTS).map(account => account.username),
+    ...getRegisteredAccounts().map(account => account.username)
+  ];
+
+  if (
+    allUsernames.some(
+      name => name.toLowerCase() === username.toLowerCase()
+    )
+  ) {
+    $("registerError").textContent =
+      "اسم المستخدم مستخدم مسبقاً، اختر اسماً آخر.";
+    return;
+  }
+
+  const accounts = getRegisteredAccounts();
+
+  accounts.push({
+    fullName,
+    username,
+    password,
+    role,
+    title: titles[role]
+  });
+
+  localStorage.setItem(
+    REGISTERED_ACCOUNTS_KEY,
+    JSON.stringify(accounts)
+  );
+
+  $("loginUsername").value = username;
+  $("loginRole").value = role;
+  $("loginPassword").value = "";
+
+  $("registerForm").reset();
+  showLoginForm();
+
+  $("loginError").textContent =
+    "تم إنشاء الحساب بنجاح. أدخل كلمة المرور لتسجيل الدخول.";
+}
 
 function login(event) {
   event.preventDefault();
