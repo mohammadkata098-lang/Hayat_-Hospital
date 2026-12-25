@@ -156,16 +156,16 @@ a {
   border: 1px solid rgba(255,255,255,.25);
   border-top: 4px solid var(--yellow);
 }
+
 .login-emblem {
-  width: 82px;
-  height: 82px;
+  width: 58px;
+  height: 58px;
   max-width: 100%;
   display: block;
   object-fit: contain;
-  margin: 0 auto 15px;
-  border-radius: 15px;
+  margin: 0 auto 7px;
+  border-radius: 12px;
 }
-
 .login-logo {
   width: 75px;
   height: 75px;
@@ -236,12 +236,12 @@ a {
 }
 
 .login-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 24px;
-  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,.3);
+  margin-top: 12px;
+  padding-top: 9px;
   text-align: center;
-  color: var(--navy);
-  font-size: 12px;
+  color: #ffffff;
+  font-size: 11px;
 }
 
 /* =====================================
