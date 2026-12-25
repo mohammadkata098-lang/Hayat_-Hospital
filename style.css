@@ -2733,3 +2733,56 @@ html.no-animations *::after {
   padding-top: 9px;
   font-size: 12px;
 }
+/* تصغير وتوسيط بطاقة تسجيل الدخول */
+
+.login-screen {
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  min-height: 100vh;
+}
+
+.login-card {
+  width: 340px;
+  max-width: 92%;
+  padding: 14px 19px;
+  margin: auto;
+  border-radius: 18px;
+}
+
+.login-emblem {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 5px;
+}
+
+.login-card h1 {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.login-subtitle {
+  margin-bottom: 7px;
+}
+
+.login-card label {
+  margin: 6px 0 3px;
+  font-size: 12px;
+}
+
+.login-card input,
+.login-card select {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.login-button {
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.login-footer {
+  margin-top: 9px;
+  padding-top: 7px;
+}
