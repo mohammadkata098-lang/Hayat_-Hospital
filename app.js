@@ -314,6 +314,73 @@ async function loadHospitalDataFromCloud() {
   console.log("تم تحميل البيانات من Firebase.");
   return true;
 }
+async function uploadInitialDataToCloudIfEmpty() {
+  const snapshot = await hospitalDataRef.get();
+
+  if (!snapshot.empty) {
+    console.log("السحابة تحتوي على بيانات، لن نستبدلها.");
+    return;
+  }
+
+  const types = [
+    "doctors",
+    "patients",
+    "appointments",
+    "clinics",
+    "equipment",
+    "finance",
+    "activity",
+    "bookingRequests"
+  ];
+
+  let batch = firestore.batch();
+  let count = 0;
+  let skipped = 0;
+
+  for (const type of types) {
+    const records = Array.isArray(data[type]) ? data[type] : [];
+
+    for (const record of records) {
+      if (!record || !record.id) {
+        skipped++;
+        continue;
+      }
+
+      const documentId =
+        `${type}_${encodeURIComponent(String(record.id))}`;
+
+      const payload = {
+        type,
+        record,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      const size = new TextEncoder().encode(
+        JSON.stringify(payload)
+      ).length;
+
+      if (size > 900 * 1024) {
+        skipped++;
+        continue;
+      }
+
+      batch.set(hospitalDataRef.doc(documentId), payload);
+      count++;
+
+      if (count % 450 === 0) {
+        await batch.commit();
+        batch = firestore.batch();
+      }
+    }
+  }
+
+  if (count % 450 !== 0) {
+    await batch.commit();
+  }
+
+  console.log("تم رفع السجلات:", count);
+  console.log("السجلات التي تم تجاوزها:", skipped);
+}
 let ACCOUNTS = getAccounts();
 
 
