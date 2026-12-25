@@ -781,17 +781,29 @@ function logout() {
   $("loginError").textContent = "";
 }
 
+
+
 function restoreSession() {
   try {
     const saved = JSON.parse(
       sessionStorage.getItem(SESSION_KEY)
     );
 
-    if (
-      saved &&
-      ACCOUNTS[saved.role] &&
-      saved.username === ACCOUNTS[saved.role].username
-    ) {
+    if (!saved) return;
+
+    const defaultAccount = ACCOUNTS[saved.role];
+
+    const registeredAccount = getRegisteredAccounts().find(
+      account =>
+        account.role === saved.role &&
+        account.username === saved.username
+    );
+
+    const validDefault =
+      defaultAccount &&
+      defaultAccount.username === saved.username;
+
+    if (validDefault || registeredAccount) {
       currentUser = saved;
       showApplication();
     }
@@ -799,6 +811,8 @@ function restoreSession() {
     sessionStorage.removeItem(SESSION_KEY);
   }
 }
+
+
 
 function canManage() {
   return currentUser?.role === "admin";
