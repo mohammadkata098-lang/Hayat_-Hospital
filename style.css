@@ -2605,3 +2605,81 @@ html.no-animations *::after {
     min-height: 53px;
   }
 }
+/* تصميم شاشة الدخول الزجاجي - مشفى الحياة */
+
+.login-screen {
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    linear-gradient(rgba(8,19,43,.10), rgba(8,19,43,.10)),
+    url("assets/login-bg.jpg") center / cover no-repeat;
+}
+
+.login-overlay {
+  background: rgba(10,24,52,.06);
+}
+
+.login-card {
+  width: 440px;
+  max-width: 100%;
+  padding: 24px 28px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-top: 1px solid rgba(255,255,255,.75);
+  border-radius: 22px;
+  background: rgba(255,255,255,.25);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  box-shadow: 0 15px 45px rgba(0,0,0,.20);
+}
+
+.login-card h1 {
+  color: #101d3a;
+}
+
+.login-subtitle,
+.login-card label,
+.login-footer {
+  color: #101d3a;
+}
+
+.login-card input,
+.login-card select {
+  padding: 11px 13px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.9);
+  color: #101d3a;
+  border-radius: 10px;
+}
+
+.login-button {
+  margin-top: 14px;
+  padding: 12px;
+  background: #101d3a;
+  color: white;
+  border: 2px solid #f2c230;
+  border-radius: 12px;
+}
+
+.login-button:hover {
+  background: #1b3158;
+  color: white;
+}
+
+#showRegisterButton {
+  background: rgba(16,29,58,.72);
+  color: white;
+}
+
+#registerForm {
+  margin-top: 15px;
+}
+
+#registerForm h2 {
+  color: #101d3a;
+  text-align: center;
+}
+
+.login-footer {
+  border-top-color: rgba(16,29,58,.2);
+}
