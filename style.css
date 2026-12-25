@@ -1337,8 +1337,12 @@ footer {
   position: relative;
   z-index: 1;
   max-width: 650px;
+  width: 100%;
   color: white;
+  text-align: center;
+  margin: 0 auto;
 }
+
 
 .home-hero-label {
   display: inline-block;
