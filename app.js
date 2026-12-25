@@ -176,7 +176,20 @@ const firebaseReady = firebaseAuth
     console.error("خطأ الاتصال بفايربيس:", error);
     throw error;
   });
+firebaseReady.then(async () => {
+  const testRef = firestore
+    .collection("hospitalData")
+    .doc("_connection_test");
 
+  try {
+    await testRef.set({ test: true });
+    await testRef.delete();
+
+    console.log("نجح اختبار Firestore قراءة وكتابة");
+  } catch (error) {
+    console.error("فشل اختبار Firestore:", error);
+  }
+});
 const DEFAULT_ACCOUNTS = {
   admin: {
     username: "admin",
