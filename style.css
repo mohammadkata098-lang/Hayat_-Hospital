@@ -199,10 +199,10 @@ a {
 
 .login-card label {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
-  color: var(--navy);
-  margin: 14px 0 7px;
+  color: #ffffff;
+  margin: 8px 0 4px;
 }
 
 .login-card input,
