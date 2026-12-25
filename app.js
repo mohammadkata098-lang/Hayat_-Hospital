@@ -14,6 +14,7 @@ const DEFAULT_SYSTEM_SETTINGS = {
   theme: "navy-yellow",
   cardShape: "rounded",
   fontSize: "normal",
+    fontFamily: "system",
   darkMode: false,
   compactTables: false,
   animations: true,
