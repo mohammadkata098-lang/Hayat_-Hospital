@@ -2810,6 +2810,9 @@ function initializeAccountingTools() {
 });
 }
 function bindEvents() {
+     $("showRegisterButton").addEventListener("click", showRegisterForm);
+  $("backToLoginButton").addEventListener("click", showLoginForm);
+  $("registerForm").addEventListener("submit", registerAccount);
   $("loginForm").addEventListener("submit", login);
   $("logoutButton").addEventListener("click", logout);
 
