@@ -720,14 +720,24 @@
     <article class="settings-card">
       <h3>🔤 حجم الخط</h3>
       <label for="systemFontSize">اختر الحجم</label>
-      <select id="systemFontSize">
-            <article class="settings-card">
+           <select id="systemFontSize">
+        <option value="small">صغير</option>
+        <option value="normal" selected>متوسط</option>
+        <option value="large">كبير</option>
+      </select>
+    </article>
+
+    <article class="settings-card">
       <h3>🔠 نوع الخط</h3>
       <label for="systemFontFamily">اختر نوع الخط</label>
       <select id="systemFontFamily">
-
+        <option value="system">خط النظام الافتراضي</option>
+        <option value="Cairo">Cairo</option>
+        <option value="Tajawal">Tajawal</option>
+        <option value="Almarai">Almarai</option>
+        <option value="Noto Sans Arabic">Noto Sans Arabic</option>
+      </select>
     </article>
-
     <article class="settings-card">
       <h3>🌙 الوضع الليلي</h3>
       <label><input type="checkbox" id="settingDarkMode"> تفعيل الوضع الليلي</label>
