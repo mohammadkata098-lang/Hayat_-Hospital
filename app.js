@@ -92,6 +92,7 @@ function saveSystemSettings() {
     theme: $("systemTheme").value,
     cardShape: $("systemCardShape").value,
     fontSize: $("systemFontSize").value,
+     fontFamily: $("systemFontFamily").value,
     darkMode: $("settingDarkMode").checked,
     compactTables: $("settingCompactTables").checked,
     animations: $("settingAnimations").checked,
