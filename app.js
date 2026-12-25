@@ -83,38 +83,7 @@ function confirmSystemAction(message) {
 }
 
 
-function applySystemSettings() {
-  const settings = getSystemSettings();
-  const root = document.documentElement;
 
-  root.dataset.theme = settings.theme;
-  root.dataset.cardShape = settings.cardShape;
-  root.dataset.fontSize = settings.fontSize;
-
-  root.classList.toggle("dark-mode", settings.darkMode);
-  root.classList.toggle("compact-tables", settings.compactTables);
-  root.classList.toggle("no-animations", !settings.animations);
-
-  const theme = $("systemTheme");
-  const shape = $("systemCardShape");
-  const font = $("systemFontSize");
-
-  if (theme) theme.value = settings.theme;
-  if (shape) shape.value = settings.cardShape;
-  if (font) font.value = settings.fontSize;
-
-  const options = {
-    settingDarkMode: settings.darkMode,
-    settingCompactTables: settings.compactTables,
-    settingAnimations: settings.animations,
-    settingConfirmActions: settings.confirmActions
-  };
-
-  Object.entries(options).forEach(([id, value]) => {
-    const element = $(id);
-    if (element) element.checked = value;
-  });
-}
 
 function saveSystemSettings() {
   if (!canManage()) return;
