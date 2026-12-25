@@ -41,15 +41,19 @@ function confirmSystemAction(message) {
   if (!settings.confirmActions) return true;
 
   return confirm(message);
-}
-
-function applySystemSettings() {
+}function applySystemSettings() {
   const settings = getSystemSettings();
   const root = document.documentElement;
 
   root.dataset.theme = settings.theme;
   root.dataset.cardShape = settings.cardShape;
   root.dataset.fontSize = settings.fontSize;
+
+  if (settings.fontFamily === "system") {
+    delete root.dataset.fontFamily;
+  } else {
+    root.dataset.fontFamily = settings.fontFamily;
+  }
 
   root.classList.toggle("dark-mode", settings.darkMode);
   root.classList.toggle("compact-tables", settings.compactTables);
@@ -58,10 +62,12 @@ function applySystemSettings() {
   const theme = $("systemTheme");
   const shape = $("systemCardShape");
   const font = $("systemFontSize");
+  const fontFamily = $("systemFontFamily");
 
   if (theme) theme.value = settings.theme;
   if (shape) shape.value = settings.cardShape;
   if (font) font.value = settings.fontSize;
+  if (fontFamily) fontFamily.value = settings.fontFamily || "system";
 
   const options = {
     settingDarkMode: settings.darkMode,
@@ -75,7 +81,6 @@ function applySystemSettings() {
     if (element) element.checked = value;
   });
 }
-
 
 
 function applySystemSettings() {
