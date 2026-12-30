@@ -2841,6 +2841,31 @@ function initializeHomeTabs() {
 
   showHomeView("overview");
 }
+function initializeSettingsTabs() {
+  const buttons = document.querySelectorAll("[data-settings-view]");
+
+  const views = {
+    appearance: $("settingsAppearanceView"),
+    accounts: $("settingsAccountsView"),
+    system: $("settingsSystemView")
+  };
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedView = button.dataset.settingsView;
+
+      Object.entries(views).forEach(([name, view]) => {
+        if (view) {
+          view.classList.toggle("hidden", name !== selectedView);
+        }
+      });
+
+      buttons.forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+    });
+  });
+}
 function initializeAccountingTools() {
   const tabs = document.querySelectorAll(".accounting-tab-btn");
   const financeView = $("accountingFinancialView");
