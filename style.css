@@ -2944,3 +2944,35 @@ html[data-font-family="Noto Sans Arabic"] body,
 html[data-font-family="Noto Sans Arabic"] body * {
   font-family: "Noto Sans Arabic", sans-serif !important;
 }
+/* تبويبات إعدادات المشفى */
+.settings-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.settings-tab-btn {
+  min-height: 65px;
+  padding: 16px;
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+  background: rgba(16,29,58,.96);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(16,29,58,.12);
+}
+
+.settings-tab-btn:hover,
+.settings-tab-btn.active {
+  background: var(--yellow);
+  color: var(--navy);
+  border-color: var(--yellow-dark);
+}
+
+@media (max-width: 600px) {
+  .settings-switcher {
+    grid-template-columns: 1fr;
+  }
+}
