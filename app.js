@@ -3316,6 +3316,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 bindEvents();
 initializeAccountingTools();
 initializeHomeTabs();
+ initializeSettingsTabs();  
 applyBranding();  
 
   $("financeDate").value = today();
