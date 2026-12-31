@@ -2571,34 +2571,41 @@ function getAIHospitalReply(prompt) {
 
   return null;
 }
+
+
 function startAIListening() {
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    showNotice("التعرف على الصوت غير مدعوم. جرّب Chrome أو Edge.");
+    showNotice("التعرف على الصوت غير مدعوم في هذا المتصفح.");
     return;
   }
 
   const recognition = new SpeechRecognition();
-  recognition.lang = "ar-SY";
-recognition.interimResults = true;
-recognition.continuous = false;
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
   const button = $("aiVoiceButton");
+  const prompt = $("aiPrompt");
+
+  recognition.lang = "ar";
+  recognition.continuous = false;
+  recognition.interimResults = true;
 
   button.disabled = true;
   button.textContent = "🎙️ أستمع إليك...";
 
   recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    $("aiPrompt").value = transcript;
+    let transcript = "";
+
+    for (let i = 0; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+
+    prompt.value = transcript;
+    prompt.dispatchEvent(new Event("input", { bubbles: true }));
   };
 
-  recognition.onerror = () => {
-    showNotice("لم أتمكن من التقاط الصوت. تحقق من إذن الميكروفون.");
+  recognition.onerror = event => {
+    showNotice("تعذر التعرف على الصوت: " + event.error);
   };
 
   recognition.onend = () => {
@@ -2606,8 +2613,17 @@ recognition.continuous = false;
     button.textContent = "🎙️ تحدث مع المساعد";
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = "🎙️ تحدث مع المساعد";
+    showNotice("تعذر تشغيل الميكروفون. حاول مرة أخرى.");
+  }
 }
+
+
+
 async function askAIService(prompt) {
   if (!AI_PROXY_URL) return null;
 
