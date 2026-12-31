@@ -3453,6 +3453,7 @@ function bindEvents() {
   $("clinicName").addEventListener("input", updateSpecialtyPreview);
 
   $("aiForm").addEventListener("submit", sendAIMessage);
+   $("aiVoiceButton").addEventListener("click", startAIListening);
    // معاينة الصورة المرفقة
 $("aiImageInput").addEventListener("change", event => {
   const file = event.target.files[0];
