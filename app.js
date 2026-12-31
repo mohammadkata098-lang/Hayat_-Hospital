@@ -2571,7 +2571,29 @@ function getAIHospitalReply(prompt) {
 
   return null;
 }
+async function askAIService(prompt) {
+  if (!AI_PROXY_URL) return null;
 
+  const response = await fetch(AI_PROXY_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: prompt
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("تعذر الاتصال بالمساعد الذكي");
+  }
+
+  const result = await response.json();
+
+  return typeof result.reply === "string"
+    ? result.reply
+    : null;
+}
 async function sendAIMessage(event) {
   event.preventDefault();
 
