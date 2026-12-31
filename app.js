@@ -2592,11 +2592,15 @@ recognition.continuous = false;
   button.disabled = true;
   button.textContent = "🎙️ أستمع إليك...";
 
-  recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    $("aiPrompt").value = transcript;
-  };
+ recognition.onresult = event => {
+  let transcript = "";
 
+  for (let i = 0; i < event.results.length; i++) {
+    transcript += event.results[i][0].transcript;
+  }
+
+  $("aiPrompt").value = transcript;
+};
   recognition.onerror = () => {
     showNotice("لم أتمكن من التقاط الصوت. تحقق من إذن الميكروفون.");
   };
