@@ -82,7 +82,46 @@ function confirmSystemAction(message) {
   });
 }
 
+async function saveSystemSettingsToCloud(settings) {
+  try {
+    await firebaseReady;
 
+    await hospitalDataRef.doc("app_system_settings").set({
+      type: "systemSettings",
+      settings: settings,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    console.log("تم حفظ إعدادات النظام في Firebase");
+  } catch (error) {
+    console.error("تعذر حفظ إعدادات النظام في Firebase:", error);
+    showNotice("تعذر مزامنة إعدادات النظام مع Firebase.");
+  }
+}
+
+async function loadSystemSettingsFromCloud() {
+  try {
+    await firebaseReady;
+
+    const doc = await hospitalDataRef.doc("app_system_settings").get();
+
+    if (!doc.exists || !doc.data().settings) return;
+
+    localStorage.setItem(
+      SYSTEM_SETTINGS_KEY,
+      JSON.stringify({
+        ...DEFAULT_SYSTEM_SETTINGS,
+        ...doc.data().settings
+      })
+    );
+
+    applySystemSettings();
+
+    console.log("تم تحميل إعدادات النظام من Firebase");
+  } catch (error) {
+    console.error("تعذر تحميل إعدادات النظام:", error);
+  }
+}
 
 
 function saveSystemSettings() {
