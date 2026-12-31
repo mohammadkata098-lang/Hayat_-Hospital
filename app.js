@@ -492,10 +492,84 @@ function loadData() {
 }
 
 
+// مزامنة البيانات مع Firebase
+let cloudSyncTimer = null;
+let cloudSyncInProgress = false;
+let cloudSyncRequested = false;
+
+async function syncHospitalDataToCloud() {
+  if (cloudSyncInProgress) {
+    cloudSyncRequested = true;
+    return;
+  }
+
+  cloudSyncInProgress = true;
+
+  try {
+    await firebaseReady;
+
+    const types = [
+      "doctors",
+      "patients",
+      "appointments",
+      "clinics",
+      "equipment",
+      "finance",
+      "activity",
+      "bookingRequests"
+    ];
+
+    for (const type of types) {
+      const records = Array.isArray(data[type])
+        ? [...data[type]]
+        : [];
+
+      for (const record of records) {
+        if (!record || !record.id) continue;
+
+        try {
+          await upsertHospitalRecord(type, record);
+        } catch (error) {
+          console.error(
+            `تعذرت مزامنة سجل من ${type}:`,
+            error
+          );
+        }
+      }
+    }
+  } catch (error) {
+    console.error(
+      "تعذرت مزامنة البيانات مع Firebase:",
+      error
+    );
+  } finally {
+    cloudSyncInProgress = false;
+
+    if (cloudSyncRequested) {
+      cloudSyncRequested = false;
+      queueHospitalCloudSync();
+    }
+  }
+}
+
+function queueHospitalCloudSync() {
+  clearTimeout(cloudSyncTimer);
+
+  cloudSyncTimer = setTimeout(() => {
+    syncHospitalDataToCloud();
+  }, 500);
+}
+
 function saveData() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+
+    queueHospitalCloudSync();
     return true;
+
   } catch (error) {
     console.error(error);
 
@@ -506,6 +580,10 @@ function saveData() {
     return false;
   }
 }
+
+
+
+
 
 
 function exportBackup() {
