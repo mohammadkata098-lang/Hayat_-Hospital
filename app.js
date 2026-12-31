@@ -2571,6 +2571,41 @@ function getAIHospitalReply(prompt) {
 
   return null;
 }
+function startAIListening() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    showNotice("التعرف على الصوت غير مدعوم. جرّب Chrome أو Edge.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "ar";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  const button = $("aiVoiceButton");
+
+  button.disabled = true;
+  button.textContent = "🎙️ أستمع إليك...";
+
+  recognition.onresult = event => {
+    const transcript = event.results[0][0].transcript;
+    $("aiPrompt").value = transcript;
+  };
+
+  recognition.onerror = () => {
+    showNotice("لم أتمكن من التقاط الصوت. تحقق من إذن الميكروفون.");
+  };
+
+  recognition.onend = () => {
+    button.disabled = false;
+    button.textContent = "🎙️ تحدث مع المساعد";
+  };
+
+  recognition.start();
+}
 async function askAIService(prompt) {
   if (!AI_PROXY_URL) return null;
 
