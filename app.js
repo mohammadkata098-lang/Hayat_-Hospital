@@ -2581,7 +2581,9 @@ function startAIListening() {
   }
 
   const recognition = new SpeechRecognition();
-  recognition.lang = "ar";
+  recognition.lang = "ar-SY";
+recognition.interimResults = true;
+recognition.continuous = false;
   recognition.continuous = false;
   recognition.interimResults = false;
 
