@@ -608,7 +608,7 @@ function queueHospitalCloudDelete(type, id) {
       console.error("تعذر حذف السجل من Firebase:", error);
     });
 }
-
+let isLoadingHospitalDataFromCloud = false;
 function saveData() {
   try {
     localStorage.setItem(
