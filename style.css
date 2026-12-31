@@ -2980,3 +2980,11 @@ html[data-font-family="Noto Sans Arabic"] body * {
     grid-template-columns: 1fr;
   }
 }
+/* تثبيت اللون الأصفر لتبويبات إعدادات المشفى */
+#settings .settings-tab-btn.active,
+#settings .settings-tab-btn:hover,
+#settings .settings-tab-btn:focus {
+  background: #f2c230 !important;
+  color: #101d3a !important;
+  border-color: #d5a817 !important;
+}
