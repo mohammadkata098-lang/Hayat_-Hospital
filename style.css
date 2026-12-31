@@ -3010,7 +3010,9 @@ html[data-font-family="Noto Sans Arabic"] body * {
   animation: aiAvatarFloat 3s ease-in-out infinite;
   transform-origin: center bottom;
 }
-
+html.no-animations .ai-avatar-image {
+  animation: aiAvatarFloat 3s ease-in-out infinite !important;
+}
 @keyframes aiAvatarFloat {
   0%, 100% {
     transform: translateY(0);
