@@ -1535,10 +1535,16 @@ function resetPatientForm() {
 }
 
 
+
+
 function deletePatient(id) {
- if (!canManagePatients()) return;
+  if (!canManagePatients()) return;
 
   if (!confirmSystemAction("هل تريد حذف هذا المريض ومواعيده؟")) return;
+
+  const removedAppointments = data.appointments.filter(
+    item => item.patientId === id
+  );
 
   data.patients = data.patients.filter(item => item.id !== id);
 
@@ -1547,10 +1553,19 @@ function deletePatient(id) {
   );
 
   if (!saveData()) return;
-  renderAll();
 
+  queueHospitalCloudDelete("patients", id);
+
+  removedAppointments.forEach(appointment => {
+    queueHospitalCloudDelete("appointments", appointment.id);
+  });
+
+  renderAll();
   showNotice("تم حذف المريض ومواعيده.");
 }
+
+
+
 
 
    function saveBookingRequest(event) {
