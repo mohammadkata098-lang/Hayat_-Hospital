@@ -314,8 +314,15 @@ async function loadHospitalDataFromCloud() {
     data[type] = records;
   });
 
+isLoadingHospitalDataFromCloud = true;
+
+try {
   saveData();
-  console.log("تم تحميل البيانات من Firebase.");
+} finally {
+  isLoadingHospitalDataFromCloud = false;
+}
+
+console.log("تم تحميل البيانات من Firebase.");
   return true;
 }
 
