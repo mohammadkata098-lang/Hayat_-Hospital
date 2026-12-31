@@ -3027,3 +3027,9 @@ html.no-animations .ai-avatar-image {
     animation: none;
   }
 }
+/* تثبيت حركة شخصية المساعد */
+#ai .ai-avatar-stage .ai-avatar-image {
+  animation: aiAvatarFloat 3s ease-in-out infinite !important;
+  transform-origin: center bottom;
+  will-change: transform;
+}
