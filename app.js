@@ -2942,7 +2942,7 @@ function saveBrandingSettings() {
       BRANDING_KEY,
       JSON.stringify(updated)
     );
-
+saveBrandingToCloud(updated);
     pendingBranding = {};
 
     [
