@@ -2887,7 +2887,48 @@ async function previewBrandingFile(kind, inputId, previewId) {
     alert(error.message);
   }
 }
+async function saveBrandingToCloud(branding) {
+  try {
+    await firebaseReady;
 
+    for (const key of ["logo", "loginBg", "homeBg"]) {
+      await hospitalDataRef.doc(`branding_${key}`).set({
+        type: "brandingAsset",
+        key: key,
+        value: branding[key],
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    console.log("تم حفظ الشعار والخلفيات في Firebase");
+  } catch (error) {
+    console.error("تعذرت مزامنة الشعار والخلفيات:", error);
+    showNotice("تعذرت مزامنة الصور مع Firebase.");
+  }
+}
+
+async function loadBrandingFromCloud() {
+  try {
+    await firebaseReady;
+
+    const branding = readBranding();
+
+    for (const key of ["logo", "loginBg", "homeBg"]) {
+      const doc = await hospitalDataRef.doc(`branding_${key}`).get();
+
+      if (doc.exists && doc.data().value) {
+        branding[key] = doc.data().value;
+      }
+    }
+
+    localStorage.setItem(BRANDING_KEY, JSON.stringify(branding));
+    applyBranding();
+
+    console.log("تم تحميل الشعار والخلفيات من Firebase");
+  } catch (error) {
+    console.error("تعذر تحميل الشعار والخلفيات:", error);
+  }
+}
 function saveBrandingSettings() {
   if (!canManage()) return;
 
