@@ -1806,8 +1806,10 @@ function resetAppointmentForm() {
   $("appointmentCancel").classList.add("hidden");
 }
 
+
+
 function deleteAppointment(id) {
- if (!canManageAppointments()) return;
+  if (!canManageAppointments()) return;
 
   if (!confirmSystemAction("هل تريد إلغاء هذا الموعد؟")) return;
 
@@ -1816,10 +1818,14 @@ function deleteAppointment(id) {
   );
 
   if (!saveData()) return;
-  renderAll();
 
+  queueHospitalCloudDelete("appointments", id);
+
+  renderAll();
   showNotice("تم إلغاء الموعد.");
 }
+
+
 
 
 /* =========================================
