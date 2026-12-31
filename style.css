@@ -2965,12 +2965,15 @@ html[data-font-family="Noto Sans Arabic"] body * {
   box-shadow: 0 5px 15px rgba(16,29,58,.12);
 }
 
-.settings-tab-btn:hover,
-.settings-tab-btn.active {
-  background: var(--yellow);
-  color: var(--navy);
-  border-color: var(--yellow-dark);
+
+#settings .settings-switcher .settings-tab-btn:hover,
+#settings .settings-switcher .settings-tab-btn.active {
+  background: var(--yellow) !important;
+  color: var(--navy) !important;
+  border-color: var(--yellow-dark) !important;
 }
+
+  
 
 @media (max-width: 600px) {
   .settings-switcher {
