@@ -2585,6 +2585,7 @@ async function sendAIMessage(event) {
   $("aiStatus").textContent = "المساعد التجريبي يعمل";
 
   const question = prompt.toLowerCase();
+   const liveReply = getAIHospitalReply(prompt);
 
   const answers = [
          // 1. المعرفة والشرح
