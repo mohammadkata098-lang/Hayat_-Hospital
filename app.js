@@ -560,6 +560,16 @@ function queueHospitalCloudSync() {
   }, 500);
 }
 
+function queueHospitalCloudDelete(type, id) {
+  if (!id) return;
+
+  firebaseReady
+    .then(() => deleteHospitalRecord(type, id))
+    .catch(error => {
+      console.error("تعذر حذف السجل من Firebase:", error);
+    });
+}
+
 function saveData() {
   try {
     localStorage.setItem(
