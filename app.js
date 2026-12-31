@@ -616,7 +616,9 @@ function saveData() {
       JSON.stringify(data)
     );
 
-    queueHospitalCloudSync();
+    if (!isLoadingHospitalDataFromCloud) {
+  queueHospitalCloudSync();
+}
     return true;
 
   } catch (error) {
