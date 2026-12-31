@@ -142,7 +142,7 @@ function saveSystemSettings() {
     SYSTEM_SETTINGS_KEY,
     JSON.stringify(settings)
   );
-
+saveSystemSettingsToCloud(settings);
   applySystemSettings();
   showNotice("تم حفظ إعدادات النظام بنجاح.");
 }
