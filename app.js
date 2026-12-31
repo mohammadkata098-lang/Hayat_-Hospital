@@ -2255,6 +2255,8 @@ function renderFinance() {
   `).join("");
 }
 
+
+
 function deleteFinance(id) {
   if (!canUseFinance()) return;
 
@@ -2263,10 +2265,15 @@ function deleteFinance(id) {
   data.finance = data.finance.filter(item => item.id !== id);
 
   if (!saveData()) return;
-  renderAll();
 
+  queueHospitalCloudDelete("finance", id);
+
+  renderAll();
   showNotice("تم حذف الحركة المالية.");
 }
+
+
+
 
 function renderDoctorFinanceProfiles() {
   $("doctorFinanceProfiles").innerHTML = data.doctors.length
