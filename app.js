@@ -2177,6 +2177,9 @@ function resetEquipmentForm() {
   $("equipmentCancel").classList.add("hidden");
 }
 
+
+
+
 function deleteEquipment(id) {
   if (!canManage()) return;
 
@@ -2193,8 +2196,10 @@ function deleteEquipment(id) {
   );
 
   if (!saveData()) return;
-  renderAll();
 
+  queueHospitalCloudDelete("equipment", id);
+
+  renderAll();
   showNotice("تم حذف الجهاز.");
 }
 
