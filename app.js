@@ -3572,6 +3572,7 @@ applyBranding();
 
   try {
     await firebaseReady;
+     await loadBrandingFromCloud();
      await loadSystemSettingsFromCloud();
 const cloudHasData = await loadHospitalDataFromCloud();
 
