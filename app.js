@@ -2806,10 +2806,9 @@ async function sendAIMessage(event) {
     item.keywords.some(word => question.includes(word))
   );
 
-  const reply = matched
-    ? matched.answer
-    : "لم أجد إجابة مناسبة لهذا السؤال في النسخة التجريبية. جرّب السؤال عن الأطباء أو المرضى أو المواعيد أو العيادات أو المحاسبة.";
-
+ const reply = liveReply || (matched
+  ? matched.answer
+  : "لم أجد إجابة مناسبة لهذا السؤال. جرّب صياغة السؤال بطريقة أخرى.");
   await new Promise(resolve => setTimeout(resolve, 500));
 
   addAIMessage(reply, "assistant");
