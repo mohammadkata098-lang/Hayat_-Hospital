@@ -2843,9 +2843,9 @@ const reply = serviceReply || liveReply || (matched
 
   addAIMessage(reply, "assistant");
 
-  $("aiStatus").textContent =
-    "وضع تجريبي: الإجابات محددة مسبقاً وليست من Gemini.";
-
+$("aiStatus").textContent = serviceReply
+  ? "تم استلام الرد من خدمة المساعد الذكي."
+  : "الوضع التجريبي: الخدمة الخارجية غير مفعّلة.";
   $("aiSend").disabled = false;
 }
 
