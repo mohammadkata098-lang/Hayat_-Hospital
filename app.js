@@ -1382,13 +1382,19 @@ function resetDoctorForm() {
   $("doctorCancel").classList.add("hidden");
 }
 
+
+
 function deleteDoctor(id) {
- 
-if (!canManage()) return;
+  if (!canManage()) return;
+
   const doctor = data.doctors.find(item => item.id === id);
   if (!doctor) return;
 
   if (!confirmSystemAction(`هل تريد حذف الطبيب ${doctor.name}؟`)) return;
+
+  const removedAppointments = data.appointments.filter(
+    item => item.doctorId === id
+  );
 
   data.doctors = data.doctors.filter(item => item.id !== id);
 
@@ -1403,10 +1409,18 @@ if (!canManage()) return;
   );
 
   if (!saveData()) return;
-  renderAll();
 
+  queueHospitalCloudDelete("doctors", id);
+
+  removedAppointments.forEach(appointment => {
+    queueHospitalCloudDelete("appointments", appointment.id);
+  });
+
+  renderAll();
   showNotice("تم حذف الطبيب.");
 }
+
+
 
 
 /* =========================================
