@@ -2828,7 +2828,15 @@ async function sendAIMessage(event) {
     item.keywords.some(word => question.includes(word))
   );
 
- const reply = liveReply || (matched
+let serviceReply = null;
+
+try {
+  serviceReply = await askAIService(prompt);
+} catch (error) {
+  console.error("AI service error:", error);
+}
+
+const reply = serviceReply || liveReply || (matched
   ? matched.answer
   : "لم أجد إجابة مناسبة لهذا السؤال. جرّب صياغة السؤال بطريقة أخرى.");
   await new Promise(resolve => setTimeout(resolve, 500));
