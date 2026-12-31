@@ -1987,6 +1987,9 @@ function resetClinicForm() {
   updateSpecialtyPreview();
 }
 
+
+
+
 function deleteClinic(id) {
   if (!canManage()) return;
 
@@ -2005,10 +2008,13 @@ function deleteClinic(id) {
   });
 
   if (!saveData()) return;
-  renderAll();
 
+  queueHospitalCloudDelete("clinics", id);
+
+  renderAll();
   showNotice("تم حذف العيادة.");
 }
+
 
 
 /* =========================================
