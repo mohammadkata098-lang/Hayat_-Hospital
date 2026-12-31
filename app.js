@@ -2854,7 +2854,7 @@ function compressBrandingImage(file, kind) {
 
         const result = canvas.toDataURL("image/jpeg", 0.78);
 
-        if (result.length > 900000) {
+        if (result.length > 750000) {
           reject(new Error("الصورة كبيرة. اختر صورة أصغر."));
           return;
         }
