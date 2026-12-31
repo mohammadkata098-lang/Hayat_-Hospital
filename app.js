@@ -2502,6 +2502,76 @@ function addAIMessage(message, role) {
   box.scrollTop = box.scrollHeight;
 }
 
+function getAIHospitalReply(prompt) {
+  const q = prompt.toLowerCase();
+  const role = currentUser?.role;
+
+  const has = (...words) => words.some(word => q.includes(word));
+
+  if (has("كم طبيب", "عدد الأطباء", "عدد الاطباء", "كم دكتور")) {
+    return `عدد الأطباء المسجلين في المشفى: ${data.doctors.length}`;
+  }
+
+  if (has("أسماء الأطباء", "اسماء الاطباء", "من هم الأطباء")) {
+    return data.doctors.length
+      ? "الأطباء المسجلون:\n" + data.doctors.map(d => `• ${d.name} - ${d.specialty || "التخصص غير محدد"}`).join("\n")
+      : "لا يوجد أطباء مسجلون حالياً.";
+  }
+
+  if (has("كم عيادة", "عدد العيادات")) {
+    return `عدد العيادات: ${data.clinics.length}`;
+  }
+
+  if (has("كم مريض", "عدد المرضى", "عدد المرضى")) {
+    if (!["admin", "doctor"].includes(role)) {
+      return "ليس لديك صلاحية الاطلاع على بيانات المرضى.";
+    }
+    return `عدد المرضى المسجلين: ${data.patients.length}`;
+  }
+
+  if (has("أسماء المرضى", "اسماء المرضى", "من هم المرضى")) {
+    if (!["admin", "doctor"].includes(role)) {
+      return "ليس لديك صلاحية الاطلاع على أسماء المرضى.";
+    }
+    return data.patients.length
+      ? "أسماء المرضى:\n" + data.patients.map(p => `• ${p.name}`).join("\n")
+      : "لا يوجد مرضى مسجلون حالياً.";
+  }
+
+  if (has("إيرادات", "الإيرادات", "المصروفات", "المحاسبة", "الرصيد", "الأرباح")) {
+    if (!["admin", "accountant"].includes(role)) {
+      return "ليس لديك صلاحية الاطلاع على المعلومات المالية.";
+    }
+
+    const revenue = data.finance
+      .filter(x => x.type === "revenue")
+      .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+    const expenses = data.finance
+      .filter(x => x.type !== "revenue")
+      .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+    return `ملخص المحاسبة:\nالإيرادات: ${money(revenue)} ل.س\nالمصروفات: ${money(expenses)} ل.س\nالصافي: ${money(revenue - expenses)} ل.س`;
+  }
+
+  if (has("مواعيد اليوم", "موعد اليوم")) {
+    if (!["admin", "doctor"].includes(role)) {
+      return "ليس لديك صلاحية الاطلاع على المواعيد.";
+    }
+
+    const appointments = data.appointments.filter(a => a.date === today());
+
+    return appointments.length
+      ? `مواعيد اليوم (${appointments.length}):\n` +
+        appointments.map(a =>
+          `• ${patientName(a.patientId)} - ${doctorName(a.doctorId)} - ${a.time}`
+        ).join("\n")
+      : "لا توجد مواعيد مسجلة اليوم.";
+  }
+
+  return null;
+}
+
 async function sendAIMessage(event) {
   event.preventDefault();
 
