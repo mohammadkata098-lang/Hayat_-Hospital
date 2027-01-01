@@ -9,7 +9,7 @@ const STORAGE_KEY = "alhayat_hospital_data_v1";
 const SESSION_KEY = "alhayat_hospital_session";
 const BRANDING_KEY = "alhayat_hospital_branding_v1";
 const SYSTEM_SETTINGS_KEY = "alhayat_hospital_system_settings_v1";
-const AI_PROXY_URL = "";
+const AI_PROXY_URL = "https://script.google.com/macros/s/AKfycbw-O0aKxC4gvqERB1Fiperxsba16lTJSJZToU1iTKkqEefTIg8FQaq5DizsIpDwrPP4ng/exec";
 const DEFAULT_SYSTEM_SETTINGS = {
   theme: "navy-yellow",
   cardShape: "rounded",
