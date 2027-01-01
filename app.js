@@ -3183,6 +3183,17 @@ function bindModalEvents() {
       closeModal("photoModal");
     }
   });
+     // تكبير صور الأطباء والمرضى عند الضغط عليها
+  ["doctorsTable", "patientsTable"].forEach(tableId => {
+    $(tableId).addEventListener("click", event => {
+      const photo = event.target.closest(".table-photo");
+      if (!photo) return;
+
+      $("photoModalImage").src = photo.src;
+      $("photoModalCaption").textContent = photo.alt;
+      $("photoModal").classList.remove("hidden");
+    });
+  });
 }
 
 
