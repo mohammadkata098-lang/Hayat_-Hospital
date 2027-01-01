@@ -3184,7 +3184,7 @@ function bindModalEvents() {
     }
   });
      // تكبير صور الأطباء والمرضى عند الضغط عليها
-  ["doctorsTable", "patientsTable"].forEach(tableId => {
+  ["doctorsTable", "patientsTable", "clinicsTable", "equipmentTable"].forEach(tableId => {
     $(tableId).addEventListener("click", event => {
       const photo = event.target.closest(".table-photo");
       if (!photo) return;
