@@ -3239,3 +3239,22 @@ html.no-animations .ai-avatar-image {
   margin-right: auto;
   z-index: 3;
 }
+/* ضبط نهائي لشاشة تسجيل الدخول */
+#loginScreen .login-card {
+  margin: auto !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+#loginScreen .login-welcome-character {
+  left: 12px !important;
+  right: auto !important;
+  width: 150px !important;
+  bottom: 15px !important;
+  z-index: 2 !important;
+}
+
+#loginScreen .welcome-message {
+  font-size: 10px !important;
+  padding: 6px !important;
+}
