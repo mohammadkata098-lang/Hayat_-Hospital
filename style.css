@@ -3258,3 +3258,27 @@ html.no-animations .ai-avatar-image {
   font-size: 10px !important;
   padding: 6px !important;
 }
+/* إصلاح نهائي لشاشة تسجيل الدخول */
+#loginScreen.login-screen {
+  background-image:
+    linear-gradient(rgba(8,19,43,.10), rgba(8,19,43,.10)),
+    url("assets/login-bg.jpg") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+#loginScreen .login-welcome-character {
+  width: 85px !important;
+  left: 8px !important;
+  bottom: 10px !important;
+}
+
+#loginScreen .login-welcome-character img {
+  width: 100% !important;
+}
+
+#loginScreen .welcome-message {
+  font-size: 9px !important;
+  padding: 5px !important;
+}
