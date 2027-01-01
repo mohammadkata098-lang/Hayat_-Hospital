@@ -2630,7 +2630,7 @@ async function askAIService(prompt) {
   const response = await fetch(AI_PROXY_URL, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "text/plain;charset=UTF-8"
     },
     body: JSON.stringify({
       message: prompt
