@@ -3033,3 +3033,158 @@ html.no-animations .ai-avatar-image {
   transform-origin: center bottom;
   will-change: transform;
 }
+
+/* =================================
+   تطوير تصميم الصفحة الرئيسية
+================================= */
+
+#home {
+  padding-bottom: 30px;
+}
+
+#home::before {
+  content: "لوحة التحكم الرئيسية";
+  display: block;
+  color: #101d3a;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0 0 22px;
+  padding-right: 14px;
+  border-right: 5px solid #f2c230;
+}
+
+#home .home-stats,
+#home .home-finance-stats {
+  gap: 18px;
+  margin-top: 18px;
+}
+
+#home .home-stat,
+#home .home-finance-stats .stat {
+  position: relative;
+  min-height: 155px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e4e9f1;
+  border-bottom: 4px solid #f2c230;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(16,29,58,.07);
+  transition: transform .2s, box-shadow .2s;
+}
+
+#home .home-stat:hover,
+#home .home-finance-stats .stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(16,29,58,.12);
+}
+
+#home .home-stat span,
+#home .home-finance-stats .stat span {
+  color: #52617a;
+  font-weight: 700;
+}
+
+#home .home-stat strong,
+#home .home-finance-stats .stat strong {
+  color: #101d3a;
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+#home .home-stat small,
+#home .home-finance-stats .stat small {
+  color: #788398;
+}
+
+#home .home-stat-icon {
+  float: left;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #fff7dc;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+#home .home-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+#home .home-panel {
+  margin-top: 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(16,29,58,.06);
+}
+
+#home .home-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#home .home-panel-heading h2 {
+  margin: 5px 0 0;
+  font-size: 19px;
+}
+
+#home .home-section-kicker {
+  color: #b18a13;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#home .home-link-button {
+  background: #fff7dc;
+  color: #101d3a;
+  font-size: 12px;
+  padding: 9px 12px;
+}
+
+#home .home-empty {
+  color: #788398;
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  #home .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #home .home-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  #home .home-stats,
+  #home .home-finance-stats {
+    grid-template-columns: 1fr;
+  }
+
+  #home .home-stat,
+  #home .home-finance-stats .stat {
+    min-height: 125px;
+  }
+
+  #home .home-panel {
+    padding: 16px;
+  }
+
+  #home::before {
+    font-size: 21px;
+  }
+}
