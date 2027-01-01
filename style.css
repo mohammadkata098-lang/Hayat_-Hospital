@@ -3226,3 +3226,16 @@ html.no-animations .ai-avatar-image {
     display: none;
   }
 }
+/* توسيط بطاقة تسجيل الدخول */
+#loginScreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#loginScreen .login-card {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  z-index: 3;
+}
