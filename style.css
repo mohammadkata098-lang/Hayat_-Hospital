@@ -3188,3 +3188,41 @@ html.no-animations .ai-avatar-image {
     font-size: 21px;
   }
 }
+/* شخصية الترحيب في شاشة الدخول */
+.login-welcome-character {
+  position: absolute;
+  left: 4%;
+  bottom: 25px;
+  width: 380px;
+  z-index: 2;
+  text-align: center;
+  animation: welcomeFloat 3s ease-in-out infinite;
+}
+
+.login-welcome-character img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.welcome-message {
+  background: #101d3a;
+  color: #ffffff;
+  border-bottom: 4px solid #f2c230;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+@keyframes welcomeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 800px) {
+  .login-welcome-character {
+    display: none;
+  }
+}
